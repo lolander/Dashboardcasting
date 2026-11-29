@@ -1,6 +1,6 @@
 {
   "domain": "dashboard_casting",
-  "name": "Dashboard Casting",
+  "name": "Dashboard Casting for Nest Hub",
   "after_dependencies": ["browser_mod", "camera", "lovelace", "media_source", "notify", "synology_dsm", "weather"],
   "codeowners": ["@lolander"],
   "config_flow": true,
@@ -10,5 +10,5 @@
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/lolander/Dashboardcasting/issues",
   "requirements": [],
-  "version": "1.2.2"
+  "version": "1.2.3"
 }

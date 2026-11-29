@@ -1,6 +1,9 @@
-# 🖼️ Dashboard Casting
+# 🖼️ Dashboard Casting for Nest Hub
 
-A Home Assistant integration that turns Google Nest Hubs and other cast screens into wall dashboards. It keeps
+> **For Google Nest Hub, Nest Hub Max and other Google Cast screens** (for example Chromecast with Google TV).
+> It does not work with Amazon Echo Show or other screens without Google Cast.
+
+A Home Assistant integration that turns Google Nest Hubs and other Google Cast screens into wall dashboards. It keeps
 the dashboard on the screen, shows a **photo frame** when nobody uses it, shows a **dim clock or turns the screen off
 at night**, and brings up the **doorbell camera** when someone rings.
 
