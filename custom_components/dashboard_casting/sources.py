@@ -158,6 +158,8 @@ class PhotoSource:
         guids = list(chosen)
         for i in range(0, len(guids), 25):
             status, res = await post("webasseturls", {"photoGuids": guids[i:i + 25]})
+            if status != 200:  # a missing batch must not look like deleted photos
+                raise SourceError(f"iCloud answered {status} for the photo addresses")
             for g in guids[i:i + 25]:
                 it = (res.get("items") or {}).get(chosen[g][0])
                 if it:
@@ -354,6 +356,13 @@ class PhotoSource:
             except Exception as err:  # noqa: BLE001
                 self.status = f"error: {err}"
                 _LOGGER.warning("Photo source %s could not be read: %s", self.conf.get("name") or self.entry_id, err)
+                return len(self.photos)
+            if not items and self.photos:
+                # An empty answer is far more often a hiccup at the source than an emptied album:
+                # keep the photos we have instead of wiping the frame.
+                self.status = "the source returned no photos – keeping the ones already here"
+                _LOGGER.warning("Photo source %s returned no photos; keeping %d local photos",
+                                self.conf.get("name") or self.entry_id, len(self.photos))
                 return len(self.photos)
             items.sort(key=lambda i: i.date, reverse=True)
             items = items[: int(self.conf.get(CONF_MAX_PHOTOS) or 1000)]
