@@ -27,6 +27,7 @@ from .const import (
 from .texts import text
 
 _LOGGER = logging.getLogger(__name__)
+REPAIR_PAUSES = (2, 5, 10, 30)  # minutes to wait after each round of 3 failed repairs
 PULSE_TIMEOUT = dt.timedelta(seconds=15)
 OFF_STATES = ("off", "unavailable", "unknown")
 
@@ -62,6 +63,7 @@ class Screen:
         self._started = dt_util.utcnow()
         self._last_cast: dt.datetime | None = None
         self._pause_until: dt.datetime | None = None  # after 3 failed repairs: wait before trying again
+        self._failed_rounds = 0  # rounds of 3 failed repairs in a row (reset when the page reports in)
 
     # ---- life cycle
     async def async_start(self) -> None:
@@ -118,6 +120,8 @@ class Screen:
     def on_pulse(self, version: str | None = None) -> None:
         first = self.pulse is None
         self.pulse = dt_util.utcnow()
+        self._failed_rounds = 0
+        self._pause_until = None
         if version != VERSION and self._reloads < 2 and not self._repairing and not self._busy:
             # The page still runs a card from before an update (cast pages survive restarts): load it again.
             self._reloads += 1
@@ -367,9 +371,12 @@ class Screen:
                     await asyncio.sleep(1)
                     if self.alive:
                         return
-            self._pause_until = dt_util.utcnow() + dt.timedelta(minutes=30)
+            # Wait longer each round: after a power cut the network and router often need a few minutes.
+            wait = REPAIR_PAUSES[min(self._failed_rounds, len(REPAIR_PAUSES) - 1)]
+            self._failed_rounds += 1
+            self._pause_until = dt_util.utcnow() + dt.timedelta(minutes=wait)
             target = self.conf.get(CONF_NOTIFY)
-            if target and "." in target:
+            if target and "." in target and wait == REPAIR_PAUSES[-1]:
                 dom, svc = target.split(".", 1)
                 await self._call(dom, svc, {"title": "📺 Dashboard Casting",
                                             "message": text(self.hass, "screen_failed", name=self.name)})
