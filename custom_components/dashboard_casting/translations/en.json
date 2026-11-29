@@ -36,6 +36,7 @@
           "sources": "Photo sources",
           "seconds": "Seconds per photo",
           "shuffle": "Shuffle",
+          "ken_burns": "Slow zoom and pan on the photos",
           "weather": "Weather in the corner (optional)",
           "presence": "Presence sensors (stay while someone is there)",
           "hold": "Keep the dashboard while any of these is on",
@@ -69,7 +70,9 @@
           "url": "Shared album link (Public Website on)",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "src_google_photos": {
@@ -78,7 +81,9 @@
           "url": "Shared album link (Share → Create link)",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "src_folder": {
@@ -87,7 +92,9 @@
           "path": "Folder (e.g. /media/photo-frame)",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "src_webdav": {
@@ -98,7 +105,9 @@
           "password": "Password (optional)",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "src_media_source": {
@@ -107,7 +116,9 @@
           "media_content_id": "Media folder (media-source://…)",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "src_synology": {
@@ -116,7 +127,9 @@
           "media_content_id": "Album",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "src_immich": {
@@ -132,7 +145,9 @@
           "album": "Album",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "doorbell": {
@@ -195,6 +210,7 @@
           "sources": "Photo sources",
           "seconds": "Seconds per photo",
           "shuffle": "Shuffle",
+          "ken_burns": "Slow zoom and pan on the photos",
           "weather": "Weather in the corner (optional)",
           "presence": "Presence sensors (stay while someone is there)",
           "hold": "Keep the dashboard while any of these is on",
@@ -228,7 +244,9 @@
           "url": "Shared album link (Public Website on)",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "src_google_photos": {
@@ -237,7 +255,9 @@
           "url": "Shared album link (Share → Create link)",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "src_folder": {
@@ -246,7 +266,9 @@
           "path": "Folder (e.g. /media/photo-frame)",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "src_webdav": {
@@ -257,7 +279,9 @@
           "password": "Password (optional)",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "src_media_source": {
@@ -266,7 +290,9 @@
           "media_content_id": "Media folder (media-source://…)",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "src_synology": {
@@ -275,7 +301,9 @@
           "media_content_id": "Album",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "src_immich": {
@@ -291,7 +319,9 @@
           "album": "Album",
           "name": "Name",
           "refresh": "Check for new photos every",
-          "max_photos": "At most (newest first)"
+          "max_photos": "At most (newest first)",
+          "notify": "Tell these phones if the source stops answering (optional)",
+          "notify_after": "…after it has failed for"
         }
       },
       "doorbell": {

@@ -58,6 +58,18 @@ class DashboardCastingCard extends HTMLElement {
     }
   }
 
+  // Slow zoom and pan (optional): a new random direction for every photo, lasting until the next one has faded in.
+  _kenBurns(pic) {
+    pic.getAnimations().forEach((a) => a.cancel());
+    if (!this._st || !this._st.ken_burns || !pic.animate) return;
+    const ms = ((this._st.seconds || 20) + 3) * 1000;
+    const r = () => (Math.random() * 2 - 1) * 3; // up to ±3 % of the screen
+    const zoomIn = Math.random() < 0.5;
+    const a = `scale(${zoomIn ? 1.08 : 1.18}) translate(${r()}%, ${r()}%)`;
+    const b = `scale(${zoomIn ? 1.18 : 1.08}) translate(${r()}%, ${r()}%)`;
+    pic.animate([{ transform: a }, { transform: b }], { duration: ms, easing: "linear", fill: "forwards" });
+  }
+
   _tap() {
     this._localHide = true;
     this._render();
@@ -94,10 +106,10 @@ class DashboardCastingCard extends HTMLElement {
         .layer { position: fixed; inset: 0; display: none; background: #000; overflow: hidden; cursor: pointer;
                  font-family: 'Poppins', Roboto, sans-serif; color: #fff; }
         .layer.on { display: block; }
-        .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 2s ease-in-out; }
+        .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 2s ease-in-out; overflow: hidden; }
         .slide.on { opacity: 1; }
         .back { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(30px) brightness(.55); }
-        .pic { position: absolute; inset: 0; background-size: contain; background-repeat: no-repeat; background-position: center; }
+        .pic { position: absolute; inset: 0; will-change: transform; background-size: contain; background-repeat: no-repeat; background-position: center; }
         .pic.fill { background-size: cover; }
         .time { position: absolute; left: 32px; bottom: 26px; text-shadow: 0 1px 12px rgba(0,0,0,.6); pointer-events: none; }
         .hm { font-size: 64px; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -204,6 +216,7 @@ class DashboardCastingCard extends HTMLElement {
       const pic = nxt.querySelector(".pic");
       pic.classList.toggle("fill", img.naturalWidth / img.naturalHeight >= 1.3); // landscape fills, portrait fits
       pic.style.backgroundImage = `url("${url}")`;
+      this._kenBurns(pic);
       nxt.querySelector(".back").style.backgroundImage = `url("${url}")`;
       nxt.classList.add("on");
       old.classList.remove("on");

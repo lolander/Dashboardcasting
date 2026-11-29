@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "dashboard_casting"
-VERSION = "1.0.5"
+VERSION = "1.1.0"
 STATIC_URL = "/dashboard_casting_static"
 CARD_URL = f"{STATIC_URL}/dashboard-casting-card.js"
 CARD_TYPE = "dashboard-casting-card"
@@ -38,6 +38,7 @@ CONF_KEEP_ON = "keep_on"
 CONF_SOURCES = "sources"
 CONF_SECONDS = "seconds"
 CONF_SHUFFLE = "shuffle"
+CONF_KEN_BURNS = "ken_burns"  # slow zoom and pan on the photos
 CONF_WEATHER = "weather"
 CONF_BROWSER_MOD = "browser_mod_id"
 CONF_NOTIFY = "notify"
@@ -65,6 +66,7 @@ SCREEN_DEFAULTS = {
     CONF_SOURCES: [],
     CONF_SECONDS: 20,
     CONF_SHUFFLE: True,
+    CONF_KEN_BURNS: False,
 }
 
 # Photo sources
@@ -78,8 +80,9 @@ CONF_USERNAME = "username"
 CONF_PASSWORD = "password"
 CONF_REFRESH = "refresh"  # minutes
 CONF_MAX_PHOTOS = "max_photos"
+CONF_NOTIFY_AFTER = "notify_after"  # hours a source may fail before the phones are told
 SOURCE_TYPES = ("icloud", "google_photos", "folder", "immich", "synology", "media_source", "webdav")
-SOURCE_DEFAULTS = {CONF_REFRESH: 30, CONF_MAX_PHOTOS: 1000}
+SOURCE_DEFAULTS = {CONF_REFRESH: 30, CONF_MAX_PHOTOS: 1000, CONF_NOTIFY_AFTER: 6}
 MAX_WIDTH = 1920  # larger photos are scaled down (Nest Hub Max is 1280×800)
 
 # Doorbells

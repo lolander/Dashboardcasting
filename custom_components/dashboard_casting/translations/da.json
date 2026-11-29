@@ -36,6 +36,7 @@
           "sources": "Billedkilder",
           "seconds": "Sekunder pr. billede",
           "shuffle": "Bland",
+          "ken_burns": "Langsom zoom og panorering på billederne",
           "weather": "Vejr i hjørnet (valgfrit)",
           "presence": "Tilstedeværelsessensorer (bliv mens nogen er der)",
           "hold": "Hold dashboardet, mens en af disse er tændt",
@@ -69,7 +70,9 @@
           "url": "Link til delt album (offentligt websted til)",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "src_google_photos": {
@@ -78,7 +81,9 @@
           "url": "Link til delt album (Del → Opret link)",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "src_folder": {
@@ -87,7 +92,9 @@
           "path": "Mappe (f.eks. /media/billedramme)",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "src_webdav": {
@@ -98,7 +105,9 @@
           "password": "Adgangskode (valgfrit)",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "src_media_source": {
@@ -107,7 +116,9 @@
           "media_content_id": "Mediemappe (media-source://…)",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "src_synology": {
@@ -116,7 +127,9 @@
           "media_content_id": "Album",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "src_immich": {
@@ -132,7 +145,9 @@
           "album": "Album",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "doorbell": {
@@ -195,6 +210,7 @@
           "sources": "Billedkilder",
           "seconds": "Sekunder pr. billede",
           "shuffle": "Bland",
+          "ken_burns": "Langsom zoom og panorering på billederne",
           "weather": "Vejr i hjørnet (valgfrit)",
           "presence": "Tilstedeværelsessensorer (bliv mens nogen er der)",
           "hold": "Hold dashboardet, mens en af disse er tændt",
@@ -228,7 +244,9 @@
           "url": "Link til delt album (offentligt websted til)",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "src_google_photos": {
@@ -237,7 +255,9 @@
           "url": "Link til delt album (Del → Opret link)",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "src_folder": {
@@ -246,7 +266,9 @@
           "path": "Mappe (f.eks. /media/billedramme)",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "src_webdav": {
@@ -257,7 +279,9 @@
           "password": "Adgangskode (valgfrit)",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "src_media_source": {
@@ -266,7 +290,9 @@
           "media_content_id": "Mediemappe (media-source://…)",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "src_synology": {
@@ -275,7 +301,9 @@
           "media_content_id": "Album",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "src_immich": {
@@ -291,7 +319,9 @@
           "album": "Album",
           "name": "Navn",
           "refresh": "Se efter nye billeder hvert",
-          "max_photos": "Højst (nyeste først)"
+          "max_photos": "Højst (nyeste først)",
+          "notify": "Giv disse telefoner besked, hvis kilden holder op med at svare (valgfrit)",
+          "notify_after": "…efter at den ikke har svaret i"
         }
       },
       "doorbell": {

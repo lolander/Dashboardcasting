@@ -16,7 +16,7 @@ from .const import (
     CONF_ADD_CARD, CONF_ALBUM, CONF_API_KEY, CONF_BROWSER_MOD, CONF_CAMERA, CONF_CHIME, CONF_CLOCK_COLOR,
     CONF_DASHBOARD, CONF_DURATION, CONF_EVENT_TYPE, CONF_HOLD, CONF_IDLE, CONF_IDLE_AFTER, CONF_KEEP_ON,
     CONF_MAX_PHOTOS, CONF_MEDIA_ID, CONF_NAME, CONF_NIGHT, CONF_NIGHT_DELAY, CONF_NIGHT_FROM, CONF_NIGHT_LIGHTS,
-    CONF_NIGHT_TEXT, CONF_NIGHT_TO, CONF_NIGHT_WHEN, CONF_NOTIFY, CONF_PASSWORD, CONF_PATH, CONF_PLAYER,
+    CONF_NIGHT_TEXT, CONF_NIGHT_TO, CONF_NIGHT_WHEN, CONF_KEN_BURNS, CONF_NOTIFY, CONF_NOTIFY_AFTER, CONF_PASSWORD, CONF_PATH, CONF_PLAYER,
     CONF_PRESENCE, CONF_REFRESH, CONF_SCREENS, CONF_SECONDS, CONF_SHUFFLE, CONF_SOURCE_TYPE, CONF_SOURCES,
     CONF_TRIGGER, CONF_URL, CONF_USERNAME, CONF_VIEW, CONF_WEATHER, CONF_VOLUME, CONF_VOLUME_NIGHT, CONF_QUIET_FROM,
     CONF_QUIET_TO, DOMAIN, DOORBELL_DEFAULTS, IDLE_OPTIONS, KIND,
@@ -52,6 +52,10 @@ def _opt(key: str, c: dict):
 def _entries(hass: HomeAssistant, kind: str) -> list[S.SelectOptionDict]:
     return [S.SelectOptionDict(value=e.entry_id, label=e.title)
             for e in hass.config_entries.async_entries(DOMAIN) if e.data.get(KIND) == kind]
+
+
+def _as_list(v) -> list[str]:
+    return [x for x in (v if isinstance(v, list) else [v]) if x]
 
 
 def _notify_options(hass: HomeAssistant) -> list[S.SelectOptionDict]:
@@ -152,6 +156,7 @@ class _Steps:
                 S.SelectSelectorConfig(options=_entries(self.hass, KIND_SOURCE), multiple=True)),
             vol.Required(CONF_SECONDS, default=c[CONF_SECONDS]): _num(5, 600, 5, "s"),
             vol.Required(CONF_SHUFFLE, default=c[CONF_SHUFFLE]): S.BooleanSelector(),
+            vol.Required(CONF_KEN_BURNS, default=c[CONF_KEN_BURNS]): S.BooleanSelector(),
             _opt(CONF_WEATHER, c): _ent("weather"),
             vol.Optional(CONF_PRESENCE, default=c.get(CONF_PRESENCE, [])): _ent("binary_sensor", True),
             vol.Optional(CONF_HOLD, default=c.get(CONF_HOLD, [])): _ent(None, True),
@@ -194,14 +199,20 @@ class _Steps:
             vol.Required(CONF_NAME, default=c.get(CONF_NAME, "")): S.TextSelector(),
             vol.Required(CONF_REFRESH, default=c[CONF_REFRESH]): _num(5, 1440, 5, "min"),
             vol.Required(CONF_MAX_PHOTOS, default=c[CONF_MAX_PHOTOS]): _num(10, 10000, 10),
+            vol.Optional(CONF_NOTIFY, default=_as_list(c.get(CONF_NOTIFY))): S.SelectSelector(S.SelectSelectorConfig(
+                options=_notify_options(self.hass), multiple=True, custom_value=True)),
+            vol.Required(CONF_NOTIFY_AFTER, default=c[CONF_NOTIFY_AFTER]): _num(1, 72, 1, "h"),
         }
 
     async def _src_done(self, step: str, fields: dict, user_input: dict | None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         placeholders = {"error": ""}
         if user_input is not None:
-            for k in (CONF_REFRESH, CONF_MAX_PHOTOS):
-                user_input[k] = int(user_input[k])
+            for k in (CONF_REFRESH, CONF_MAX_PHOTOS, CONF_NOTIFY_AFTER):
+                if k in user_input:
+                    user_input[k] = int(user_input[k])
+            if CONF_REFRESH in user_input:  # the shared fields are on this step: an empty phone list means "off"
+                user_input[CONF_NOTIFY] = _as_list(user_input.get(CONF_NOTIFY))
             trial = {**self._c, **user_input}
             from .sources import PhotoSource  # noqa: PLC0415
 

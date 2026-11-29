@@ -18,9 +18,11 @@ from homeassistant.util import dt as dt_util
 from .const import (
     CAST_APP, CONF_BROWSER_MOD, CONF_CLOCK_COLOR, CONF_DASHBOARD, CONF_HOLD, CONF_IDLE, CONF_IDLE_AFTER, CONF_KEEP_ON,
     CONF_NAME, CONF_NIGHT, CONF_NIGHT_DELAY, CONF_NIGHT_FROM, CONF_NIGHT_LIGHTS, CONF_NIGHT_TEXT, CONF_NIGHT_TO,
-    CONF_NIGHT_WHEN, CONF_NOTIFY, CONF_PLAYER, CONF_PRESENCE, CONF_SECONDS, CONF_SHUFFLE, CONF_SOURCES, CONF_VIEW,
+    CONF_NIGHT_WHEN, CONF_NOTIFY, CONF_PLAYER, CONF_PRESENCE, CONF_KEN_BURNS, CONF_SECONDS, CONF_SHUFFLE, CONF_SOURCES, CONF_VIEW,
     CONF_WEATHER, DOMAIN, SCREEN_DEFAULTS, SIGNAL_SCREEN,
 )
+
+from .texts import text
 
 _LOGGER = logging.getLogger(__name__)
 PULSE_TIMEOUT = dt.timedelta(seconds=15)
@@ -98,7 +100,7 @@ class Screen:
             door = {k: self.doorbell[k] for k in ("camera", "chime", "volume", "id")}
         return {
             "mode": self.mode, "photos": photos, "seconds": int(self.conf.get(CONF_SECONDS) or 20),
-            "shuffle": bool(self.conf.get(CONF_SHUFFLE, True)), "weather": self.conf.get(CONF_WEATHER) or None,
+            "shuffle": bool(self.conf.get(CONF_SHUFFLE, True)), "ken_burns": bool(self.conf.get(CONF_KEN_BURNS, False)), "weather": self.conf.get(CONF_WEATHER) or None,
             "clock_color": self.conf.get(CONF_CLOCK_COLOR) or "#6b6b6b", "night_text": self.conf.get(CONF_NIGHT_TEXT) or None,
             "doorbell": door, "name": self.name,
         }
@@ -348,8 +350,7 @@ class Screen:
             if target and "." in target:
                 dom, svc = target.split(".", 1)
                 await self._call(dom, svc, {"title": "📺 Dashboard Casting",
-                                            "message": f"{self.name}: the screen could not be repaired after 3 attempts. "
-                                                       "Trying again in 30 minutes."})
+                                            "message": text(self.hass, "screen_failed", name=self.name)})
         finally:
             self._repairing = False
 

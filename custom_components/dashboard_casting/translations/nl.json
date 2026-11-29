@@ -36,6 +36,7 @@
           "sources": "Fotobronnen",
           "seconds": "Seconden per foto",
           "shuffle": "Willekeurig",
+          "ken_burns": "Langzaam in- en uitzoomen en pannen op de foto's",
           "weather": "Weer in de hoek (optioneel)",
           "presence": "Aanwezigheidssensoren (blijven zolang er iemand is)",
           "hold": "Dashboard houden zolang een hiervan aan is",
@@ -69,7 +70,9 @@
           "url": "Link naar gedeeld album (openbare website aan)",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "src_google_photos": {
@@ -78,7 +81,9 @@
           "url": "Link naar gedeeld album (Delen → Link maken)",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "src_folder": {
@@ -87,7 +92,9 @@
           "path": "Map (bijv. /media/fotolijst)",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "src_webdav": {
@@ -98,7 +105,9 @@
           "password": "Wachtwoord (optioneel)",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "src_media_source": {
@@ -107,7 +116,9 @@
           "media_content_id": "Mediamap (media-source://…)",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "src_synology": {
@@ -116,7 +127,9 @@
           "media_content_id": "Album",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "src_immich": {
@@ -132,7 +145,9 @@
           "album": "Album",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "doorbell": {
@@ -195,6 +210,7 @@
           "sources": "Fotobronnen",
           "seconds": "Seconden per foto",
           "shuffle": "Willekeurig",
+          "ken_burns": "Langzaam in- en uitzoomen en pannen op de foto's",
           "weather": "Weer in de hoek (optioneel)",
           "presence": "Aanwezigheidssensoren (blijven zolang er iemand is)",
           "hold": "Dashboard houden zolang een hiervan aan is",
@@ -228,7 +244,9 @@
           "url": "Link naar gedeeld album (openbare website aan)",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "src_google_photos": {
@@ -237,7 +255,9 @@
           "url": "Link naar gedeeld album (Delen → Link maken)",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "src_folder": {
@@ -246,7 +266,9 @@
           "path": "Map (bijv. /media/fotolijst)",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "src_webdav": {
@@ -257,7 +279,9 @@
           "password": "Wachtwoord (optioneel)",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "src_media_source": {
@@ -266,7 +290,9 @@
           "media_content_id": "Mediamap (media-source://…)",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "src_synology": {
@@ -275,7 +301,9 @@
           "media_content_id": "Album",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "src_immich": {
@@ -291,7 +319,9 @@
           "album": "Album",
           "name": "Naam",
           "refresh": "Zoek naar nieuwe foto's elke",
-          "max_photos": "Maximaal (nieuwste eerst)"
+          "max_photos": "Maximaal (nieuwste eerst)",
+          "notify": "Deze telefoons melden als de bron niet meer reageert (optioneel)",
+          "notify_after": "…nadat hij zo lang niet reageert"
         }
       },
       "doorbell": {

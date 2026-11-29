@@ -36,6 +36,7 @@
           "sources": "Fotoquellen",
           "seconds": "Sekunden pro Foto",
           "shuffle": "Zufällig",
+          "ken_burns": "Langsames Zoomen und Schwenken der Fotos",
           "weather": "Wetter in der Ecke (optional)",
           "presence": "Präsenzsensoren (bleiben, solange jemand da ist)",
           "hold": "Dashboard halten, solange eines davon an ist",
@@ -69,7 +70,9 @@
           "url": "Link zum geteilten Album (öffentliche Website an)",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "src_google_photos": {
@@ -78,7 +81,9 @@
           "url": "Link zum geteilten Album (Teilen → Link erstellen)",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "src_folder": {
@@ -87,7 +92,9 @@
           "path": "Ordner (z. B. /media/bilderrahmen)",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "src_webdav": {
@@ -98,7 +105,9 @@
           "password": "Passwort (optional)",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "src_media_source": {
@@ -107,7 +116,9 @@
           "media_content_id": "Medienordner (media-source://…)",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "src_synology": {
@@ -116,7 +127,9 @@
           "media_content_id": "Album",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "src_immich": {
@@ -132,7 +145,9 @@
           "album": "Album",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "doorbell": {
@@ -195,6 +210,7 @@
           "sources": "Fotoquellen",
           "seconds": "Sekunden pro Foto",
           "shuffle": "Zufällig",
+          "ken_burns": "Langsames Zoomen und Schwenken der Fotos",
           "weather": "Wetter in der Ecke (optional)",
           "presence": "Präsenzsensoren (bleiben, solange jemand da ist)",
           "hold": "Dashboard halten, solange eines davon an ist",
@@ -228,7 +244,9 @@
           "url": "Link zum geteilten Album (öffentliche Website an)",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "src_google_photos": {
@@ -237,7 +255,9 @@
           "url": "Link zum geteilten Album (Teilen → Link erstellen)",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "src_folder": {
@@ -246,7 +266,9 @@
           "path": "Ordner (z. B. /media/bilderrahmen)",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "src_webdav": {
@@ -257,7 +279,9 @@
           "password": "Passwort (optional)",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "src_media_source": {
@@ -266,7 +290,9 @@
           "media_content_id": "Medienordner (media-source://…)",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "src_synology": {
@@ -275,7 +301,9 @@
           "media_content_id": "Album",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "src_immich": {
@@ -291,7 +319,9 @@
           "album": "Album",
           "name": "Name",
           "refresh": "Nach neuen Fotos suchen alle",
-          "max_photos": "Höchstens (neueste zuerst)"
+          "max_photos": "Höchstens (neueste zuerst)",
+          "notify": "Diese Telefone benachrichtigen, wenn die Quelle nicht mehr antwortet (optional)",
+          "notify_after": "…nachdem sie so lange nicht antwortet"
         }
       },
       "doorbell": {

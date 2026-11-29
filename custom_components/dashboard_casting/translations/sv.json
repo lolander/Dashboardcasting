@@ -36,6 +36,7 @@
           "sources": "Bildkällor",
           "seconds": "Sekunder per bild",
           "shuffle": "Blanda",
+          "ken_burns": "Långsam zoom och panorering på bilderna",
           "weather": "Väder i hörnet (valfritt)",
           "presence": "Närvarosensorer (stå kvar medan någon är där)",
           "hold": "Håll kvar dashboarden medan någon av dessa är på",
@@ -69,7 +70,9 @@
           "url": "Länk till delat album (Offentlig webbplats på)",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "src_google_photos": {
@@ -78,7 +81,9 @@
           "url": "Länk till delat album (Dela → Skapa länk)",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "src_folder": {
@@ -87,7 +92,9 @@
           "path": "Mapp (t.ex. /media/bildram)",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "src_webdav": {
@@ -98,7 +105,9 @@
           "password": "Lösenord (valfritt)",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "src_media_source": {
@@ -107,7 +116,9 @@
           "media_content_id": "Mediamapp (media-source://…)",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "src_synology": {
@@ -116,7 +127,9 @@
           "media_content_id": "Album",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "src_immich": {
@@ -132,7 +145,9 @@
           "album": "Album",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "doorbell": {
@@ -195,6 +210,7 @@
           "sources": "Bildkällor",
           "seconds": "Sekunder per bild",
           "shuffle": "Blanda",
+          "ken_burns": "Långsam zoom och panorering på bilderna",
           "weather": "Väder i hörnet (valfritt)",
           "presence": "Närvarosensorer (stå kvar medan någon är där)",
           "hold": "Håll kvar dashboarden medan någon av dessa är på",
@@ -228,7 +244,9 @@
           "url": "Länk till delat album (Offentlig webbplats på)",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "src_google_photos": {
@@ -237,7 +255,9 @@
           "url": "Länk till delat album (Dela → Skapa länk)",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "src_folder": {
@@ -246,7 +266,9 @@
           "path": "Mapp (t.ex. /media/bildram)",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "src_webdav": {
@@ -257,7 +279,9 @@
           "password": "Lösenord (valfritt)",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "src_media_source": {
@@ -266,7 +290,9 @@
           "media_content_id": "Mediamapp (media-source://…)",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "src_synology": {
@@ -275,7 +301,9 @@
           "media_content_id": "Album",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "src_immich": {
@@ -291,7 +319,9 @@
           "album": "Album",
           "name": "Namn",
           "refresh": "Leta efter nya bilder var",
-          "max_photos": "Högst (nyaste först)"
+          "max_photos": "Högst (nyaste först)",
+          "notify": "Meddela de här telefonerna om källan slutar svara (valfritt)",
+          "notify_after": "…efter att den inte svarat på"
         }
       },
       "doorbell": {

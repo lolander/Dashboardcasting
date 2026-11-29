@@ -7,6 +7,7 @@ Home Assistant's Synology DSM integration), any Home Assistant media source, and
 from __future__ import annotations
 
 import asyncio
+import datetime as dt
 import hashlib
 import io
 import json
@@ -24,11 +25,14 @@ import aiohttp
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.network import NoURLAvailableError, get_url
+from homeassistant.util import dt as dt_util
 
 from .const import (
-    CONF_ALBUM, CONF_API_KEY, CONF_MAX_PHOTOS, CONF_MEDIA_ID, CONF_PASSWORD, CONF_PATH, CONF_SOURCE_TYPE, CONF_URL,
+    CONF_ALBUM, CONF_API_KEY, CONF_MAX_PHOTOS, CONF_MEDIA_ID, CONF_NOTIFY, CONF_NOTIFY_AFTER, CONF_PASSWORD, CONF_PATH, CONF_SOURCE_TYPE, CONF_URL,
     CONF_USERNAME, DOMAIN, MAX_WIDTH,
 )
+
+from .texts import text
 
 _LOGGER = logging.getLogger(__name__)
 IMAGE_EXT = (".jpg", ".jpeg", ".png", ".webp", ".gif")
@@ -80,6 +84,8 @@ class PhotoSource:
         self.status = "waiting"
         self.after_sync: Callable[[], None] | None = None
         self._lock = asyncio.Lock()
+        self._failing_since: dt.datetime | None = None  # first failed sync in a row
+        self._alerted = False  # the phones were told that the source fails
 
     @property
     def session(self) -> aiohttp.ClientSession:
@@ -346,6 +352,40 @@ class PhotoSource:
 
     # ---- sync to the local copy
     async def sync(self) -> int:
+        count = await self._sync()
+        await self._watch(self.status == "ok")
+        return count
+
+    async def _watch(self, ok: bool) -> None:
+        """Tell the chosen phones when the source has failed for the chosen hours, and when it works again."""
+        targets = [t for t in (self.conf.get(CONF_NOTIFY) or []) if isinstance(t, str) and "." in t]
+        now = dt_util.utcnow()
+        if ok:
+            if self._alerted and targets:
+                await self._send(targets, text(self.hass, "source_back", name=self._name, count=len(self.photos)))
+            self._failing_since, self._alerted = None, False
+            return
+        self._failing_since = self._failing_since or now
+        hours = int(self.conf.get(CONF_NOTIFY_AFTER) or 6)
+        if targets and not self._alerted and now - self._failing_since >= dt.timedelta(hours=hours):
+            self._alerted = True
+            await self._send(targets, text(self.hass, "source_failed", name=self._name, hours=hours,
+                                           error=self.status, count=len(self.photos)))
+
+    @property
+    def _name(self) -> str:
+        return str(self.conf.get("name") or self.entry_id)
+
+    async def _send(self, targets: list[str], message: str) -> None:
+        for t in targets:
+            dom, svc = t.split(".", 1)
+            try:
+                await self.hass.services.async_call(dom, svc, {"title": "🖼️ Dashboard Casting", "message": message},
+                                                    blocking=True)
+            except Exception as err:  # noqa: BLE001
+                _LOGGER.warning("Could not notify %s: %s", t, err)
+
+    async def _sync(self) -> int:
         async with self._lock:
             try:
                 items = await self._items()

@@ -36,6 +36,7 @@
           "sources": "Kuvalähteet",
           "seconds": "Sekuntia kuvaa kohden",
           "shuffle": "Sekoita",
+          "ken_burns": "Hidas zoomaus ja panorointi kuvissa",
           "weather": "Sää kulmassa (valinnainen)",
           "presence": "Läsnäoloanturit (pysy, kun joku on paikalla)",
           "hold": "Pidä kojelauta, kun jokin näistä on päällä",
@@ -69,7 +70,9 @@
           "url": "Jaetun albumin linkki (julkinen verkkosivu päällä)",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "src_google_photos": {
@@ -78,7 +81,9 @@
           "url": "Jaetun albumin linkki (Jaa → Luo linkki)",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "src_folder": {
@@ -87,7 +92,9 @@
           "path": "Kansio (esim. /media/kuvakehys)",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "src_webdav": {
@@ -98,7 +105,9 @@
           "password": "Salasana (valinnainen)",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "src_media_source": {
@@ -107,7 +116,9 @@
           "media_content_id": "Mediakansio (media-source://…)",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "src_synology": {
@@ -116,7 +127,9 @@
           "media_content_id": "Albumi",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "src_immich": {
@@ -132,7 +145,9 @@
           "album": "Albumi",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "doorbell": {
@@ -195,6 +210,7 @@
           "sources": "Kuvalähteet",
           "seconds": "Sekuntia kuvaa kohden",
           "shuffle": "Sekoita",
+          "ken_burns": "Hidas zoomaus ja panorointi kuvissa",
           "weather": "Sää kulmassa (valinnainen)",
           "presence": "Läsnäoloanturit (pysy, kun joku on paikalla)",
           "hold": "Pidä kojelauta, kun jokin näistä on päällä",
@@ -228,7 +244,9 @@
           "url": "Jaetun albumin linkki (julkinen verkkosivu päällä)",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "src_google_photos": {
@@ -237,7 +255,9 @@
           "url": "Jaetun albumin linkki (Jaa → Luo linkki)",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "src_folder": {
@@ -246,7 +266,9 @@
           "path": "Kansio (esim. /media/kuvakehys)",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "src_webdav": {
@@ -257,7 +279,9 @@
           "password": "Salasana (valinnainen)",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "src_media_source": {
@@ -266,7 +290,9 @@
           "media_content_id": "Mediakansio (media-source://…)",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "src_synology": {
@@ -275,7 +301,9 @@
           "media_content_id": "Albumi",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "src_immich": {
@@ -291,7 +319,9 @@
           "album": "Albumi",
           "name": "Nimi",
           "refresh": "Tarkista uudet kuvat",
-          "max_photos": "Enintään (uusimmat ensin)"
+          "max_photos": "Enintään (uusimmat ensin)",
+          "notify": "Ilmoita näihin puhelimiin, jos lähde lakkaa vastaamasta (valinnainen)",
+          "notify_after": "…kun se ei ole vastannut"
         }
       },
       "doorbell": {
