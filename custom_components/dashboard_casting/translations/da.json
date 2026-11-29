@@ -25,6 +25,9 @@
         "data": {
           "view": "Visningen skærmen altid vender tilbage til",
           "add_card": "Tilføj Dashboard Casting-kortet til visningen for mig"
+        },
+        "data_description": {
+          "add_card": "Sker én gang, når du gemmer: kortet tilføjes sidst i visningen (ikke i panelvisninger), og afkrydsningen fjernes. Lad den være slået fra for selv at tilføje `type: custom:dashboard-casting-card`."
         }
       },
       "idle": {
@@ -199,6 +202,9 @@
         "data": {
           "view": "Visningen skærmen altid vender tilbage til",
           "add_card": "Tilføj Dashboard Casting-kortet til visningen for mig"
+        },
+        "data_description": {
+          "add_card": "Sker én gang, når du gemmer: kortet tilføjes sidst i visningen (ikke i panelvisninger), og afkrydsningen fjernes. Lad den være slået fra for selv at tilføje `type: custom:dashboard-casting-card`."
         }
       },
       "idle": {

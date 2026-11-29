@@ -136,7 +136,7 @@ class _Steps:
         default = c.get(CONF_VIEW) if c.get(CONF_VIEW) in [v["value"] for v in views] else views[0]["value"]
         schema = vol.Schema({
             vol.Required(CONF_VIEW, default=default): S.SelectSelector(S.SelectSelectorConfig(options=views, custom_value=True)),
-            vol.Required(CONF_ADD_CARD, default=c.get(CONF_ADD_CARD, True)): S.BooleanSelector(),
+            vol.Required(CONF_ADD_CARD, default=False): S.BooleanSelector(),  # one-time action, cleared after it ran
         })
         return self.async_show_form(step_id="view", data_schema=schema)
 

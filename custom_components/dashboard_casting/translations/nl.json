@@ -25,6 +25,9 @@
         "data": {
           "view": "Weergave waar het scherm altijd naar terugkeert",
           "add_card": "Voeg de Dashboard Casting-kaart voor mij toe aan deze weergave"
+        },
+        "data_description": {
+          "add_card": "Gebeurt één keer bij het opslaan: de kaart wordt onderaan de weergave toegevoegd (niet in paneelweergaven) en het vinkje wordt weggehaald. Laat het uit om `type: custom:dashboard-casting-card` zelf toe te voegen."
         }
       },
       "idle": {
@@ -199,6 +202,9 @@
         "data": {
           "view": "Weergave waar het scherm altijd naar terugkeert",
           "add_card": "Voeg de Dashboard Casting-kaart voor mij toe aan deze weergave"
+        },
+        "data_description": {
+          "add_card": "Gebeurt één keer bij het opslaan: de kaart wordt onderaan de weergave toegevoegd (niet in paneelweergaven) en het vinkje wordt weggehaald. Laat het uit om `type: custom:dashboard-casting-card` zelf toe te voegen."
         }
       },
       "idle": {

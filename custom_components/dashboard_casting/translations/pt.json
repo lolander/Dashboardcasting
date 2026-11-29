@@ -25,6 +25,9 @@
         "data": {
           "view": "Vista à qual o ecrã volta sempre",
           "add_card": "Adicionar por mim o cartão Dashboard Casting a esta vista"
+        },
+        "data_description": {
+          "add_card": "Feito uma vez ao guardar: o cartão é adicionado ao fim da vista (não em vistas de painel) e a caixa é desmarcada. Deixe desligado para adicionar `type: custom:dashboard-casting-card` você mesmo."
         }
       },
       "idle": {
@@ -199,6 +202,9 @@
         "data": {
           "view": "Vista à qual o ecrã volta sempre",
           "add_card": "Adicionar por mim o cartão Dashboard Casting a esta vista"
+        },
+        "data_description": {
+          "add_card": "Feito uma vez ao guardar: o cartão é adicionado ao fim da vista (não em vistas de painel) e a caixa é desmarcada. Deixe desligado para adicionar `type: custom:dashboard-casting-card` você mesmo."
         }
       },
       "idle": {

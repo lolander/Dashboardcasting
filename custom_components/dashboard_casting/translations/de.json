@@ -25,6 +25,9 @@
         "data": {
           "view": "Ansicht, zu der der Bildschirm immer zurückkehrt",
           "add_card": "Dashboard-Casting-Karte für mich zur Ansicht hinzufügen"
+        },
+        "data_description": {
+          "add_card": "Einmalig beim Speichern: Die Karte wird am Ende der Ansicht eingefügt (nicht in Panel-Ansichten) und das Häkchen entfernt. Aus lassen, um `type: custom:dashboard-casting-card` selbst hinzuzufügen."
         }
       },
       "idle": {
@@ -199,6 +202,9 @@
         "data": {
           "view": "Ansicht, zu der der Bildschirm immer zurückkehrt",
           "add_card": "Dashboard-Casting-Karte für mich zur Ansicht hinzufügen"
+        },
+        "data_description": {
+          "add_card": "Einmalig beim Speichern: Die Karte wird am Ende der Ansicht eingefügt (nicht in Panel-Ansichten) und das Häkchen entfernt. Aus lassen, um `type: custom:dashboard-casting-card` selbst hinzuzufügen."
         }
       },
       "idle": {

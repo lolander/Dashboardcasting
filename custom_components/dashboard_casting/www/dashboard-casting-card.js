@@ -203,12 +203,20 @@ class DashboardCastingCard extends HTMLElement {
         }
       }
     }
-    return this._base() + this._queue.shift();
+    return this._queue.shift();
   }
 
-  _next() {
-    const url = this._nextUrl();
-    if (!url) return;
+  async _next() {
+    const path = this._nextUrl();
+    if (!path) return;
+    let url;
+    try {
+      // The photos need a login: ask Home Assistant for a short-lived signed address for this photo.
+      const signed = await this._hass.callWS({ type: "auth/sign_path", path, expires: 3600 });
+      url = this._base() + signed.path;
+    } catch (e) {
+      return; // try again with the next photo
+    }
     const img = new Image();
     img.onload = () => {
       const nxt = this._slides[1 - this._cur];
@@ -222,7 +230,7 @@ class DashboardCastingCard extends HTMLElement {
       old.classList.remove("on");
       this._cur = 1 - this._cur;
     };
-    img.onerror = () => { this._list = this._list.filter((u) => this._base() + u !== url); };
+    img.onerror = () => { this._list = this._list.filter((u) => u !== path); };
     img.src = url;
   }
 

@@ -25,6 +25,9 @@
         "data": {
           "view": "Widok, do którego ekran zawsze wraca",
           "add_card": "Dodaj za mnie kartę Dashboard Casting do tego widoku"
+        },
+        "data_description": {
+          "add_card": "Wykonywane raz przy zapisie: karta jest dodawana na końcu widoku (nie w widokach panelu), a pole zostaje odznaczone. Zostaw wyłączone, aby samodzielnie dodać `type: custom:dashboard-casting-card`."
         }
       },
       "idle": {
@@ -199,6 +202,9 @@
         "data": {
           "view": "Widok, do którego ekran zawsze wraca",
           "add_card": "Dodaj za mnie kartę Dashboard Casting do tego widoku"
+        },
+        "data_description": {
+          "add_card": "Wykonywane raz przy zapisie: karta jest dodawana na końcu widoku (nie w widokach panelu), a pole zostaje odznaczone. Zostaw wyłączone, aby samodzielnie dodać `type: custom:dashboard-casting-card`."
         }
       },
       "idle": {

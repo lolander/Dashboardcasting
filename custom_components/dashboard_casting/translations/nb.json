@@ -25,6 +25,9 @@
         "data": {
           "view": "Visningen skjermen alltid går tilbake til",
           "add_card": "Legg til Dashboard Casting-kortet i visningen for meg"
+        },
+        "data_description": {
+          "add_card": "Gjøres én gang når du lagrer: kortet legges til sist i visningen (ikke i panelvisninger) og avkrysningen fjernes. La den være av for å legge til `type: custom:dashboard-casting-card` selv."
         }
       },
       "idle": {
@@ -199,6 +202,9 @@
         "data": {
           "view": "Visningen skjermen alltid går tilbake til",
           "add_card": "Legg til Dashboard Casting-kortet i visningen for meg"
+        },
+        "data_description": {
+          "add_card": "Gjøres én gang når du lagrer: kortet legges til sist i visningen (ikke i panelvisninger) og avkrysningen fjernes. La den være av for å legge til `type: custom:dashboard-casting-card` selv."
         }
       },
       "idle": {

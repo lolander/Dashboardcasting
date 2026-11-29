@@ -25,6 +25,9 @@
         "data": {
           "view": "Näkymä, johon näyttö aina palaa",
           "add_card": "Lisää Dashboard Casting -kortti näkymään puolestani"
+        },
+        "data_description": {
+          "add_card": "Tehdään kerran tallennettaessa: kortti lisätään näkymän loppuun (ei paneelinäkymiin) ja valinta poistetaan. Jätä pois päältä, jos lisäät `type: custom:dashboard-casting-card` itse."
         }
       },
       "idle": {
@@ -199,6 +202,9 @@
         "data": {
           "view": "Näkymä, johon näyttö aina palaa",
           "add_card": "Lisää Dashboard Casting -kortti näkymään puolestani"
+        },
+        "data_description": {
+          "add_card": "Tehdään kerran tallennettaessa: kortti lisätään näkymän loppuun (ei paneelinäkymiin) ja valinta poistetaan. Jätä pois päältä, jos lisäät `type: custom:dashboard-casting-card` itse."
         }
       },
       "idle": {

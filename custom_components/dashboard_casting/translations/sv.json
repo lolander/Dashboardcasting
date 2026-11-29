@@ -25,6 +25,9 @@
         "data": {
           "view": "Vyn som skärmen alltid går tillbaka till",
           "add_card": "Lägg till Dashboard Casting-kortet i vyn åt mig"
+        },
+        "data_description": {
+          "add_card": "Görs en gång när du sparar: kortet läggs sist i vyn (inte i panelvyer) och rutan avmarkeras. Lämna den av om du vill lägga till `type: custom:dashboard-casting-card` själv."
         }
       },
       "idle": {
@@ -199,6 +202,9 @@
         "data": {
           "view": "Vyn som skärmen alltid går tillbaka till",
           "add_card": "Lägg till Dashboard Casting-kortet i vyn åt mig"
+        },
+        "data_description": {
+          "add_card": "Görs en gång när du sparar: kortet läggs sist i vyn (inte i panelvyer) och rutan avmarkeras. Lämna den av om du vill lägga till `type: custom:dashboard-casting-card` själv."
         }
       },
       "idle": {

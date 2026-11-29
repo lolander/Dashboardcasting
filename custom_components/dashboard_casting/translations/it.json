@@ -25,6 +25,9 @@
         "data": {
           "view": "Vista a cui lo schermo torna sempre",
           "add_card": "Aggiungi per me la scheda Dashboard Casting a questa vista"
+        },
+        "data_description": {
+          "add_card": "Eseguito una sola volta al salvataggio: la scheda viene aggiunta in fondo alla vista (non nelle viste pannello) e la casella viene deselezionata. Lasciala disattivata per aggiungere tu `type: custom:dashboard-casting-card`."
         }
       },
       "idle": {
@@ -199,6 +202,9 @@
         "data": {
           "view": "Vista a cui lo schermo torna sempre",
           "add_card": "Aggiungi per me la scheda Dashboard Casting a questa vista"
+        },
+        "data_description": {
+          "add_card": "Eseguito una sola volta al salvataggio: la scheda viene aggiunta in fondo alla vista (non nelle viste pannello) e la casella viene deselezionata. Lasciala disattivata per aggiungere tu `type: custom:dashboard-casting-card`."
         }
       },
       "idle": {

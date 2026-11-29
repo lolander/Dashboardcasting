@@ -11,7 +11,6 @@ import asyncio
 import datetime as dt
 import logging
 import re
-import secrets
 from pathlib import Path
 
 import voluptuous as vol
@@ -60,10 +59,8 @@ async def _data(hass: HomeAssistant) -> dict:
 async def _create(hass: HomeAssistant) -> dict:
     store = Store(hass, 1, f"{DOMAIN}.state")
     saved = (await store.async_load()) or {}
-    if not saved.get("photo_token"):
-        saved["photo_token"] = secrets.token_urlsafe(24)
-    # The token survives restarts: cast pages that keep running after a restart can still load the photos.
-    data: dict = {"screens": {}, "sources": {}, "doorbells": {}, "photo_token": saved["photo_token"], "store": saved}
+    saved.pop("photo_token", None)  # photos are served to logged-in users only (signed paths), no shared token
+    data: dict = {"screens": {}, "sources": {}, "doorbells": {}, "store": saved}
     data["save"] = lambda: store.async_delay_save(lambda: data["store"], 5)
     data["save"]()
     hass.data[DOMAIN] = data
@@ -123,7 +120,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         entry.runtime_data = screen
         await screen.async_start()
         entry.async_on_unload(screen.async_stop)
-        if entry.options.get(CONF_ADD_CARD, entry.data.get(CONF_ADD_CARD)):
+        if entry.options.get(CONF_ADD_CARD) or entry.data.get(CONF_ADD_CARD):
+            # A one-time action: clear the option first (before the update listener below exists), then add the card.
+            hass.config_entries.async_update_entry(
+                entry, data={k: v for k, v in entry.data.items() if k != CONF_ADD_CARD},
+                options={k: v for k, v in entry.options.items() if k != CONF_ADD_CARD})
             hass.async_create_task(_add_card(hass, screen))
     elif kind == KIND_DOORBELL:
         bell = Doorbell(hass, entry, data)
@@ -157,26 +158,21 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
         await PhotoSource(hass, entry.entry_id, dict(entry.data)).remove_cache()
 
 
-# ---- the photos (only with the token the card gets over the authenticated websocket)
+# ---- the photos (logged-in users only: the card loads them through signed paths from auth/sign_path)
 class PhotoView(HomeAssistantView):
     url = f"/api/{DOMAIN}/photo/{{source}}/{{name}}"
     name = f"api:{DOMAIN}:photo"
-    requires_auth = False  # <img> tags cannot send a login; the per-run token below protects the photos
 
     async def get(self, request: web.Request, source: str, name: str) -> web.StreamResponse:
         hass: HomeAssistant = request.app["hass"]
         data = hass.data.get(DOMAIN) or {}
-        if not secrets.compare_digest(request.query.get("t", ""), data.get("photo_token", "-")):
-            # 404, not 401: Home Assistant counts 401s as failed logins (notifications, IP bans)
-            raise web.HTTPNotFound
         src = data.get("sources", {}).get(source)
         if src is None or not NAME_RE.match(name) or name not in src.photos:
             raise web.HTTPNotFound
         path = src.folder / name
         if not await hass.async_add_executor_job(path.is_file):
             raise web.HTTPNotFound
-        return web.FileResponse(path, headers={"Cache-Control": "private, max-age=86400", "Content-Type": "image/jpeg",
-                                               "Access-Control-Allow-Origin": "*"})
+        return web.FileResponse(path, headers={"Cache-Control": "private, max-age=86400", "Content-Type": "image/jpeg"})
 
 
 # ---- websocket commands for the card (allowed for every logged-in user, also the cast user)
@@ -266,7 +262,10 @@ async def _ensure_resource(hass: HomeAssistant) -> None:
 
 
 async def _add_card(hass: HomeAssistant, screen: Screen) -> None:
-    """Put the card in the screen's home view (once), so the frame, clock and doorbell can be drawn."""
+    """Add the card to the end of the screen's home view, once, when the user asked for it in the setup.
+
+    Cards already in the view are never changed or moved; panel views (one card only) are left for the user.
+    """
     ll = _lovelace(hass)
     dashboards = getattr(ll, "dashboards", None) if ll is not None else None
     if dashboards is None and isinstance(ll, dict):
@@ -294,12 +293,13 @@ async def _add_card(hass: HomeAssistant, screen: Screen) -> None:
     if f"custom:{CARD_TYPE}" in text and screen.player in text:
         return
     card = {"type": f"custom:{CARD_TYPE}", "screen": screen.player}
+    if view.get("type") == "panel" and view.get("cards"):
+        _LOGGER.warning("%s/%s is a panel view: add `type: custom:%s` with `screen: %s` to it yourself", path, want,
+                        CARD_TYPE, screen.player)
+        return
     if view.get("type") == "sections":
         sections = view.setdefault("sections", [{"type": "grid", "cards": []}])
-        sections[0].setdefault("cards", []).append(card)
-    elif view.get("type") == "panel" and view.get("cards"):
-        first = view["cards"][0]
-        view["cards"] = [{"type": "vertical-stack", "cards": [first, card]}]
+        sections[-1].setdefault("cards", []).append(card)
     else:
         view.setdefault("cards", []).append(card)
     await dash.async_save(cfg)

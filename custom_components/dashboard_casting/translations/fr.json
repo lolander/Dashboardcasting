@@ -25,6 +25,9 @@
         "data": {
           "view": "Vue à laquelle l'écran revient toujours",
           "add_card": "Ajouter la carte Dashboard Casting à cette vue pour moi"
+        },
+        "data_description": {
+          "add_card": "Fait une seule fois à l'enregistrement : la carte est ajoutée à la fin de la vue (pas dans les vues panneau) et la case est décochée. Laissez-la désactivée pour ajouter `type: custom:dashboard-casting-card` vous-même."
         }
       },
       "idle": {
@@ -199,6 +202,9 @@
         "data": {
           "view": "Vue à laquelle l'écran revient toujours",
           "add_card": "Ajouter la carte Dashboard Casting à cette vue pour moi"
+        },
+        "data_description": {
+          "add_card": "Fait une seule fois à l'enregistrement : la carte est ajoutée à la fin de la vue (pas dans les vues panneau) et la case est décochée. Laissez-la désactivée pour ajouter `type: custom:dashboard-casting-card` vous-même."
         }
       },
       "idle": {

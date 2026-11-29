@@ -25,6 +25,9 @@
         "data": {
           "view": "View the screen always returns to",
           "add_card": "Add the Dashboard Casting card to this view for me"
+        },
+        "data_description": {
+          "add_card": "Done once, when you save: the card is added to the end of the view (not in panel views) and the box is cleared. Leave it off to add `type: custom:dashboard-casting-card` yourself."
         }
       },
       "idle": {
@@ -199,6 +202,9 @@
         "data": {
           "view": "View the screen always returns to",
           "add_card": "Add the Dashboard Casting card to this view for me"
+        },
+        "data_description": {
+          "add_card": "Done once, when you save: the card is added to the end of the view (not in panel views) and the box is cleared. Leave it off to add `type: custom:dashboard-casting-card` yourself."
         }
       },
       "idle": {

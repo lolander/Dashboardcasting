@@ -4,9 +4,11 @@ repairs a dead page, shows other views for a while and shows the camera when som
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import datetime as dt
 import logging
 import secrets
+from collections.abc import AsyncIterator
 from typing import Any, Callable
 
 from homeassistant.config_entries import ConfigEntry
@@ -89,12 +91,11 @@ class Screen:
         return lambda: self._listeners.discard(cb)
 
     def card_state(self) -> dict:
-        token = self.data["photo_token"]
         photos = []
         for sid in self._list(CONF_SOURCES):
             src = self.data["sources"].get(sid)
             if src:
-                photos += [f"/api/{DOMAIN}/photo/{sid}/{n}?t={token}" for n in src.photos]
+                photos += [f"/api/{DOMAIN}/photo/{sid}/{n}" for n in src.photos]
         door = None
         if self.doorbell:
             door = {k: self.doorbell[k] for k in ("camera", "chime", "volume", "id")}
@@ -252,16 +253,32 @@ class Screen:
         except Exception as err:  # noqa: BLE001
             _LOGGER.debug("%s.%s on %s: %s", domain, service, self.player, err)
 
+    @contextlib.asynccontextmanager
+    async def _muted(self) -> AsyncIterator[None]:
+        """Mute while casting (no connection sound) and put back exactly the mute state the screen had.
+
+        Only mutes when the player reports is_volume_muted as False: a screen that is already muted, or whose
+        state cannot be read, is left alone.
+        """
+        st = self.hass.states.get(self.player)
+        mute = st is not None and st.attributes.get("is_volume_muted") is False
+        if mute:
+            await self._call("media_player", "volume_mute", {"entity_id": self.player, "is_volume_muted": True})
+        try:
+            yield
+        finally:
+            if mute:
+                await self._call("media_player", "volume_mute", {"entity_id": self.player, "is_volume_muted": False})
+
     async def quiet_cast(self, dashboard: str, view: str) -> None:
         """Show a dashboard view without Google's connection sound (muted for a few seconds)."""
         self._busy = True
         self._last_cast = dt_util.utcnow()
         try:
-            await self._call("media_player", "volume_mute", {"entity_id": self.player, "is_volume_muted": True})
-            await self._call("cast", "show_lovelace_view",
-                             {"entity_id": self.player, "dashboard_path": dashboard or "lovelace", "view_path": str(view)})
-            await asyncio.sleep(5)
-            await self._call("media_player", "volume_mute", {"entity_id": self.player, "is_volume_muted": False})
+            async with self._muted():
+                await self._call("cast", "show_lovelace_view", {"entity_id": self.player,
+                                 "dashboard_path": dashboard or "lovelace", "view_path": str(view)})
+                await asyncio.sleep(5)
             bm = self.conf.get(CONF_BROWSER_MOD)
             if bm and self.hass.services.has_service("browser_mod", "set_theme"):
                 await self._call("browser_mod", "set_theme", {"browser_id": [bm], "theme": "auto", "dark": "dark"})
@@ -275,10 +292,9 @@ class Screen:
     async def _quiet_off(self) -> None:
         self._busy = True
         try:
-            await self._call("media_player", "volume_mute", {"entity_id": self.player, "is_volume_muted": True})
-            await self._call("media_player", "turn_off", {"entity_id": self.player})
-            await asyncio.sleep(4)
-            await self._call("media_player", "volume_mute", {"entity_id": self.player, "is_volume_muted": False})
+            async with self._muted():
+                await self._call("media_player", "turn_off", {"entity_id": self.player})
+                await asyncio.sleep(4)
         finally:
             self._busy = False
 
@@ -337,10 +353,10 @@ class Screen:
                 self.hass.bus.async_fire("logbook_entry", {"name": "Dashboard Casting", "entity_id": self.player,
                                                            "message": f"lost Home Assistant – casting again ({attempt})",
                                                            "domain": DOMAIN})
-                await self._call("media_player", "volume_mute", {"entity_id": self.player, "is_volume_muted": True})
-                await self._call("media_player", "turn_off", {"entity_id": self.player})
-                await asyncio.sleep(4)
-                await self.cast_home()
+                async with self._muted():  # restored after the new cast, which then leaves the mute alone
+                    await self._call("media_player", "turn_off", {"entity_id": self.player})
+                    await asyncio.sleep(4)
+                    await self.cast_home()
                 for _ in range(30):
                     await asyncio.sleep(1)
                     if self.alive:
