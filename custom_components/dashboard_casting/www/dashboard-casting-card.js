@@ -62,7 +62,10 @@ class DashboardCastingCard extends HTMLElement {
   // Slow zoom and pan (optional): a new random direction for every photo, lasting until the next one has faded in.
   _kenBurns(pic) {
     pic.getAnimations().forEach((a) => a.cancel());
+    // Its own compositor layer only while it moves: a big layer per photo runs small screens out of memory.
+    pic.style.willChange = "";
     if (!this._st || !this._st.ken_burns || !pic.animate) return;
+    pic.style.willChange = "transform";
     const ms = ((this._st.seconds || 20) + 3) * 1000;
     const r = () => (Math.random() * 2 - 1) * 3; // up to ±3 % of the screen
     const zoomIn = Math.random() < 0.5;
@@ -110,7 +113,7 @@ class DashboardCastingCard extends HTMLElement {
         .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 2s ease-in-out; overflow: hidden; }
         .slide.on { opacity: 1; }
         .back { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(30px) brightness(.55); }
-        .pic { position: absolute; inset: 0; will-change: transform; background-size: contain; background-repeat: no-repeat; background-position: center; }
+        .pic { position: absolute; inset: 0; background-size: contain; background-repeat: no-repeat; background-position: center; }
         .pic.fill { background-size: cover; }
         .time { position: absolute; left: 32px; bottom: 26px; text-shadow: 0 1px 12px rgba(0,0,0,.6); pointer-events: none; }
         .hm { font-size: 64px; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -230,6 +233,16 @@ class DashboardCastingCard extends HTMLElement {
       nxt.classList.add("on");
       old.classList.remove("on");
       this._cur = 1 - this._cur;
+      // Let go of the previous photo once it has faded out, so only one photo is kept decoded.
+      clearTimeout(this._free);
+      this._free = setTimeout(() => {
+        if (old.classList.contains("on")) return;
+        const p = old.querySelector(".pic");
+        p.getAnimations().forEach((a) => a.cancel());
+        p.style.willChange = "";
+        p.style.backgroundImage = "none";
+        old.querySelector(".back").style.backgroundImage = "none";
+      }, 2500);
     };
     img.onerror = () => { this._list = this._list.filter((u) => u !== path); };
     img.src = url;

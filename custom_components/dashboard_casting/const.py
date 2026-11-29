@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "dashboard_casting"
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 STATIC_URL = "/dashboard_casting_static"
 CARD_URL = f"{STATIC_URL}/dashboard-casting-card.js"
 CARD_TYPE = "dashboard-casting-card"
@@ -83,7 +83,7 @@ CONF_MAX_PHOTOS = "max_photos"
 CONF_NOTIFY_AFTER = "notify_after"  # hours a source may fail before the phones are told
 SOURCE_TYPES = ("icloud", "google_photos", "folder", "immich", "synology", "media_source", "webdav")
 SOURCE_DEFAULTS = {CONF_REFRESH: 30, CONF_MAX_PHOTOS: 1000, CONF_NOTIFY_AFTER: 6}
-MAX_WIDTH = 1920  # larger photos are scaled down (Nest Hub Max is 1280×800)
+MAX_WIDTH = 1280  # larger photos are scaled down: Nest Hub Max is 1280×800, and big photos run the screens out of memory
 
 # Doorbells
 CONF_TRIGGER = "trigger"

@@ -99,6 +99,21 @@ class PhotoSource:
                 return []
 
         self.photos = await self.hass.async_add_executor_job(_read)
+        await self.hass.async_add_executor_job(self._shrink_cached)
+
+    def _shrink_cached(self) -> None:
+        """Scale down photos cached by an earlier version with a larger size limit (once; small ones are skipped)."""
+        for name in self.photos:
+            path = self.folder / name
+            try:
+                data = path.read_bytes()
+                small = _shrink(data)
+                if small is not data:
+                    tmp = path.with_suffix(".tmp")
+                    tmp.write_bytes(small)
+                    tmp.replace(path)
+            except OSError:
+                continue
 
     # ---- the different kinds of sources
     async def _items(self) -> list[Item]:
