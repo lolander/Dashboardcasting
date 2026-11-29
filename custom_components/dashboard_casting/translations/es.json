@@ -1,0 +1,436 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Añadir a Dashboard Casting",
+        "menu_options": {
+          "add_screen": "Una pantalla (Nest Hub, Chromecast …)",
+          "add_source": "Una fuente de fotos",
+          "add_doorbell": "Un timbre"
+        }
+      },
+      "screen": {
+        "title": "La pantalla",
+        "description": "Elige la pantalla y el panel que muestra. El marco de fotos, el reloj nocturno y la cámara se dibujan encima.",
+        "data": {
+          "media_player": "Pantalla",
+          "name": "Nombre",
+          "dashboard": "Panel",
+          "notify": "Avisar a este teléfono si la pantalla no se puede reparar (opcional)",
+          "browser_mod_id": "ID de navegador de browser_mod para tema oscuro (opcional, p. ej. CAST)"
+        }
+      },
+      "view": {
+        "title": "Vista de inicio",
+        "data": {
+          "view": "Vista a la que siempre vuelve la pantalla",
+          "add_card": "Añadir la tarjeta de Dashboard Casting a esta vista por mí"
+        }
+      },
+      "idle": {
+        "title": "Cuando nadie usa la pantalla",
+        "description": "Tocar el marco muestra el panel; tras el tiempo elegido vuelve. Los sensores de presencia y las entidades que mantienen el panel (p. ej. una receta abierta) lo retrasan.",
+        "data": {
+          "idle": "Mostrar",
+          "idle_after": "Después de",
+          "sources": "Fuentes de fotos",
+          "seconds": "Segundos por foto",
+          "shuffle": "Aleatorio",
+          "weather": "Tiempo en la esquina (opcional)",
+          "presence": "Sensores de presencia (quedarse mientras haya alguien)",
+          "hold": "Mantener el panel mientras alguna esté encendida",
+          "keep_on": "Volver a enviar la vista de inicio cuando la pantalla lleva un minuto apagada"
+        }
+      },
+      "night": {
+        "title": "Noche",
+        "description": "De noche (tras la puesta de sol o entre dos horas) y cuando las luces elegidas llevan un rato apagadas, la pantalla puede mostrar un reloj tenue o apagarse.",
+        "data": {
+          "night": "De noche",
+          "night_when": "La noche es",
+          "night_from": "Desde (hora)",
+          "night_to": "Hasta (hora)",
+          "night_lights": "Solo cuando estas luces estén apagadas",
+          "night_delay": "…y llevan apagadas",
+          "night_text": "Texto bajo el reloj nocturno (una entidad, opcional)",
+          "clock_color": "Color del reloj nocturno"
+        }
+      },
+      "source": {
+        "title": "Fuente de fotos",
+        "description": "Las fotos se copian en Home Assistant, así que el marco funciona sin internet. Se pueden combinar varias fuentes.",
+        "data": {
+          "source_type": "¿Dónde están las fotos?"
+        }
+      },
+      "src_icloud": {
+        "title": "Álbum compartido de iCloud",
+        "data": {
+          "url": "Enlace del álbum compartido (sitio web público activado)",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Álbum compartido de Google Fotos",
+        "data": {
+          "url": "Enlace del álbum compartido (Compartir → Crear enlace)",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "src_folder": {
+        "title": "Una carpeta en Home Assistant (local)",
+        "data": {
+          "path": "Carpeta (p. ej. /media/marco)",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Enlace compartido o dirección de la carpeta WebDAV",
+          "username": "Usuario (opcional)",
+          "password": "Contraseña (opcional)",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "src_media_source": {
+        "title": "Cualquier fuente multimedia de Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Carpeta multimedia (media-source://…)",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Álbum",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (servidor propio)",
+        "data": {
+          "url": "Dirección de Immich (p. ej. http://192.168.1.10:2283)",
+          "api_key": "Clave API (Immich → Ajustes de la cuenta → Claves API)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (servidor propio)",
+        "data": {
+          "album": "Álbum",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "doorbell": {
+        "title": "Timbre",
+        "description": "Cuando suena, las pantallas elegidas muestran la cámara encima de todo (toca para cerrar). Una entidad de evento (p. ej. event.puerta) o un sensor binario que se activa.",
+        "data": {
+          "name": "Nombre",
+          "trigger": "Suena cuando esto cambia",
+          "event_type": "Solo este tipo de evento (opcional, p. ej. ring)",
+          "camera": "Cámara",
+          "screens": "Mostrar en estas pantallas",
+          "duration": "Durante",
+          "chime": "Reproducir un timbre en las pantallas",
+          "volume": "Volumen del timbre de día",
+          "volume_night": "Volumen del timbre de noche",
+          "quiet_from": "Volumen nocturno desde",
+          "quiet_to": "Volumen nocturno hasta"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Esa pantalla no existe.",
+      "no_photos": "La fuente funciona pero aún no tiene fotos.",
+      "cannot_read": "No se pudieron leer las fotos: {error}",
+      "invalid_auth": "Clave API incorrecta.",
+      "cannot_connect": "No se pudo conectar con el servidor."
+    },
+    "abort": {
+      "already_configured": "Esta pantalla ya está configurada.",
+      "no_screens": "Añade primero una pantalla.",
+      "no_synology": "No se encontró Synology Photos: configura primero la integración Synology DSM."
+    }
+  },
+  "options": {
+    "step": {
+      "screen": {
+        "title": "La pantalla",
+        "description": "Elige la pantalla y el panel que muestra. El marco de fotos, el reloj nocturno y la cámara se dibujan encima.",
+        "data": {
+          "media_player": "Pantalla",
+          "name": "Nombre",
+          "dashboard": "Panel",
+          "notify": "Avisar a este teléfono si la pantalla no se puede reparar (opcional)",
+          "browser_mod_id": "ID de navegador de browser_mod para tema oscuro (opcional, p. ej. CAST)"
+        }
+      },
+      "view": {
+        "title": "Vista de inicio",
+        "data": {
+          "view": "Vista a la que siempre vuelve la pantalla",
+          "add_card": "Añadir la tarjeta de Dashboard Casting a esta vista por mí"
+        }
+      },
+      "idle": {
+        "title": "Cuando nadie usa la pantalla",
+        "description": "Tocar el marco muestra el panel; tras el tiempo elegido vuelve. Los sensores de presencia y las entidades que mantienen el panel (p. ej. una receta abierta) lo retrasan.",
+        "data": {
+          "idle": "Mostrar",
+          "idle_after": "Después de",
+          "sources": "Fuentes de fotos",
+          "seconds": "Segundos por foto",
+          "shuffle": "Aleatorio",
+          "weather": "Tiempo en la esquina (opcional)",
+          "presence": "Sensores de presencia (quedarse mientras haya alguien)",
+          "hold": "Mantener el panel mientras alguna esté encendida",
+          "keep_on": "Volver a enviar la vista de inicio cuando la pantalla lleva un minuto apagada"
+        }
+      },
+      "night": {
+        "title": "Noche",
+        "description": "De noche (tras la puesta de sol o entre dos horas) y cuando las luces elegidas llevan un rato apagadas, la pantalla puede mostrar un reloj tenue o apagarse.",
+        "data": {
+          "night": "De noche",
+          "night_when": "La noche es",
+          "night_from": "Desde (hora)",
+          "night_to": "Hasta (hora)",
+          "night_lights": "Solo cuando estas luces estén apagadas",
+          "night_delay": "…y llevan apagadas",
+          "night_text": "Texto bajo el reloj nocturno (una entidad, opcional)",
+          "clock_color": "Color del reloj nocturno"
+        }
+      },
+      "source": {
+        "title": "Fuente de fotos",
+        "description": "Las fotos se copian en Home Assistant, así que el marco funciona sin internet. Se pueden combinar varias fuentes.",
+        "data": {
+          "source_type": "¿Dónde están las fotos?"
+        }
+      },
+      "src_icloud": {
+        "title": "Álbum compartido de iCloud",
+        "data": {
+          "url": "Enlace del álbum compartido (sitio web público activado)",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Álbum compartido de Google Fotos",
+        "data": {
+          "url": "Enlace del álbum compartido (Compartir → Crear enlace)",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "src_folder": {
+        "title": "Una carpeta en Home Assistant (local)",
+        "data": {
+          "path": "Carpeta (p. ej. /media/marco)",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Enlace compartido o dirección de la carpeta WebDAV",
+          "username": "Usuario (opcional)",
+          "password": "Contraseña (opcional)",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "src_media_source": {
+        "title": "Cualquier fuente multimedia de Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Carpeta multimedia (media-source://…)",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Álbum",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (servidor propio)",
+        "data": {
+          "url": "Dirección de Immich (p. ej. http://192.168.1.10:2283)",
+          "api_key": "Clave API (Immich → Ajustes de la cuenta → Claves API)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (servidor propio)",
+        "data": {
+          "album": "Álbum",
+          "name": "Nombre",
+          "refresh": "Buscar fotos nuevas cada",
+          "max_photos": "Como máximo (las más nuevas primero)"
+        }
+      },
+      "doorbell": {
+        "title": "Timbre",
+        "description": "Cuando suena, las pantallas elegidas muestran la cámara encima de todo (toca para cerrar). Una entidad de evento (p. ej. event.puerta) o un sensor binario que se activa.",
+        "data": {
+          "name": "Nombre",
+          "trigger": "Suena cuando esto cambia",
+          "event_type": "Solo este tipo de evento (opcional, p. ej. ring)",
+          "camera": "Cámara",
+          "screens": "Mostrar en estas pantallas",
+          "duration": "Durante",
+          "chime": "Reproducir un timbre en las pantallas",
+          "volume": "Volumen del timbre de día",
+          "volume_night": "Volumen del timbre de noche",
+          "quiet_from": "Volumen nocturno desde",
+          "quiet_to": "Volumen nocturno hasta"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Esa pantalla no existe.",
+      "no_photos": "La fuente funciona pero aún no tiene fotos.",
+      "cannot_read": "No se pudieron leer las fotos: {error}",
+      "invalid_auth": "Clave API incorrecta.",
+      "cannot_connect": "No se pudo conectar con el servidor."
+    },
+    "abort": {
+      "no_synology": "No se encontró Synology Photos: configura primero la integración Synology DSM."
+    }
+  },
+  "selector": {
+    "idle": {
+      "options": {
+        "frame": "Marco de fotos",
+        "clock": "Reloj",
+        "none": "Mantener el panel"
+      }
+    },
+    "night": {
+      "options": {
+        "none": "Igual que de día",
+        "clock": "Reloj nocturno tenue",
+        "off": "Apagar la pantalla (reloj de Google)"
+      }
+    },
+    "night_when": {
+      "options": {
+        "sun": "Tras la puesta de sol",
+        "time": "Entre dos horas"
+      }
+    },
+    "source_type": {
+      "options": {
+        "icloud": "Álbum compartido de iCloud",
+        "google_photos": "Álbum compartido de Google Fotos",
+        "folder": "Una carpeta en Home Assistant (local)",
+        "immich": "Immich (servidor propio)",
+        "synology": "Synology Photos (NAS)",
+        "media_source": "Cualquier fuente multimedia de Home Assistant (Jellyfin, Plex, DLNA …)",
+        "webdav": "Nextcloud / WebDAV"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Mostrando",
+        "state": {
+          "dashboard": "Panel",
+          "frame": "Marco de fotos",
+          "clock": "Reloj",
+          "off": "Apagada"
+        }
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Automático"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Conectada"
+      }
+    },
+    "button": {
+      "cast_home": {
+        "name": "Mostrar vista de inicio"
+      },
+      "refresh": {
+        "name": "Obtener fotos ahora"
+      },
+      "test_ring": {
+        "name": "Probar timbre"
+      }
+    },
+    "sensor": {
+      "photos": {
+        "name": "Fotos"
+      }
+    }
+  },
+  "services": {
+    "show_view": {
+      "name": "Mostrar una vista un rato",
+      "description": "Muestra otra vista en las pantallas y luego otra vez la de inicio.",
+      "fields": {
+        "screen": {
+          "name": "Pantallas",
+          "description": "Pantallas"
+        },
+        "dashboard": {
+          "name": "Panel",
+          "description": "Panel"
+        },
+        "view": {
+          "name": "Vista (ruta)",
+          "description": "Vista (ruta)"
+        },
+        "seconds": {
+          "name": "Segundos",
+          "description": "Segundos"
+        }
+      }
+    },
+    "home": {
+      "name": "Mostrar la vista de inicio",
+      "description": "Envía ahora la vista de inicio (en silencio) y muestra el panel.",
+      "fields": {
+        "screen": {
+          "name": "Pantallas",
+          "description": "Pantallas"
+        }
+      }
+    },
+    "refresh_photos": {
+      "name": "Obtener fotos",
+      "description": "Busca ahora fotos nuevas en todas las fuentes."
+    }
+  }
+}

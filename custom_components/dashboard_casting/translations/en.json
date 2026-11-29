@@ -1,0 +1,436 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add to Dashboard Casting",
+        "menu_options": {
+          "add_screen": "A screen (Nest Hub, Chromecast …)",
+          "add_source": "A photo source",
+          "add_doorbell": "A doorbell"
+        }
+      },
+      "screen": {
+        "title": "The screen",
+        "description": "Choose the cast screen and the dashboard it shows. The photo frame, night clock and doorbell camera are drawn on top of that dashboard.",
+        "data": {
+          "media_player": "Screen",
+          "name": "Name",
+          "dashboard": "Dashboard",
+          "notify": "Tell this phone if the screen can't be repaired (optional)",
+          "browser_mod_id": "browser_mod browser ID for dark theme (optional, e.g. CAST)"
+        }
+      },
+      "view": {
+        "title": "Home view",
+        "data": {
+          "view": "View the screen always returns to",
+          "add_card": "Add the Dashboard Casting card to this view for me"
+        }
+      },
+      "idle": {
+        "title": "When nobody uses the screen",
+        "description": "Touching the photo frame shows the dashboard; after the chosen time it comes back. Presence sensors and “keep the dashboard while on” entities (e.g. an open recipe) hold it back.",
+        "data": {
+          "idle": "Show",
+          "idle_after": "After",
+          "sources": "Photo sources",
+          "seconds": "Seconds per photo",
+          "shuffle": "Shuffle",
+          "weather": "Weather in the corner (optional)",
+          "presence": "Presence sensors (stay while someone is there)",
+          "hold": "Keep the dashboard while any of these is on",
+          "keep_on": "Cast the home view again when the screen has been off for a minute"
+        }
+      },
+      "night": {
+        "title": "Night",
+        "description": "At night (after sunset, or between two times) and when the chosen lights have been off for a while, the screen can show a dim clock or be turned off.",
+        "data": {
+          "night": "At night",
+          "night_when": "Night is",
+          "night_from": "From (time)",
+          "night_to": "To (time)",
+          "night_lights": "Only when these lights are off",
+          "night_delay": "…and have been off for",
+          "night_text": "Text under the night clock (an entity, optional)",
+          "clock_color": "Night clock colour"
+        }
+      },
+      "source": {
+        "title": "Photo source",
+        "description": "Photos are copied to Home Assistant, so the frame keeps working without internet. Several sources can be combined on one screen.",
+        "data": {
+          "source_type": "Where are the photos?"
+        }
+      },
+      "src_icloud": {
+        "title": "Shared iCloud album",
+        "data": {
+          "url": "Shared album link (Public Website on)",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Shared Google Photos album",
+        "data": {
+          "url": "Shared album link (Share → Create link)",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "src_folder": {
+        "title": "A folder in Home Assistant (local)",
+        "data": {
+          "path": "Folder (e.g. /media/photo-frame)",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Share link or WebDAV folder address",
+          "username": "User name (optional)",
+          "password": "Password (optional)",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "src_media_source": {
+        "title": "Any Home Assistant media source (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Media folder (media-source://…)",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (local server)",
+        "data": {
+          "url": "Immich address (e.g. http://192.168.1.10:2283)",
+          "api_key": "API key (Immich → Account settings → API keys)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (local server)",
+        "data": {
+          "album": "Album",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "doorbell": {
+        "title": "Doorbell",
+        "description": "When it rings, the chosen screens show the camera on top of everything (tap to close). An event entity (e.g. event.front_door) or a binary sensor that turns on.",
+        "data": {
+          "name": "Name",
+          "trigger": "Rings when this changes",
+          "event_type": "Only this event type (optional, e.g. ring)",
+          "camera": "Camera",
+          "screens": "Show on these screens",
+          "duration": "For",
+          "chime": "Play a chime on the screens",
+          "volume": "Chime volume by day",
+          "volume_night": "Chime volume at night",
+          "quiet_from": "Night volume from",
+          "quiet_to": "Night volume until"
+        }
+      }
+    },
+    "error": {
+      "not_found": "That screen does not exist.",
+      "no_photos": "The source works but has no photos yet.",
+      "cannot_read": "Could not read the photos: {error}",
+      "invalid_auth": "Wrong API key.",
+      "cannot_connect": "Could not reach the server."
+    },
+    "abort": {
+      "already_configured": "This screen is already set up.",
+      "no_screens": "Add a screen first.",
+      "no_synology": "No Synology Photos found – set up the Synology DSM integration first."
+    }
+  },
+  "options": {
+    "step": {
+      "screen": {
+        "title": "The screen",
+        "description": "Choose the cast screen and the dashboard it shows. The photo frame, night clock and doorbell camera are drawn on top of that dashboard.",
+        "data": {
+          "media_player": "Screen",
+          "name": "Name",
+          "dashboard": "Dashboard",
+          "notify": "Tell this phone if the screen can't be repaired (optional)",
+          "browser_mod_id": "browser_mod browser ID for dark theme (optional, e.g. CAST)"
+        }
+      },
+      "view": {
+        "title": "Home view",
+        "data": {
+          "view": "View the screen always returns to",
+          "add_card": "Add the Dashboard Casting card to this view for me"
+        }
+      },
+      "idle": {
+        "title": "When nobody uses the screen",
+        "description": "Touching the photo frame shows the dashboard; after the chosen time it comes back. Presence sensors and “keep the dashboard while on” entities (e.g. an open recipe) hold it back.",
+        "data": {
+          "idle": "Show",
+          "idle_after": "After",
+          "sources": "Photo sources",
+          "seconds": "Seconds per photo",
+          "shuffle": "Shuffle",
+          "weather": "Weather in the corner (optional)",
+          "presence": "Presence sensors (stay while someone is there)",
+          "hold": "Keep the dashboard while any of these is on",
+          "keep_on": "Cast the home view again when the screen has been off for a minute"
+        }
+      },
+      "night": {
+        "title": "Night",
+        "description": "At night (after sunset, or between two times) and when the chosen lights have been off for a while, the screen can show a dim clock or be turned off.",
+        "data": {
+          "night": "At night",
+          "night_when": "Night is",
+          "night_from": "From (time)",
+          "night_to": "To (time)",
+          "night_lights": "Only when these lights are off",
+          "night_delay": "…and have been off for",
+          "night_text": "Text under the night clock (an entity, optional)",
+          "clock_color": "Night clock colour"
+        }
+      },
+      "source": {
+        "title": "Photo source",
+        "description": "Photos are copied to Home Assistant, so the frame keeps working without internet. Several sources can be combined on one screen.",
+        "data": {
+          "source_type": "Where are the photos?"
+        }
+      },
+      "src_icloud": {
+        "title": "Shared iCloud album",
+        "data": {
+          "url": "Shared album link (Public Website on)",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Shared Google Photos album",
+        "data": {
+          "url": "Shared album link (Share → Create link)",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "src_folder": {
+        "title": "A folder in Home Assistant (local)",
+        "data": {
+          "path": "Folder (e.g. /media/photo-frame)",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Share link or WebDAV folder address",
+          "username": "User name (optional)",
+          "password": "Password (optional)",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "src_media_source": {
+        "title": "Any Home Assistant media source (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Media folder (media-source://…)",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (local server)",
+        "data": {
+          "url": "Immich address (e.g. http://192.168.1.10:2283)",
+          "api_key": "API key (Immich → Account settings → API keys)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (local server)",
+        "data": {
+          "album": "Album",
+          "name": "Name",
+          "refresh": "Check for new photos every",
+          "max_photos": "At most (newest first)"
+        }
+      },
+      "doorbell": {
+        "title": "Doorbell",
+        "description": "When it rings, the chosen screens show the camera on top of everything (tap to close). An event entity (e.g. event.front_door) or a binary sensor that turns on.",
+        "data": {
+          "name": "Name",
+          "trigger": "Rings when this changes",
+          "event_type": "Only this event type (optional, e.g. ring)",
+          "camera": "Camera",
+          "screens": "Show on these screens",
+          "duration": "For",
+          "chime": "Play a chime on the screens",
+          "volume": "Chime volume by day",
+          "volume_night": "Chime volume at night",
+          "quiet_from": "Night volume from",
+          "quiet_to": "Night volume until"
+        }
+      }
+    },
+    "error": {
+      "not_found": "That screen does not exist.",
+      "no_photos": "The source works but has no photos yet.",
+      "cannot_read": "Could not read the photos: {error}",
+      "invalid_auth": "Wrong API key.",
+      "cannot_connect": "Could not reach the server."
+    },
+    "abort": {
+      "no_synology": "No Synology Photos found – set up the Synology DSM integration first."
+    }
+  },
+  "selector": {
+    "idle": {
+      "options": {
+        "frame": "Photo frame",
+        "clock": "Clock",
+        "none": "Keep the dashboard"
+      }
+    },
+    "night": {
+      "options": {
+        "none": "Same as by day",
+        "clock": "Dim night clock",
+        "off": "Turn the screen off (Google's own clock)"
+      }
+    },
+    "night_when": {
+      "options": {
+        "sun": "After sunset",
+        "time": "Between two times"
+      }
+    },
+    "source_type": {
+      "options": {
+        "icloud": "Shared iCloud album",
+        "google_photos": "Shared Google Photos album",
+        "folder": "A folder in Home Assistant (local)",
+        "immich": "Immich (local server)",
+        "synology": "Synology Photos (NAS)",
+        "media_source": "Any Home Assistant media source (Jellyfin, Plex, DLNA …)",
+        "webdav": "Nextcloud / WebDAV"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Showing",
+        "state": {
+          "dashboard": "Dashboard",
+          "frame": "Photo frame",
+          "clock": "Clock",
+          "off": "Off"
+        }
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Automatic"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Connected"
+      }
+    },
+    "button": {
+      "cast_home": {
+        "name": "Show home view"
+      },
+      "refresh": {
+        "name": "Fetch photos now"
+      },
+      "test_ring": {
+        "name": "Test ring"
+      }
+    },
+    "sensor": {
+      "photos": {
+        "name": "Photos"
+      }
+    }
+  },
+  "services": {
+    "show_view": {
+      "name": "Show a view for a while",
+      "description": "Shows another dashboard view on the screens, then their home view again.",
+      "fields": {
+        "screen": {
+          "name": "Screens",
+          "description": "Screens"
+        },
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "Dashboard"
+        },
+        "view": {
+          "name": "View (path)",
+          "description": "View (path)"
+        },
+        "seconds": {
+          "name": "Seconds",
+          "description": "Seconds"
+        }
+      }
+    },
+    "home": {
+      "name": "Show the home view",
+      "description": "Casts the home view now (quietly) and shows the dashboard.",
+      "fields": {
+        "screen": {
+          "name": "Screens",
+          "description": "Screens"
+        }
+      }
+    },
+    "refresh_photos": {
+      "name": "Fetch photos",
+      "description": "Checks all photo sources for new photos now."
+    }
+  }
+}

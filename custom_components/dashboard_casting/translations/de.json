@@ -1,0 +1,436 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zu Dashboard Casting hinzufügen",
+        "menu_options": {
+          "add_screen": "Ein Bildschirm (Nest Hub, Chromecast …)",
+          "add_source": "Eine Fotoquelle",
+          "add_doorbell": "Eine Türklingel"
+        }
+      },
+      "screen": {
+        "title": "Der Bildschirm",
+        "description": "Wähle den Bildschirm und das Dashboard, das er zeigt. Bilderrahmen, Nachtuhr und Türkamera werden darüber gelegt.",
+        "data": {
+          "media_player": "Bildschirm",
+          "name": "Name",
+          "dashboard": "Dashboard",
+          "notify": "Dieses Telefon benachrichtigen, wenn der Bildschirm nicht repariert werden kann (optional)",
+          "browser_mod_id": "browser_mod-Browser-ID für dunkles Design (optional, z. B. CAST)"
+        }
+      },
+      "view": {
+        "title": "Startansicht",
+        "data": {
+          "view": "Ansicht, zu der der Bildschirm immer zurückkehrt",
+          "add_card": "Dashboard-Casting-Karte für mich zur Ansicht hinzufügen"
+        }
+      },
+      "idle": {
+        "title": "Wenn niemand den Bildschirm nutzt",
+        "description": "Antippen des Bilderrahmens zeigt das Dashboard; nach der gewählten Zeit kommt der Rahmen zurück. Präsenzsensoren und „Dashboard halten“-Entitäten (z. B. ein offenes Rezept) verzögern das.",
+        "data": {
+          "idle": "Anzeigen",
+          "idle_after": "Nach",
+          "sources": "Fotoquellen",
+          "seconds": "Sekunden pro Foto",
+          "shuffle": "Zufällig",
+          "weather": "Wetter in der Ecke (optional)",
+          "presence": "Präsenzsensoren (bleiben, solange jemand da ist)",
+          "hold": "Dashboard halten, solange eines davon an ist",
+          "keep_on": "Startansicht erneut casten, wenn der Bildschirm eine Minute aus war"
+        }
+      },
+      "night": {
+        "title": "Nacht",
+        "description": "Nachts (nach Sonnenuntergang oder zwischen zwei Uhrzeiten) und wenn die gewählten Lichter eine Weile aus sind, kann der Bildschirm eine gedimmte Uhr zeigen oder ausgehen.",
+        "data": {
+          "night": "Nachts",
+          "night_when": "Nacht ist",
+          "night_from": "Von (Uhrzeit)",
+          "night_to": "Bis (Uhrzeit)",
+          "night_lights": "Nur wenn diese Lichter aus sind",
+          "night_delay": "…und so lange aus sind",
+          "night_text": "Text unter der Nachtuhr (Entität, optional)",
+          "clock_color": "Farbe der Nachtuhr"
+        }
+      },
+      "source": {
+        "title": "Fotoquelle",
+        "description": "Fotos werden nach Home Assistant kopiert, der Rahmen funktioniert also auch ohne Internet. Mehrere Quellen lassen sich kombinieren.",
+        "data": {
+          "source_type": "Wo sind die Fotos?"
+        }
+      },
+      "src_icloud": {
+        "title": "Geteiltes iCloud-Album",
+        "data": {
+          "url": "Link zum geteilten Album (öffentliche Website an)",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Geteiltes Google-Fotos-Album",
+        "data": {
+          "url": "Link zum geteilten Album (Teilen → Link erstellen)",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "src_folder": {
+        "title": "Ein Ordner in Home Assistant (lokal)",
+        "data": {
+          "path": "Ordner (z. B. /media/bilderrahmen)",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Freigabelink oder WebDAV-Ordneradresse",
+          "username": "Benutzername (optional)",
+          "password": "Passwort (optional)",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "src_media_source": {
+        "title": "Beliebige Medienquelle in Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Medienordner (media-source://…)",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (eigener Server)",
+        "data": {
+          "url": "Immich-Adresse (z. B. http://192.168.1.10:2283)",
+          "api_key": "API-Schlüssel (Immich → Kontoeinstellungen → API-Schlüssel)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (eigener Server)",
+        "data": {
+          "album": "Album",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "doorbell": {
+        "title": "Türklingel",
+        "description": "Wenn es klingelt, zeigen die gewählten Bildschirme die Kamera über allem (zum Schließen tippen). Eine Ereignis-Entität (z. B. event.haustuer) oder ein Binärsensor, der angeht.",
+        "data": {
+          "name": "Name",
+          "trigger": "Klingelt, wenn sich das ändert",
+          "event_type": "Nur dieser Ereignistyp (optional, z. B. ring)",
+          "camera": "Kamera",
+          "screens": "Auf diesen Bildschirmen zeigen",
+          "duration": "Für",
+          "chime": "Gong auf den Bildschirmen abspielen",
+          "volume": "Lautstärke tagsüber",
+          "volume_night": "Lautstärke nachts",
+          "quiet_from": "Nachtlautstärke ab",
+          "quiet_to": "Nachtlautstärke bis"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Diesen Bildschirm gibt es nicht.",
+      "no_photos": "Die Quelle funktioniert, hat aber noch keine Fotos.",
+      "cannot_read": "Fotos konnten nicht gelesen werden: {error}",
+      "invalid_auth": "Falscher API-Schlüssel.",
+      "cannot_connect": "Server nicht erreichbar."
+    },
+    "abort": {
+      "already_configured": "Dieser Bildschirm ist bereits eingerichtet.",
+      "no_screens": "Zuerst einen Bildschirm hinzufügen.",
+      "no_synology": "Keine Synology Photos gefunden – zuerst die Synology-DSM-Integration einrichten."
+    }
+  },
+  "options": {
+    "step": {
+      "screen": {
+        "title": "Der Bildschirm",
+        "description": "Wähle den Bildschirm und das Dashboard, das er zeigt. Bilderrahmen, Nachtuhr und Türkamera werden darüber gelegt.",
+        "data": {
+          "media_player": "Bildschirm",
+          "name": "Name",
+          "dashboard": "Dashboard",
+          "notify": "Dieses Telefon benachrichtigen, wenn der Bildschirm nicht repariert werden kann (optional)",
+          "browser_mod_id": "browser_mod-Browser-ID für dunkles Design (optional, z. B. CAST)"
+        }
+      },
+      "view": {
+        "title": "Startansicht",
+        "data": {
+          "view": "Ansicht, zu der der Bildschirm immer zurückkehrt",
+          "add_card": "Dashboard-Casting-Karte für mich zur Ansicht hinzufügen"
+        }
+      },
+      "idle": {
+        "title": "Wenn niemand den Bildschirm nutzt",
+        "description": "Antippen des Bilderrahmens zeigt das Dashboard; nach der gewählten Zeit kommt der Rahmen zurück. Präsenzsensoren und „Dashboard halten“-Entitäten (z. B. ein offenes Rezept) verzögern das.",
+        "data": {
+          "idle": "Anzeigen",
+          "idle_after": "Nach",
+          "sources": "Fotoquellen",
+          "seconds": "Sekunden pro Foto",
+          "shuffle": "Zufällig",
+          "weather": "Wetter in der Ecke (optional)",
+          "presence": "Präsenzsensoren (bleiben, solange jemand da ist)",
+          "hold": "Dashboard halten, solange eines davon an ist",
+          "keep_on": "Startansicht erneut casten, wenn der Bildschirm eine Minute aus war"
+        }
+      },
+      "night": {
+        "title": "Nacht",
+        "description": "Nachts (nach Sonnenuntergang oder zwischen zwei Uhrzeiten) und wenn die gewählten Lichter eine Weile aus sind, kann der Bildschirm eine gedimmte Uhr zeigen oder ausgehen.",
+        "data": {
+          "night": "Nachts",
+          "night_when": "Nacht ist",
+          "night_from": "Von (Uhrzeit)",
+          "night_to": "Bis (Uhrzeit)",
+          "night_lights": "Nur wenn diese Lichter aus sind",
+          "night_delay": "…und so lange aus sind",
+          "night_text": "Text unter der Nachtuhr (Entität, optional)",
+          "clock_color": "Farbe der Nachtuhr"
+        }
+      },
+      "source": {
+        "title": "Fotoquelle",
+        "description": "Fotos werden nach Home Assistant kopiert, der Rahmen funktioniert also auch ohne Internet. Mehrere Quellen lassen sich kombinieren.",
+        "data": {
+          "source_type": "Wo sind die Fotos?"
+        }
+      },
+      "src_icloud": {
+        "title": "Geteiltes iCloud-Album",
+        "data": {
+          "url": "Link zum geteilten Album (öffentliche Website an)",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Geteiltes Google-Fotos-Album",
+        "data": {
+          "url": "Link zum geteilten Album (Teilen → Link erstellen)",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "src_folder": {
+        "title": "Ein Ordner in Home Assistant (lokal)",
+        "data": {
+          "path": "Ordner (z. B. /media/bilderrahmen)",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Freigabelink oder WebDAV-Ordneradresse",
+          "username": "Benutzername (optional)",
+          "password": "Passwort (optional)",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "src_media_source": {
+        "title": "Beliebige Medienquelle in Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Medienordner (media-source://…)",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (eigener Server)",
+        "data": {
+          "url": "Immich-Adresse (z. B. http://192.168.1.10:2283)",
+          "api_key": "API-Schlüssel (Immich → Kontoeinstellungen → API-Schlüssel)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (eigener Server)",
+        "data": {
+          "album": "Album",
+          "name": "Name",
+          "refresh": "Nach neuen Fotos suchen alle",
+          "max_photos": "Höchstens (neueste zuerst)"
+        }
+      },
+      "doorbell": {
+        "title": "Türklingel",
+        "description": "Wenn es klingelt, zeigen die gewählten Bildschirme die Kamera über allem (zum Schließen tippen). Eine Ereignis-Entität (z. B. event.haustuer) oder ein Binärsensor, der angeht.",
+        "data": {
+          "name": "Name",
+          "trigger": "Klingelt, wenn sich das ändert",
+          "event_type": "Nur dieser Ereignistyp (optional, z. B. ring)",
+          "camera": "Kamera",
+          "screens": "Auf diesen Bildschirmen zeigen",
+          "duration": "Für",
+          "chime": "Gong auf den Bildschirmen abspielen",
+          "volume": "Lautstärke tagsüber",
+          "volume_night": "Lautstärke nachts",
+          "quiet_from": "Nachtlautstärke ab",
+          "quiet_to": "Nachtlautstärke bis"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Diesen Bildschirm gibt es nicht.",
+      "no_photos": "Die Quelle funktioniert, hat aber noch keine Fotos.",
+      "cannot_read": "Fotos konnten nicht gelesen werden: {error}",
+      "invalid_auth": "Falscher API-Schlüssel.",
+      "cannot_connect": "Server nicht erreichbar."
+    },
+    "abort": {
+      "no_synology": "Keine Synology Photos gefunden – zuerst die Synology-DSM-Integration einrichten."
+    }
+  },
+  "selector": {
+    "idle": {
+      "options": {
+        "frame": "Bilderrahmen",
+        "clock": "Uhr",
+        "none": "Dashboard behalten"
+      }
+    },
+    "night": {
+      "options": {
+        "none": "Wie tagsüber",
+        "clock": "Gedimmte Nachtuhr",
+        "off": "Bildschirm aus (Googles eigene Uhr)"
+      }
+    },
+    "night_when": {
+      "options": {
+        "sun": "Nach Sonnenuntergang",
+        "time": "Zwischen zwei Uhrzeiten"
+      }
+    },
+    "source_type": {
+      "options": {
+        "icloud": "Geteiltes iCloud-Album",
+        "google_photos": "Geteiltes Google-Fotos-Album",
+        "folder": "Ein Ordner in Home Assistant (lokal)",
+        "immich": "Immich (eigener Server)",
+        "synology": "Synology Photos (NAS)",
+        "media_source": "Beliebige Medienquelle in Home Assistant (Jellyfin, Plex, DLNA …)",
+        "webdav": "Nextcloud / WebDAV"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Zeigt",
+        "state": {
+          "dashboard": "Dashboard",
+          "frame": "Bilderrahmen",
+          "clock": "Uhr",
+          "off": "Aus"
+        }
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Automatik"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Verbunden"
+      }
+    },
+    "button": {
+      "cast_home": {
+        "name": "Startansicht zeigen"
+      },
+      "refresh": {
+        "name": "Fotos jetzt holen"
+      },
+      "test_ring": {
+        "name": "Klingeln testen"
+      }
+    },
+    "sensor": {
+      "photos": {
+        "name": "Fotos"
+      }
+    }
+  },
+  "services": {
+    "show_view": {
+      "name": "Ansicht eine Weile zeigen",
+      "description": "Zeigt eine andere Ansicht auf den Bildschirmen, danach wieder die Startansicht.",
+      "fields": {
+        "screen": {
+          "name": "Bildschirme",
+          "description": "Bildschirme"
+        },
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "Dashboard"
+        },
+        "view": {
+          "name": "Ansicht (Pfad)",
+          "description": "Ansicht (Pfad)"
+        },
+        "seconds": {
+          "name": "Sekunden",
+          "description": "Sekunden"
+        }
+      }
+    },
+    "home": {
+      "name": "Startansicht zeigen",
+      "description": "Castet die Startansicht jetzt (leise) und zeigt das Dashboard.",
+      "fields": {
+        "screen": {
+          "name": "Bildschirme",
+          "description": "Bildschirme"
+        }
+      }
+    },
+    "refresh_photos": {
+      "name": "Fotos holen",
+      "description": "Sucht jetzt in allen Quellen nach neuen Fotos."
+    }
+  }
+}

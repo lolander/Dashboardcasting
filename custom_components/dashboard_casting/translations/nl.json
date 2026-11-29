@@ -1,0 +1,436 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Toevoegen aan Dashboard Casting",
+        "menu_options": {
+          "add_screen": "Een scherm (Nest Hub, Chromecast …)",
+          "add_source": "Een fotobron",
+          "add_doorbell": "Een deurbel"
+        }
+      },
+      "screen": {
+        "title": "Het scherm",
+        "description": "Kies het scherm en het dashboard dat het toont. Fotolijst, nachtklok en deurcamera komen eroverheen.",
+        "data": {
+          "media_player": "Scherm",
+          "name": "Naam",
+          "dashboard": "Dashboard",
+          "notify": "Dit telefoon melden als het scherm niet te herstellen is (optioneel)",
+          "browser_mod_id": "browser_mod-browser-ID voor donker thema (optioneel, bijv. CAST)"
+        }
+      },
+      "view": {
+        "title": "Startweergave",
+        "data": {
+          "view": "Weergave waar het scherm altijd naar terugkeert",
+          "add_card": "Voeg de Dashboard Casting-kaart voor mij toe aan deze weergave"
+        }
+      },
+      "idle": {
+        "title": "Als niemand het scherm gebruikt",
+        "description": "Tikken op de fotolijst toont het dashboard; na de gekozen tijd komt de lijst terug. Aanwezigheidssensoren en ‘dashboard vasthouden’-entiteiten (bijv. een open recept) houden dat tegen.",
+        "data": {
+          "idle": "Toon",
+          "idle_after": "Na",
+          "sources": "Fotobronnen",
+          "seconds": "Seconden per foto",
+          "shuffle": "Willekeurig",
+          "weather": "Weer in de hoek (optioneel)",
+          "presence": "Aanwezigheidssensoren (blijven zolang er iemand is)",
+          "hold": "Dashboard houden zolang een hiervan aan is",
+          "keep_on": "Startweergave opnieuw casten als het scherm een minuut uit is"
+        }
+      },
+      "night": {
+        "title": "Nacht",
+        "description": "'s Nachts (na zonsondergang of tussen twee tijden) en als de gekozen lampen even uit zijn, kan het scherm een gedimde klok tonen of uitgaan.",
+        "data": {
+          "night": "'s Nachts",
+          "night_when": "Nacht is",
+          "night_from": "Van (tijd)",
+          "night_to": "Tot (tijd)",
+          "night_lights": "Alleen als deze lampen uit zijn",
+          "night_delay": "…en zo lang uit zijn",
+          "night_text": "Tekst onder de nachtklok (een entiteit, optioneel)",
+          "clock_color": "Kleur van de nachtklok"
+        }
+      },
+      "source": {
+        "title": "Fotobron",
+        "description": "Foto's worden naar Home Assistant gekopieerd, dus de lijst werkt ook zonder internet. Meerdere bronnen kunnen gecombineerd worden.",
+        "data": {
+          "source_type": "Waar staan de foto's?"
+        }
+      },
+      "src_icloud": {
+        "title": "Gedeeld iCloud-album",
+        "data": {
+          "url": "Link naar gedeeld album (openbare website aan)",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Gedeeld Google Foto's-album",
+        "data": {
+          "url": "Link naar gedeeld album (Delen → Link maken)",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "src_folder": {
+        "title": "Een map in Home Assistant (lokaal)",
+        "data": {
+          "path": "Map (bijv. /media/fotolijst)",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Deellink of adres van de WebDAV-map",
+          "username": "Gebruikersnaam (optioneel)",
+          "password": "Wachtwoord (optioneel)",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "src_media_source": {
+        "title": "Elke mediabron in Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Mediamap (media-source://…)",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (eigen server)",
+        "data": {
+          "url": "Immich-adres (bijv. http://192.168.1.10:2283)",
+          "api_key": "API-sleutel (Immich → Accountinstellingen → API-sleutels)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (eigen server)",
+        "data": {
+          "album": "Album",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "doorbell": {
+        "title": "Deurbel",
+        "description": "Als er gebeld wordt, tonen de gekozen schermen de camera boven alles (tik om te sluiten). Een gebeurtenis-entiteit (bijv. event.voordeur) of een binaire sensor die aangaat.",
+        "data": {
+          "name": "Naam",
+          "trigger": "Belt als dit verandert",
+          "event_type": "Alleen dit gebeurtenistype (optioneel, bijv. ring)",
+          "camera": "Camera",
+          "screens": "Toon op deze schermen",
+          "duration": "Gedurende",
+          "chime": "Speel een bel af op de schermen",
+          "volume": "Volume van de bel overdag",
+          "volume_night": "Volume van de bel 's nachts",
+          "quiet_from": "Nachtvolume vanaf",
+          "quiet_to": "Nachtvolume tot"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Dat scherm bestaat niet.",
+      "no_photos": "De bron werkt maar heeft nog geen foto's.",
+      "cannot_read": "Kon de foto's niet lezen: {error}",
+      "invalid_auth": "Verkeerde API-sleutel.",
+      "cannot_connect": "Kon de server niet bereiken."
+    },
+    "abort": {
+      "already_configured": "Dit scherm is al ingesteld.",
+      "no_screens": "Voeg eerst een scherm toe.",
+      "no_synology": "Geen Synology Photos gevonden – stel eerst de Synology DSM-integratie in."
+    }
+  },
+  "options": {
+    "step": {
+      "screen": {
+        "title": "Het scherm",
+        "description": "Kies het scherm en het dashboard dat het toont. Fotolijst, nachtklok en deurcamera komen eroverheen.",
+        "data": {
+          "media_player": "Scherm",
+          "name": "Naam",
+          "dashboard": "Dashboard",
+          "notify": "Dit telefoon melden als het scherm niet te herstellen is (optioneel)",
+          "browser_mod_id": "browser_mod-browser-ID voor donker thema (optioneel, bijv. CAST)"
+        }
+      },
+      "view": {
+        "title": "Startweergave",
+        "data": {
+          "view": "Weergave waar het scherm altijd naar terugkeert",
+          "add_card": "Voeg de Dashboard Casting-kaart voor mij toe aan deze weergave"
+        }
+      },
+      "idle": {
+        "title": "Als niemand het scherm gebruikt",
+        "description": "Tikken op de fotolijst toont het dashboard; na de gekozen tijd komt de lijst terug. Aanwezigheidssensoren en ‘dashboard vasthouden’-entiteiten (bijv. een open recept) houden dat tegen.",
+        "data": {
+          "idle": "Toon",
+          "idle_after": "Na",
+          "sources": "Fotobronnen",
+          "seconds": "Seconden per foto",
+          "shuffle": "Willekeurig",
+          "weather": "Weer in de hoek (optioneel)",
+          "presence": "Aanwezigheidssensoren (blijven zolang er iemand is)",
+          "hold": "Dashboard houden zolang een hiervan aan is",
+          "keep_on": "Startweergave opnieuw casten als het scherm een minuut uit is"
+        }
+      },
+      "night": {
+        "title": "Nacht",
+        "description": "'s Nachts (na zonsondergang of tussen twee tijden) en als de gekozen lampen even uit zijn, kan het scherm een gedimde klok tonen of uitgaan.",
+        "data": {
+          "night": "'s Nachts",
+          "night_when": "Nacht is",
+          "night_from": "Van (tijd)",
+          "night_to": "Tot (tijd)",
+          "night_lights": "Alleen als deze lampen uit zijn",
+          "night_delay": "…en zo lang uit zijn",
+          "night_text": "Tekst onder de nachtklok (een entiteit, optioneel)",
+          "clock_color": "Kleur van de nachtklok"
+        }
+      },
+      "source": {
+        "title": "Fotobron",
+        "description": "Foto's worden naar Home Assistant gekopieerd, dus de lijst werkt ook zonder internet. Meerdere bronnen kunnen gecombineerd worden.",
+        "data": {
+          "source_type": "Waar staan de foto's?"
+        }
+      },
+      "src_icloud": {
+        "title": "Gedeeld iCloud-album",
+        "data": {
+          "url": "Link naar gedeeld album (openbare website aan)",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Gedeeld Google Foto's-album",
+        "data": {
+          "url": "Link naar gedeeld album (Delen → Link maken)",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "src_folder": {
+        "title": "Een map in Home Assistant (lokaal)",
+        "data": {
+          "path": "Map (bijv. /media/fotolijst)",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Deellink of adres van de WebDAV-map",
+          "username": "Gebruikersnaam (optioneel)",
+          "password": "Wachtwoord (optioneel)",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "src_media_source": {
+        "title": "Elke mediabron in Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Mediamap (media-source://…)",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (eigen server)",
+        "data": {
+          "url": "Immich-adres (bijv. http://192.168.1.10:2283)",
+          "api_key": "API-sleutel (Immich → Accountinstellingen → API-sleutels)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (eigen server)",
+        "data": {
+          "album": "Album",
+          "name": "Naam",
+          "refresh": "Zoek naar nieuwe foto's elke",
+          "max_photos": "Maximaal (nieuwste eerst)"
+        }
+      },
+      "doorbell": {
+        "title": "Deurbel",
+        "description": "Als er gebeld wordt, tonen de gekozen schermen de camera boven alles (tik om te sluiten). Een gebeurtenis-entiteit (bijv. event.voordeur) of een binaire sensor die aangaat.",
+        "data": {
+          "name": "Naam",
+          "trigger": "Belt als dit verandert",
+          "event_type": "Alleen dit gebeurtenistype (optioneel, bijv. ring)",
+          "camera": "Camera",
+          "screens": "Toon op deze schermen",
+          "duration": "Gedurende",
+          "chime": "Speel een bel af op de schermen",
+          "volume": "Volume van de bel overdag",
+          "volume_night": "Volume van de bel 's nachts",
+          "quiet_from": "Nachtvolume vanaf",
+          "quiet_to": "Nachtvolume tot"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Dat scherm bestaat niet.",
+      "no_photos": "De bron werkt maar heeft nog geen foto's.",
+      "cannot_read": "Kon de foto's niet lezen: {error}",
+      "invalid_auth": "Verkeerde API-sleutel.",
+      "cannot_connect": "Kon de server niet bereiken."
+    },
+    "abort": {
+      "no_synology": "Geen Synology Photos gevonden – stel eerst de Synology DSM-integratie in."
+    }
+  },
+  "selector": {
+    "idle": {
+      "options": {
+        "frame": "Fotolijst",
+        "clock": "Klok",
+        "none": "Dashboard houden"
+      }
+    },
+    "night": {
+      "options": {
+        "none": "Zoals overdag",
+        "clock": "Gedimde nachtklok",
+        "off": "Scherm uit (Googles eigen klok)"
+      }
+    },
+    "night_when": {
+      "options": {
+        "sun": "Na zonsondergang",
+        "time": "Tussen twee tijden"
+      }
+    },
+    "source_type": {
+      "options": {
+        "icloud": "Gedeeld iCloud-album",
+        "google_photos": "Gedeeld Google Foto's-album",
+        "folder": "Een map in Home Assistant (lokaal)",
+        "immich": "Immich (eigen server)",
+        "synology": "Synology Photos (NAS)",
+        "media_source": "Elke mediabron in Home Assistant (Jellyfin, Plex, DLNA …)",
+        "webdav": "Nextcloud / WebDAV"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Toont",
+        "state": {
+          "dashboard": "Dashboard",
+          "frame": "Fotolijst",
+          "clock": "Klok",
+          "off": "Uit"
+        }
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Automatisch"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Verbonden"
+      }
+    },
+    "button": {
+      "cast_home": {
+        "name": "Startweergave tonen"
+      },
+      "refresh": {
+        "name": "Foto's nu ophalen"
+      },
+      "test_ring": {
+        "name": "Bel testen"
+      }
+    },
+    "sensor": {
+      "photos": {
+        "name": "Foto's"
+      }
+    }
+  },
+  "services": {
+    "show_view": {
+      "name": "Een weergave even tonen",
+      "description": "Toont een andere weergave op de schermen en daarna weer de startweergave.",
+      "fields": {
+        "screen": {
+          "name": "Schermen",
+          "description": "Schermen"
+        },
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "Dashboard"
+        },
+        "view": {
+          "name": "Weergave (pad)",
+          "description": "Weergave (pad)"
+        },
+        "seconds": {
+          "name": "Seconden",
+          "description": "Seconden"
+        }
+      }
+    },
+    "home": {
+      "name": "Startweergave tonen",
+      "description": "Cast nu (stil) de startweergave en toont het dashboard.",
+      "fields": {
+        "screen": {
+          "name": "Schermen",
+          "description": "Schermen"
+        }
+      }
+    },
+    "refresh_photos": {
+      "name": "Foto's ophalen",
+      "description": "Zoekt nu in alle bronnen naar nieuwe foto's."
+    }
+  }
+}

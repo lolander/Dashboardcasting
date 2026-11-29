@@ -1,0 +1,436 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lägg till i Dashboard Casting",
+        "menu_options": {
+          "add_screen": "En skärm (Nest Hub, Chromecast …)",
+          "add_source": "En bildkälla",
+          "add_doorbell": "En dörrklocka"
+        }
+      },
+      "screen": {
+        "title": "Skärmen",
+        "description": "Välj skärmen och vilken dashboard den visar. Bildramen, nattklockan och dörrkameran ritas ovanpå den dashboarden.",
+        "data": {
+          "media_player": "Skärm",
+          "name": "Namn",
+          "dashboard": "Dashboard",
+          "notify": "Meddela den här telefonen om skärmen inte går att laga (valfritt)",
+          "browser_mod_id": "browser_mod-webbläsar-ID för mörkt tema (valfritt, t.ex. CAST)"
+        }
+      },
+      "view": {
+        "title": "Hemvy",
+        "data": {
+          "view": "Vyn som skärmen alltid går tillbaka till",
+          "add_card": "Lägg till Dashboard Casting-kortet i vyn åt mig"
+        }
+      },
+      "idle": {
+        "title": "När ingen använder skärmen",
+        "description": "Tryck på bildramen visar dashboarden; efter vald tid kommer bildramen tillbaka. Närvarosensorer och entiteter som håller kvar dashboarden (t.ex. ett öppet recept) väntar med det.",
+        "data": {
+          "idle": "Visa",
+          "idle_after": "Efter",
+          "sources": "Bildkällor",
+          "seconds": "Sekunder per bild",
+          "shuffle": "Blanda",
+          "weather": "Väder i hörnet (valfritt)",
+          "presence": "Närvarosensorer (stå kvar medan någon är där)",
+          "hold": "Håll kvar dashboarden medan någon av dessa är på",
+          "keep_on": "Casta hemvyn igen när skärmen varit av en minut"
+        }
+      },
+      "night": {
+        "title": "Natt",
+        "description": "På natten (efter solnedgång, eller mellan två klockslag) och när valda lampor varit släckta en stund kan skärmen visa en dämpad klocka eller stängas av.",
+        "data": {
+          "night": "På natten",
+          "night_when": "Natt är",
+          "night_from": "Från (klockslag)",
+          "night_to": "Till (klockslag)",
+          "night_lights": "Bara när dessa lampor är släckta",
+          "night_delay": "…och varit släckta i",
+          "night_text": "Text under nattklockan (en entitet, valfritt)",
+          "clock_color": "Nattklockans färg"
+        }
+      },
+      "source": {
+        "title": "Bildkälla",
+        "description": "Bilderna kopieras till Home Assistant, så bildramen fungerar även utan internet. Flera källor kan blandas på en skärm.",
+        "data": {
+          "source_type": "Var finns bilderna?"
+        }
+      },
+      "src_icloud": {
+        "title": "Delat iCloud-album",
+        "data": {
+          "url": "Länk till delat album (Offentlig webbplats på)",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Delat Google Foto-album",
+        "data": {
+          "url": "Länk till delat album (Dela → Skapa länk)",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "src_folder": {
+        "title": "En mapp i Home Assistant (lokalt)",
+        "data": {
+          "path": "Mapp (t.ex. /media/bildram)",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Delningslänk eller WebDAV-mappens adress",
+          "username": "Användarnamn (valfritt)",
+          "password": "Lösenord (valfritt)",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "src_media_source": {
+        "title": "Valfri mediakälla i Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Mediamapp (media-source://…)",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (egen server)",
+        "data": {
+          "url": "Immich-adress (t.ex. http://192.168.1.10:2283)",
+          "api_key": "API-nyckel (Immich → Kontoinställningar → API-nycklar)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (egen server)",
+        "data": {
+          "album": "Album",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "doorbell": {
+        "title": "Dörrklocka",
+        "description": "När det ringer visar valda skärmar kameran ovanpå allt (tryck för att stänga). En händelseentitet (t.ex. event.ytterdorren) eller en binär sensor som slår till.",
+        "data": {
+          "name": "Namn",
+          "trigger": "Ringer när den här ändras",
+          "event_type": "Bara den här händelsetypen (valfritt, t.ex. ring)",
+          "camera": "Kamera",
+          "screens": "Visa på dessa skärmar",
+          "duration": "I",
+          "chime": "Spela en ringsignal på skärmarna",
+          "volume": "Ringsignalens volym dagtid",
+          "volume_night": "Ringsignalens volym nattetid",
+          "quiet_from": "Nattvolym från",
+          "quiet_to": "Nattvolym till"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Den skärmen finns inte.",
+      "no_photos": "Källan fungerar men har inga bilder än.",
+      "cannot_read": "Kunde inte läsa bilderna: {error}",
+      "invalid_auth": "Fel API-nyckel.",
+      "cannot_connect": "Kunde inte nå servern."
+    },
+    "abort": {
+      "already_configured": "Skärmen är redan inställd.",
+      "no_screens": "Lägg till en skärm först.",
+      "no_synology": "Hittade inga Synology Photos – lägg först till integrationen Synology DSM."
+    }
+  },
+  "options": {
+    "step": {
+      "screen": {
+        "title": "Skärmen",
+        "description": "Välj skärmen och vilken dashboard den visar. Bildramen, nattklockan och dörrkameran ritas ovanpå den dashboarden.",
+        "data": {
+          "media_player": "Skärm",
+          "name": "Namn",
+          "dashboard": "Dashboard",
+          "notify": "Meddela den här telefonen om skärmen inte går att laga (valfritt)",
+          "browser_mod_id": "browser_mod-webbläsar-ID för mörkt tema (valfritt, t.ex. CAST)"
+        }
+      },
+      "view": {
+        "title": "Hemvy",
+        "data": {
+          "view": "Vyn som skärmen alltid går tillbaka till",
+          "add_card": "Lägg till Dashboard Casting-kortet i vyn åt mig"
+        }
+      },
+      "idle": {
+        "title": "När ingen använder skärmen",
+        "description": "Tryck på bildramen visar dashboarden; efter vald tid kommer bildramen tillbaka. Närvarosensorer och entiteter som håller kvar dashboarden (t.ex. ett öppet recept) väntar med det.",
+        "data": {
+          "idle": "Visa",
+          "idle_after": "Efter",
+          "sources": "Bildkällor",
+          "seconds": "Sekunder per bild",
+          "shuffle": "Blanda",
+          "weather": "Väder i hörnet (valfritt)",
+          "presence": "Närvarosensorer (stå kvar medan någon är där)",
+          "hold": "Håll kvar dashboarden medan någon av dessa är på",
+          "keep_on": "Casta hemvyn igen när skärmen varit av en minut"
+        }
+      },
+      "night": {
+        "title": "Natt",
+        "description": "På natten (efter solnedgång, eller mellan två klockslag) och när valda lampor varit släckta en stund kan skärmen visa en dämpad klocka eller stängas av.",
+        "data": {
+          "night": "På natten",
+          "night_when": "Natt är",
+          "night_from": "Från (klockslag)",
+          "night_to": "Till (klockslag)",
+          "night_lights": "Bara när dessa lampor är släckta",
+          "night_delay": "…och varit släckta i",
+          "night_text": "Text under nattklockan (en entitet, valfritt)",
+          "clock_color": "Nattklockans färg"
+        }
+      },
+      "source": {
+        "title": "Bildkälla",
+        "description": "Bilderna kopieras till Home Assistant, så bildramen fungerar även utan internet. Flera källor kan blandas på en skärm.",
+        "data": {
+          "source_type": "Var finns bilderna?"
+        }
+      },
+      "src_icloud": {
+        "title": "Delat iCloud-album",
+        "data": {
+          "url": "Länk till delat album (Offentlig webbplats på)",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Delat Google Foto-album",
+        "data": {
+          "url": "Länk till delat album (Dela → Skapa länk)",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "src_folder": {
+        "title": "En mapp i Home Assistant (lokalt)",
+        "data": {
+          "path": "Mapp (t.ex. /media/bildram)",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Delningslänk eller WebDAV-mappens adress",
+          "username": "Användarnamn (valfritt)",
+          "password": "Lösenord (valfritt)",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "src_media_source": {
+        "title": "Valfri mediakälla i Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Mediamapp (media-source://…)",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (egen server)",
+        "data": {
+          "url": "Immich-adress (t.ex. http://192.168.1.10:2283)",
+          "api_key": "API-nyckel (Immich → Kontoinställningar → API-nycklar)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (egen server)",
+        "data": {
+          "album": "Album",
+          "name": "Namn",
+          "refresh": "Leta efter nya bilder var",
+          "max_photos": "Högst (nyaste först)"
+        }
+      },
+      "doorbell": {
+        "title": "Dörrklocka",
+        "description": "När det ringer visar valda skärmar kameran ovanpå allt (tryck för att stänga). En händelseentitet (t.ex. event.ytterdorren) eller en binär sensor som slår till.",
+        "data": {
+          "name": "Namn",
+          "trigger": "Ringer när den här ändras",
+          "event_type": "Bara den här händelsetypen (valfritt, t.ex. ring)",
+          "camera": "Kamera",
+          "screens": "Visa på dessa skärmar",
+          "duration": "I",
+          "chime": "Spela en ringsignal på skärmarna",
+          "volume": "Ringsignalens volym dagtid",
+          "volume_night": "Ringsignalens volym nattetid",
+          "quiet_from": "Nattvolym från",
+          "quiet_to": "Nattvolym till"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Den skärmen finns inte.",
+      "no_photos": "Källan fungerar men har inga bilder än.",
+      "cannot_read": "Kunde inte läsa bilderna: {error}",
+      "invalid_auth": "Fel API-nyckel.",
+      "cannot_connect": "Kunde inte nå servern."
+    },
+    "abort": {
+      "no_synology": "Hittade inga Synology Photos – lägg först till integrationen Synology DSM."
+    }
+  },
+  "selector": {
+    "idle": {
+      "options": {
+        "frame": "Bildram",
+        "clock": "Klocka",
+        "none": "Behåll dashboarden"
+      }
+    },
+    "night": {
+      "options": {
+        "none": "Samma som dagtid",
+        "clock": "Dämpad nattklocka",
+        "off": "Stäng av skärmen (Googles egen klocka)"
+      }
+    },
+    "night_when": {
+      "options": {
+        "sun": "Efter solnedgång",
+        "time": "Mellan två klockslag"
+      }
+    },
+    "source_type": {
+      "options": {
+        "icloud": "Delat iCloud-album",
+        "google_photos": "Delat Google Foto-album",
+        "folder": "En mapp i Home Assistant (lokalt)",
+        "immich": "Immich (egen server)",
+        "synology": "Synology Photos (NAS)",
+        "media_source": "Valfri mediakälla i Home Assistant (Jellyfin, Plex, DLNA …)",
+        "webdav": "Nextcloud / WebDAV"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Visar",
+        "state": {
+          "dashboard": "Dashboard",
+          "frame": "Bildram",
+          "clock": "Klocka",
+          "off": "Av"
+        }
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Automatik"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Ansluten"
+      }
+    },
+    "button": {
+      "cast_home": {
+        "name": "Visa hemvyn"
+      },
+      "refresh": {
+        "name": "Hämta bilder nu"
+      },
+      "test_ring": {
+        "name": "Testa ringning"
+      }
+    },
+    "sensor": {
+      "photos": {
+        "name": "Bilder"
+      }
+    }
+  },
+  "services": {
+    "show_view": {
+      "name": "Visa en vy en stund",
+      "description": "Visar en annan dashboard-vy på skärmarna och sedan hemvyn igen.",
+      "fields": {
+        "screen": {
+          "name": "Skärmar",
+          "description": "Skärmar"
+        },
+        "dashboard": {
+          "name": "Dashboard",
+          "description": "Dashboard"
+        },
+        "view": {
+          "name": "Vy (sökväg)",
+          "description": "Vy (sökväg)"
+        },
+        "seconds": {
+          "name": "Sekunder",
+          "description": "Sekunder"
+        }
+      }
+    },
+    "home": {
+      "name": "Visa hemvyn",
+      "description": "Castar hemvyn nu (tyst) och visar dashboarden.",
+      "fields": {
+        "screen": {
+          "name": "Skärmar",
+          "description": "Skärmar"
+        }
+      }
+    },
+    "refresh_photos": {
+      "name": "Hämta bilder",
+      "description": "Letar efter nya bilder i alla källor nu."
+    }
+  }
+}

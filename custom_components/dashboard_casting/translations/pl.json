@@ -1,0 +1,436 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dodaj do Dashboard Casting",
+        "menu_options": {
+          "add_screen": "Ekran (Nest Hub, Chromecast …)",
+          "add_source": "Źródło zdjęć",
+          "add_doorbell": "Dzwonek do drzwi"
+        }
+      },
+      "screen": {
+        "title": "Ekran",
+        "description": "Wybierz ekran i wyświetlany pulpit. Ramka, zegar nocny i kamera są rysowane na nim.",
+        "data": {
+          "media_player": "Ekran",
+          "name": "Nazwa",
+          "dashboard": "Pulpit",
+          "notify": "Powiadom ten telefon, gdy ekranu nie da się naprawić (opcjonalnie)",
+          "browser_mod_id": "ID przeglądarki browser_mod dla ciemnego motywu (opcjonalnie, np. CAST)"
+        }
+      },
+      "view": {
+        "title": "Widok główny",
+        "data": {
+          "view": "Widok, do którego ekran zawsze wraca",
+          "add_card": "Dodaj za mnie kartę Dashboard Casting do tego widoku"
+        }
+      },
+      "idle": {
+        "title": "Gdy nikt nie używa ekranu",
+        "description": "Dotknięcie ramki pokazuje pulpit; po wybranym czasie ramka wraca. Czujniki obecności i encje „zatrzymaj pulpit” (np. otwarty przepis) to opóźniają.",
+        "data": {
+          "idle": "Pokaż",
+          "idle_after": "Po",
+          "sources": "Źródła zdjęć",
+          "seconds": "Sekund na zdjęcie",
+          "shuffle": "Losowo",
+          "weather": "Pogoda w rogu (opcjonalnie)",
+          "presence": "Czujniki obecności (zostań, gdy ktoś jest)",
+          "hold": "Zatrzymaj pulpit, gdy któraś z nich jest włączona",
+          "keep_on": "Ponownie przesyłaj widok główny, gdy ekran był wyłączony minutę"
+        }
+      },
+      "night": {
+        "title": "Noc",
+        "description": "W nocy (po zachodzie słońca lub między dwiema godzinami), gdy wybrane światła są chwilę wyłączone, ekran może pokazać przyciemniony zegar albo się wyłączyć.",
+        "data": {
+          "night": "W nocy",
+          "night_when": "Noc to",
+          "night_from": "Od (godzina)",
+          "night_to": "Do (godzina)",
+          "night_lights": "Tylko gdy te światła są wyłączone",
+          "night_delay": "…i są wyłączone od",
+          "night_text": "Tekst pod zegarem nocnym (encja, opcjonalnie)",
+          "clock_color": "Kolor zegara nocnego"
+        }
+      },
+      "source": {
+        "title": "Źródło zdjęć",
+        "description": "Zdjęcia są kopiowane do Home Assistant, więc ramka działa bez internetu. Można łączyć kilka źródeł.",
+        "data": {
+          "source_type": "Gdzie są zdjęcia?"
+        }
+      },
+      "src_icloud": {
+        "title": "Udostępniony album iCloud",
+        "data": {
+          "url": "Link do udostępnionego albumu (publiczna witryna włączona)",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Udostępniony album Zdjęć Google",
+        "data": {
+          "url": "Link do udostępnionego albumu (Udostępnij → Utwórz link)",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "src_folder": {
+        "title": "Folder w Home Assistant (lokalnie)",
+        "data": {
+          "path": "Folder (np. /media/ramka)",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Link udostępnienia lub adres folderu WebDAV",
+          "username": "Nazwa użytkownika (opcjonalnie)",
+          "password": "Hasło (opcjonalnie)",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "src_media_source": {
+        "title": "Dowolne źródło multimediów Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Folder multimediów (media-source://…)",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (własny serwer)",
+        "data": {
+          "url": "Adres Immich (np. http://192.168.1.10:2283)",
+          "api_key": "Klucz API (Immich → Ustawienia konta → Klucze API)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (własny serwer)",
+        "data": {
+          "album": "Album",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "doorbell": {
+        "title": "Dzwonek",
+        "description": "Gdy zadzwoni, wybrane ekrany pokazują kamerę nad wszystkim (dotknij, aby zamknąć). Encja zdarzenia (np. event.drzwi) lub czujnik binarny, który się włącza.",
+        "data": {
+          "name": "Nazwa",
+          "trigger": "Dzwoni, gdy to się zmieni",
+          "event_type": "Tylko ten typ zdarzenia (opcjonalnie, np. ring)",
+          "camera": "Kamera",
+          "screens": "Pokaż na tych ekranach",
+          "duration": "Przez",
+          "chime": "Odtwórz dzwonek na ekranach",
+          "volume": "Głośność dzwonka w dzień",
+          "volume_night": "Głośność dzwonka w nocy",
+          "quiet_from": "Głośność nocna od",
+          "quiet_to": "Głośność nocna do"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Taki ekran nie istnieje.",
+      "no_photos": "Źródło działa, ale nie ma jeszcze zdjęć.",
+      "cannot_read": "Nie udało się odczytać zdjęć: {error}",
+      "invalid_auth": "Błędny klucz API.",
+      "cannot_connect": "Nie można połączyć się z serwerem."
+    },
+    "abort": {
+      "already_configured": "Ten ekran jest już skonfigurowany.",
+      "no_screens": "Najpierw dodaj ekran.",
+      "no_synology": "Nie znaleziono Synology Photos – najpierw skonfiguruj integrację Synology DSM."
+    }
+  },
+  "options": {
+    "step": {
+      "screen": {
+        "title": "Ekran",
+        "description": "Wybierz ekran i wyświetlany pulpit. Ramka, zegar nocny i kamera są rysowane na nim.",
+        "data": {
+          "media_player": "Ekran",
+          "name": "Nazwa",
+          "dashboard": "Pulpit",
+          "notify": "Powiadom ten telefon, gdy ekranu nie da się naprawić (opcjonalnie)",
+          "browser_mod_id": "ID przeglądarki browser_mod dla ciemnego motywu (opcjonalnie, np. CAST)"
+        }
+      },
+      "view": {
+        "title": "Widok główny",
+        "data": {
+          "view": "Widok, do którego ekran zawsze wraca",
+          "add_card": "Dodaj za mnie kartę Dashboard Casting do tego widoku"
+        }
+      },
+      "idle": {
+        "title": "Gdy nikt nie używa ekranu",
+        "description": "Dotknięcie ramki pokazuje pulpit; po wybranym czasie ramka wraca. Czujniki obecności i encje „zatrzymaj pulpit” (np. otwarty przepis) to opóźniają.",
+        "data": {
+          "idle": "Pokaż",
+          "idle_after": "Po",
+          "sources": "Źródła zdjęć",
+          "seconds": "Sekund na zdjęcie",
+          "shuffle": "Losowo",
+          "weather": "Pogoda w rogu (opcjonalnie)",
+          "presence": "Czujniki obecności (zostań, gdy ktoś jest)",
+          "hold": "Zatrzymaj pulpit, gdy któraś z nich jest włączona",
+          "keep_on": "Ponownie przesyłaj widok główny, gdy ekran był wyłączony minutę"
+        }
+      },
+      "night": {
+        "title": "Noc",
+        "description": "W nocy (po zachodzie słońca lub między dwiema godzinami), gdy wybrane światła są chwilę wyłączone, ekran może pokazać przyciemniony zegar albo się wyłączyć.",
+        "data": {
+          "night": "W nocy",
+          "night_when": "Noc to",
+          "night_from": "Od (godzina)",
+          "night_to": "Do (godzina)",
+          "night_lights": "Tylko gdy te światła są wyłączone",
+          "night_delay": "…i są wyłączone od",
+          "night_text": "Tekst pod zegarem nocnym (encja, opcjonalnie)",
+          "clock_color": "Kolor zegara nocnego"
+        }
+      },
+      "source": {
+        "title": "Źródło zdjęć",
+        "description": "Zdjęcia są kopiowane do Home Assistant, więc ramka działa bez internetu. Można łączyć kilka źródeł.",
+        "data": {
+          "source_type": "Gdzie są zdjęcia?"
+        }
+      },
+      "src_icloud": {
+        "title": "Udostępniony album iCloud",
+        "data": {
+          "url": "Link do udostępnionego albumu (publiczna witryna włączona)",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Udostępniony album Zdjęć Google",
+        "data": {
+          "url": "Link do udostępnionego albumu (Udostępnij → Utwórz link)",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "src_folder": {
+        "title": "Folder w Home Assistant (lokalnie)",
+        "data": {
+          "path": "Folder (np. /media/ramka)",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Link udostępnienia lub adres folderu WebDAV",
+          "username": "Nazwa użytkownika (opcjonalnie)",
+          "password": "Hasło (opcjonalnie)",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "src_media_source": {
+        "title": "Dowolne źródło multimediów Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Folder multimediów (media-source://…)",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (własny serwer)",
+        "data": {
+          "url": "Adres Immich (np. http://192.168.1.10:2283)",
+          "api_key": "Klucz API (Immich → Ustawienia konta → Klucze API)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (własny serwer)",
+        "data": {
+          "album": "Album",
+          "name": "Nazwa",
+          "refresh": "Sprawdzaj nowe zdjęcia co",
+          "max_photos": "Najwyżej (najnowsze najpierw)"
+        }
+      },
+      "doorbell": {
+        "title": "Dzwonek",
+        "description": "Gdy zadzwoni, wybrane ekrany pokazują kamerę nad wszystkim (dotknij, aby zamknąć). Encja zdarzenia (np. event.drzwi) lub czujnik binarny, który się włącza.",
+        "data": {
+          "name": "Nazwa",
+          "trigger": "Dzwoni, gdy to się zmieni",
+          "event_type": "Tylko ten typ zdarzenia (opcjonalnie, np. ring)",
+          "camera": "Kamera",
+          "screens": "Pokaż na tych ekranach",
+          "duration": "Przez",
+          "chime": "Odtwórz dzwonek na ekranach",
+          "volume": "Głośność dzwonka w dzień",
+          "volume_night": "Głośność dzwonka w nocy",
+          "quiet_from": "Głośność nocna od",
+          "quiet_to": "Głośność nocna do"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Taki ekran nie istnieje.",
+      "no_photos": "Źródło działa, ale nie ma jeszcze zdjęć.",
+      "cannot_read": "Nie udało się odczytać zdjęć: {error}",
+      "invalid_auth": "Błędny klucz API.",
+      "cannot_connect": "Nie można połączyć się z serwerem."
+    },
+    "abort": {
+      "no_synology": "Nie znaleziono Synology Photos – najpierw skonfiguruj integrację Synology DSM."
+    }
+  },
+  "selector": {
+    "idle": {
+      "options": {
+        "frame": "Ramka na zdjęcia",
+        "clock": "Zegar",
+        "none": "Zostaw pulpit"
+      }
+    },
+    "night": {
+      "options": {
+        "none": "Jak w dzień",
+        "clock": "Przyciemniony zegar nocny",
+        "off": "Wyłącz ekran (zegar Google)"
+      }
+    },
+    "night_when": {
+      "options": {
+        "sun": "Po zachodzie słońca",
+        "time": "Między dwiema godzinami"
+      }
+    },
+    "source_type": {
+      "options": {
+        "icloud": "Udostępniony album iCloud",
+        "google_photos": "Udostępniony album Zdjęć Google",
+        "folder": "Folder w Home Assistant (lokalnie)",
+        "immich": "Immich (własny serwer)",
+        "synology": "Synology Photos (NAS)",
+        "media_source": "Dowolne źródło multimediów Home Assistant (Jellyfin, Plex, DLNA …)",
+        "webdav": "Nextcloud / WebDAV"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Wyświetla",
+        "state": {
+          "dashboard": "Pulpit",
+          "frame": "Ramka na zdjęcia",
+          "clock": "Zegar",
+          "off": "Wyłączony"
+        }
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Automatycznie"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Połączony"
+      }
+    },
+    "button": {
+      "cast_home": {
+        "name": "Pokaż widok główny"
+      },
+      "refresh": {
+        "name": "Pobierz zdjęcia teraz"
+      },
+      "test_ring": {
+        "name": "Testuj dzwonek"
+      }
+    },
+    "sensor": {
+      "photos": {
+        "name": "Zdjęcia"
+      }
+    }
+  },
+  "services": {
+    "show_view": {
+      "name": "Pokaż widok na chwilę",
+      "description": "Pokazuje inny widok na ekranach, a potem znów widok główny.",
+      "fields": {
+        "screen": {
+          "name": "Ekrany",
+          "description": "Ekrany"
+        },
+        "dashboard": {
+          "name": "Pulpit",
+          "description": "Pulpit"
+        },
+        "view": {
+          "name": "Widok (ścieżka)",
+          "description": "Widok (ścieżka)"
+        },
+        "seconds": {
+          "name": "Sekundy",
+          "description": "Sekundy"
+        }
+      }
+    },
+    "home": {
+      "name": "Pokaż widok główny",
+      "description": "Przesyła teraz (cicho) widok główny i pokazuje pulpit.",
+      "fields": {
+        "screen": {
+          "name": "Ekrany",
+          "description": "Ekrany"
+        }
+      }
+    },
+    "refresh_photos": {
+      "name": "Pobierz zdjęcia",
+      "description": "Sprawdza teraz wszystkie źródła pod kątem nowych zdjęć."
+    }
+  }
+}

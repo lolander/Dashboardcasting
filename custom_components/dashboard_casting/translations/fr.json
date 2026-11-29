@@ -1,0 +1,436 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ajouter à Dashboard Casting",
+        "menu_options": {
+          "add_screen": "Un écran (Nest Hub, Chromecast …)",
+          "add_source": "Une source de photos",
+          "add_doorbell": "Une sonnette"
+        }
+      },
+      "screen": {
+        "title": "L'écran",
+        "description": "Choisissez l'écran et le tableau de bord affiché. Le cadre photo, l'horloge de nuit et la caméra s'affichent par-dessus.",
+        "data": {
+          "media_player": "Écran",
+          "name": "Nom",
+          "dashboard": "Tableau de bord",
+          "notify": "Prévenir ce téléphone si l'écran ne peut pas être réparé (facultatif)",
+          "browser_mod_id": "ID de navigateur browser_mod pour le thème sombre (facultatif, ex. CAST)"
+        }
+      },
+      "view": {
+        "title": "Vue d'accueil",
+        "data": {
+          "view": "Vue à laquelle l'écran revient toujours",
+          "add_card": "Ajouter la carte Dashboard Casting à cette vue pour moi"
+        }
+      },
+      "idle": {
+        "title": "Quand personne n'utilise l'écran",
+        "description": "Toucher le cadre affiche le tableau de bord ; il revient après le délai choisi. Les capteurs de présence et les entités « garder le tableau » (ex. une recette ouverte) le retiennent.",
+        "data": {
+          "idle": "Afficher",
+          "idle_after": "Après",
+          "sources": "Sources de photos",
+          "seconds": "Secondes par photo",
+          "shuffle": "Aléatoire",
+          "weather": "Météo dans le coin (facultatif)",
+          "presence": "Capteurs de présence (rester tant que quelqu'un est là)",
+          "hold": "Garder le tableau tant que l'une de ces entités est active",
+          "keep_on": "Recaster la vue d'accueil quand l'écran est éteint depuis une minute"
+        }
+      },
+      "night": {
+        "title": "Nuit",
+        "description": "La nuit (après le coucher du soleil ou entre deux heures) et quand les lumières choisies sont éteintes depuis un moment, l'écran peut afficher une horloge tamisée ou s'éteindre.",
+        "data": {
+          "night": "La nuit",
+          "night_when": "La nuit, c'est",
+          "night_from": "De (heure)",
+          "night_to": "À (heure)",
+          "night_lights": "Seulement si ces lumières sont éteintes",
+          "night_delay": "…et éteintes depuis",
+          "night_text": "Texte sous l'horloge de nuit (une entité, facultatif)",
+          "clock_color": "Couleur de l'horloge de nuit"
+        }
+      },
+      "source": {
+        "title": "Source de photos",
+        "description": "Les photos sont copiées dans Home Assistant : le cadre fonctionne même sans internet. Plusieurs sources peuvent être combinées.",
+        "data": {
+          "source_type": "Où sont les photos ?"
+        }
+      },
+      "src_icloud": {
+        "title": "Album iCloud partagé",
+        "data": {
+          "url": "Lien de l'album partagé (site web public activé)",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Album Google Photos partagé",
+        "data": {
+          "url": "Lien de l'album partagé (Partager → Créer un lien)",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "src_folder": {
+        "title": "Un dossier dans Home Assistant (local)",
+        "data": {
+          "path": "Dossier (ex. /media/cadre)",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Lien de partage ou adresse du dossier WebDAV",
+          "username": "Nom d'utilisateur (facultatif)",
+          "password": "Mot de passe (facultatif)",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "src_media_source": {
+        "title": "Toute source média de Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Dossier média (media-source://…)",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (serveur local)",
+        "data": {
+          "url": "Adresse Immich (ex. http://192.168.1.10:2283)",
+          "api_key": "Clé API (Immich → Paramètres du compte → Clés API)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (serveur local)",
+        "data": {
+          "album": "Album",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "doorbell": {
+        "title": "Sonnette",
+        "description": "Quand ça sonne, les écrans choisis affichent la caméra par-dessus tout (toucher pour fermer). Une entité d'événement (ex. event.porte) ou un capteur binaire qui s'active.",
+        "data": {
+          "name": "Nom",
+          "trigger": "Sonne quand ceci change",
+          "event_type": "Seulement ce type d'événement (facultatif, ex. ring)",
+          "camera": "Caméra",
+          "screens": "Afficher sur ces écrans",
+          "duration": "Pendant",
+          "chime": "Jouer un carillon sur les écrans",
+          "volume": "Volume du carillon le jour",
+          "volume_night": "Volume du carillon la nuit",
+          "quiet_from": "Volume de nuit à partir de",
+          "quiet_to": "Volume de nuit jusqu'à"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Cet écran n'existe pas.",
+      "no_photos": "La source fonctionne mais n'a pas encore de photos.",
+      "cannot_read": "Impossible de lire les photos : {error}",
+      "invalid_auth": "Clé API incorrecte.",
+      "cannot_connect": "Serveur injoignable."
+    },
+    "abort": {
+      "already_configured": "Cet écran est déjà configuré.",
+      "no_screens": "Ajoutez d'abord un écran.",
+      "no_synology": "Aucun Synology Photos trouvé – configurez d'abord l'intégration Synology DSM."
+    }
+  },
+  "options": {
+    "step": {
+      "screen": {
+        "title": "L'écran",
+        "description": "Choisissez l'écran et le tableau de bord affiché. Le cadre photo, l'horloge de nuit et la caméra s'affichent par-dessus.",
+        "data": {
+          "media_player": "Écran",
+          "name": "Nom",
+          "dashboard": "Tableau de bord",
+          "notify": "Prévenir ce téléphone si l'écran ne peut pas être réparé (facultatif)",
+          "browser_mod_id": "ID de navigateur browser_mod pour le thème sombre (facultatif, ex. CAST)"
+        }
+      },
+      "view": {
+        "title": "Vue d'accueil",
+        "data": {
+          "view": "Vue à laquelle l'écran revient toujours",
+          "add_card": "Ajouter la carte Dashboard Casting à cette vue pour moi"
+        }
+      },
+      "idle": {
+        "title": "Quand personne n'utilise l'écran",
+        "description": "Toucher le cadre affiche le tableau de bord ; il revient après le délai choisi. Les capteurs de présence et les entités « garder le tableau » (ex. une recette ouverte) le retiennent.",
+        "data": {
+          "idle": "Afficher",
+          "idle_after": "Après",
+          "sources": "Sources de photos",
+          "seconds": "Secondes par photo",
+          "shuffle": "Aléatoire",
+          "weather": "Météo dans le coin (facultatif)",
+          "presence": "Capteurs de présence (rester tant que quelqu'un est là)",
+          "hold": "Garder le tableau tant que l'une de ces entités est active",
+          "keep_on": "Recaster la vue d'accueil quand l'écran est éteint depuis une minute"
+        }
+      },
+      "night": {
+        "title": "Nuit",
+        "description": "La nuit (après le coucher du soleil ou entre deux heures) et quand les lumières choisies sont éteintes depuis un moment, l'écran peut afficher une horloge tamisée ou s'éteindre.",
+        "data": {
+          "night": "La nuit",
+          "night_when": "La nuit, c'est",
+          "night_from": "De (heure)",
+          "night_to": "À (heure)",
+          "night_lights": "Seulement si ces lumières sont éteintes",
+          "night_delay": "…et éteintes depuis",
+          "night_text": "Texte sous l'horloge de nuit (une entité, facultatif)",
+          "clock_color": "Couleur de l'horloge de nuit"
+        }
+      },
+      "source": {
+        "title": "Source de photos",
+        "description": "Les photos sont copiées dans Home Assistant : le cadre fonctionne même sans internet. Plusieurs sources peuvent être combinées.",
+        "data": {
+          "source_type": "Où sont les photos ?"
+        }
+      },
+      "src_icloud": {
+        "title": "Album iCloud partagé",
+        "data": {
+          "url": "Lien de l'album partagé (site web public activé)",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Album Google Photos partagé",
+        "data": {
+          "url": "Lien de l'album partagé (Partager → Créer un lien)",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "src_folder": {
+        "title": "Un dossier dans Home Assistant (local)",
+        "data": {
+          "path": "Dossier (ex. /media/cadre)",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Lien de partage ou adresse du dossier WebDAV",
+          "username": "Nom d'utilisateur (facultatif)",
+          "password": "Mot de passe (facultatif)",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "src_media_source": {
+        "title": "Toute source média de Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Dossier média (media-source://…)",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (serveur local)",
+        "data": {
+          "url": "Adresse Immich (ex. http://192.168.1.10:2283)",
+          "api_key": "Clé API (Immich → Paramètres du compte → Clés API)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (serveur local)",
+        "data": {
+          "album": "Album",
+          "name": "Nom",
+          "refresh": "Chercher de nouvelles photos toutes les",
+          "max_photos": "Au plus (plus récentes d'abord)"
+        }
+      },
+      "doorbell": {
+        "title": "Sonnette",
+        "description": "Quand ça sonne, les écrans choisis affichent la caméra par-dessus tout (toucher pour fermer). Une entité d'événement (ex. event.porte) ou un capteur binaire qui s'active.",
+        "data": {
+          "name": "Nom",
+          "trigger": "Sonne quand ceci change",
+          "event_type": "Seulement ce type d'événement (facultatif, ex. ring)",
+          "camera": "Caméra",
+          "screens": "Afficher sur ces écrans",
+          "duration": "Pendant",
+          "chime": "Jouer un carillon sur les écrans",
+          "volume": "Volume du carillon le jour",
+          "volume_night": "Volume du carillon la nuit",
+          "quiet_from": "Volume de nuit à partir de",
+          "quiet_to": "Volume de nuit jusqu'à"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Cet écran n'existe pas.",
+      "no_photos": "La source fonctionne mais n'a pas encore de photos.",
+      "cannot_read": "Impossible de lire les photos : {error}",
+      "invalid_auth": "Clé API incorrecte.",
+      "cannot_connect": "Serveur injoignable."
+    },
+    "abort": {
+      "no_synology": "Aucun Synology Photos trouvé – configurez d'abord l'intégration Synology DSM."
+    }
+  },
+  "selector": {
+    "idle": {
+      "options": {
+        "frame": "Cadre photo",
+        "clock": "Horloge",
+        "none": "Garder le tableau de bord"
+      }
+    },
+    "night": {
+      "options": {
+        "none": "Comme le jour",
+        "clock": "Horloge de nuit tamisée",
+        "off": "Éteindre l'écran (horloge de Google)"
+      }
+    },
+    "night_when": {
+      "options": {
+        "sun": "Après le coucher du soleil",
+        "time": "Entre deux heures"
+      }
+    },
+    "source_type": {
+      "options": {
+        "icloud": "Album iCloud partagé",
+        "google_photos": "Album Google Photos partagé",
+        "folder": "Un dossier dans Home Assistant (local)",
+        "immich": "Immich (serveur local)",
+        "synology": "Synology Photos (NAS)",
+        "media_source": "Toute source média de Home Assistant (Jellyfin, Plex, DLNA …)",
+        "webdav": "Nextcloud / WebDAV"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Affiche",
+        "state": {
+          "dashboard": "Tableau de bord",
+          "frame": "Cadre photo",
+          "clock": "Horloge",
+          "off": "Éteint"
+        }
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Automatique"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Connecté"
+      }
+    },
+    "button": {
+      "cast_home": {
+        "name": "Afficher la vue d'accueil"
+      },
+      "refresh": {
+        "name": "Récupérer les photos"
+      },
+      "test_ring": {
+        "name": "Tester la sonnerie"
+      }
+    },
+    "sensor": {
+      "photos": {
+        "name": "Photos"
+      }
+    }
+  },
+  "services": {
+    "show_view": {
+      "name": "Afficher une vue un moment",
+      "description": "Affiche une autre vue sur les écrans, puis à nouveau la vue d'accueil.",
+      "fields": {
+        "screen": {
+          "name": "Écrans",
+          "description": "Écrans"
+        },
+        "dashboard": {
+          "name": "Tableau de bord",
+          "description": "Tableau de bord"
+        },
+        "view": {
+          "name": "Vue (chemin)",
+          "description": "Vue (chemin)"
+        },
+        "seconds": {
+          "name": "Secondes",
+          "description": "Secondes"
+        }
+      }
+    },
+    "home": {
+      "name": "Afficher la vue d'accueil",
+      "description": "Diffuse la vue d'accueil maintenant (sans bruit) et affiche le tableau de bord.",
+      "fields": {
+        "screen": {
+          "name": "Écrans",
+          "description": "Écrans"
+        }
+      }
+    },
+    "refresh_photos": {
+      "name": "Récupérer les photos",
+      "description": "Cherche maintenant de nouvelles photos dans toutes les sources."
+    }
+  }
+}

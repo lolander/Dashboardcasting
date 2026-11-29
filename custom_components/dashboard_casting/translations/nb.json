@@ -1,0 +1,436 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Legg til i Dashboard Casting",
+        "menu_options": {
+          "add_screen": "En skjerm (Nest Hub, Chromecast …)",
+          "add_source": "En bildekilde",
+          "add_doorbell": "En dørklokke"
+        }
+      },
+      "screen": {
+        "title": "Skjermen",
+        "description": "Velg skjermen og dashbordet den viser. Bilderammen, nattklokken og dørkameraet tegnes over dashbordet.",
+        "data": {
+          "media_player": "Skjerm",
+          "name": "Navn",
+          "dashboard": "Dashbord",
+          "notify": "Varsle denne telefonen hvis skjermen ikke kan repareres (valgfritt)",
+          "browser_mod_id": "browser_mod-nettleser-ID for mørkt tema (valgfritt, f.eks. CAST)"
+        }
+      },
+      "view": {
+        "title": "Hjemmevisning",
+        "data": {
+          "view": "Visningen skjermen alltid går tilbake til",
+          "add_card": "Legg til Dashboard Casting-kortet i visningen for meg"
+        }
+      },
+      "idle": {
+        "title": "Når ingen bruker skjermen",
+        "description": "Trykk på bilderammen viser dashbordet; etter valgt tid kommer bilderammen tilbake. Tilstedeværelsessensorer og entiteter som holder dashbordet (f.eks. en åpen oppskrift) venter med det.",
+        "data": {
+          "idle": "Vis",
+          "idle_after": "Etter",
+          "sources": "Bildekilder",
+          "seconds": "Sekunder per bilde",
+          "shuffle": "Bland",
+          "weather": "Vær i hjørnet (valgfritt)",
+          "presence": "Tilstedeværelsessensorer (bli stående mens noen er der)",
+          "hold": "Hold dashbordet mens noen av disse er på",
+          "keep_on": "Cast hjemmevisningen igjen når skjermen har vært av i et minutt"
+        }
+      },
+      "night": {
+        "title": "Natt",
+        "description": "Om natten (etter solnedgang, eller mellom to klokkeslett) og når valgte lys har vært av en stund, kan skjermen vise en dempet klokke eller slås av.",
+        "data": {
+          "night": "Om natten",
+          "night_when": "Natt er",
+          "night_from": "Fra (klokkeslett)",
+          "night_to": "Til (klokkeslett)",
+          "night_lights": "Bare når disse lysene er av",
+          "night_delay": "…og har vært av i",
+          "night_text": "Tekst under nattklokken (en entitet, valgfritt)",
+          "clock_color": "Nattklokkens farge"
+        }
+      },
+      "source": {
+        "title": "Bildekilde",
+        "description": "Bildene kopieres til Home Assistant, så bilderammen virker også uten internett. Flere kilder kan blandes på én skjerm.",
+        "data": {
+          "source_type": "Hvor er bildene?"
+        }
+      },
+      "src_icloud": {
+        "title": "Delt iCloud-album",
+        "data": {
+          "url": "Lenke til delt album (offentlig nettsted på)",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Delt Google Foto-album",
+        "data": {
+          "url": "Lenke til delt album (Del → Opprett lenke)",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "src_folder": {
+        "title": "En mappe i Home Assistant (lokalt)",
+        "data": {
+          "path": "Mappe (f.eks. /media/bilderamme)",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Delingslenke eller WebDAV-mappens adresse",
+          "username": "Brukernavn (valgfritt)",
+          "password": "Passord (valgfritt)",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "src_media_source": {
+        "title": "Valgfri mediekilde i Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Mediemappe (media-source://…)",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (egen server)",
+        "data": {
+          "url": "Immich-adresse (f.eks. http://192.168.1.10:2283)",
+          "api_key": "API-nøkkel (Immich → Kontoinnstillinger → API-nøkler)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (egen server)",
+        "data": {
+          "album": "Album",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "doorbell": {
+        "title": "Dørklokke",
+        "description": "Når det ringer, viser valgte skjermer kameraet over alt (trykk for å lukke). En hendelsesentitet (f.eks. event.inngangsdor) eller en binær sensor som slår på.",
+        "data": {
+          "name": "Navn",
+          "trigger": "Ringer når denne endres",
+          "event_type": "Bare denne hendelsestypen (valgfritt, f.eks. ring)",
+          "camera": "Kamera",
+          "screens": "Vis på disse skjermene",
+          "duration": "I",
+          "chime": "Spill en ringelyd på skjermene",
+          "volume": "Ringelydens volum om dagen",
+          "volume_night": "Ringelydens volum om natten",
+          "quiet_from": "Nattvolum fra",
+          "quiet_to": "Nattvolum til"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Den skjermen finnes ikke.",
+      "no_photos": "Kilden virker, men har ingen bilder ennå.",
+      "cannot_read": "Kunne ikke lese bildene: {error}",
+      "invalid_auth": "Feil API-nøkkel.",
+      "cannot_connect": "Kunne ikke nå serveren."
+    },
+    "abort": {
+      "already_configured": "Skjermen er allerede satt opp.",
+      "no_screens": "Legg til en skjerm først.",
+      "no_synology": "Fant ingen Synology Photos – sett opp Synology DSM-integrasjonen først."
+    }
+  },
+  "options": {
+    "step": {
+      "screen": {
+        "title": "Skjermen",
+        "description": "Velg skjermen og dashbordet den viser. Bilderammen, nattklokken og dørkameraet tegnes over dashbordet.",
+        "data": {
+          "media_player": "Skjerm",
+          "name": "Navn",
+          "dashboard": "Dashbord",
+          "notify": "Varsle denne telefonen hvis skjermen ikke kan repareres (valgfritt)",
+          "browser_mod_id": "browser_mod-nettleser-ID for mørkt tema (valgfritt, f.eks. CAST)"
+        }
+      },
+      "view": {
+        "title": "Hjemmevisning",
+        "data": {
+          "view": "Visningen skjermen alltid går tilbake til",
+          "add_card": "Legg til Dashboard Casting-kortet i visningen for meg"
+        }
+      },
+      "idle": {
+        "title": "Når ingen bruker skjermen",
+        "description": "Trykk på bilderammen viser dashbordet; etter valgt tid kommer bilderammen tilbake. Tilstedeværelsessensorer og entiteter som holder dashbordet (f.eks. en åpen oppskrift) venter med det.",
+        "data": {
+          "idle": "Vis",
+          "idle_after": "Etter",
+          "sources": "Bildekilder",
+          "seconds": "Sekunder per bilde",
+          "shuffle": "Bland",
+          "weather": "Vær i hjørnet (valgfritt)",
+          "presence": "Tilstedeværelsessensorer (bli stående mens noen er der)",
+          "hold": "Hold dashbordet mens noen av disse er på",
+          "keep_on": "Cast hjemmevisningen igjen når skjermen har vært av i et minutt"
+        }
+      },
+      "night": {
+        "title": "Natt",
+        "description": "Om natten (etter solnedgang, eller mellom to klokkeslett) og når valgte lys har vært av en stund, kan skjermen vise en dempet klokke eller slås av.",
+        "data": {
+          "night": "Om natten",
+          "night_when": "Natt er",
+          "night_from": "Fra (klokkeslett)",
+          "night_to": "Til (klokkeslett)",
+          "night_lights": "Bare når disse lysene er av",
+          "night_delay": "…og har vært av i",
+          "night_text": "Tekst under nattklokken (en entitet, valgfritt)",
+          "clock_color": "Nattklokkens farge"
+        }
+      },
+      "source": {
+        "title": "Bildekilde",
+        "description": "Bildene kopieres til Home Assistant, så bilderammen virker også uten internett. Flere kilder kan blandes på én skjerm.",
+        "data": {
+          "source_type": "Hvor er bildene?"
+        }
+      },
+      "src_icloud": {
+        "title": "Delt iCloud-album",
+        "data": {
+          "url": "Lenke til delt album (offentlig nettsted på)",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Delt Google Foto-album",
+        "data": {
+          "url": "Lenke til delt album (Del → Opprett lenke)",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "src_folder": {
+        "title": "En mappe i Home Assistant (lokalt)",
+        "data": {
+          "path": "Mappe (f.eks. /media/bilderamme)",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Delingslenke eller WebDAV-mappens adresse",
+          "username": "Brukernavn (valgfritt)",
+          "password": "Passord (valgfritt)",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "src_media_source": {
+        "title": "Valgfri mediekilde i Home Assistant (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Mediemappe (media-source://…)",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Album",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (egen server)",
+        "data": {
+          "url": "Immich-adresse (f.eks. http://192.168.1.10:2283)",
+          "api_key": "API-nøkkel (Immich → Kontoinnstillinger → API-nøkler)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (egen server)",
+        "data": {
+          "album": "Album",
+          "name": "Navn",
+          "refresh": "Se etter nye bilder hvert",
+          "max_photos": "Maks (nyeste først)"
+        }
+      },
+      "doorbell": {
+        "title": "Dørklokke",
+        "description": "Når det ringer, viser valgte skjermer kameraet over alt (trykk for å lukke). En hendelsesentitet (f.eks. event.inngangsdor) eller en binær sensor som slår på.",
+        "data": {
+          "name": "Navn",
+          "trigger": "Ringer når denne endres",
+          "event_type": "Bare denne hendelsestypen (valgfritt, f.eks. ring)",
+          "camera": "Kamera",
+          "screens": "Vis på disse skjermene",
+          "duration": "I",
+          "chime": "Spill en ringelyd på skjermene",
+          "volume": "Ringelydens volum om dagen",
+          "volume_night": "Ringelydens volum om natten",
+          "quiet_from": "Nattvolum fra",
+          "quiet_to": "Nattvolum til"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Den skjermen finnes ikke.",
+      "no_photos": "Kilden virker, men har ingen bilder ennå.",
+      "cannot_read": "Kunne ikke lese bildene: {error}",
+      "invalid_auth": "Feil API-nøkkel.",
+      "cannot_connect": "Kunne ikke nå serveren."
+    },
+    "abort": {
+      "no_synology": "Fant ingen Synology Photos – sett opp Synology DSM-integrasjonen først."
+    }
+  },
+  "selector": {
+    "idle": {
+      "options": {
+        "frame": "Bilderamme",
+        "clock": "Klokke",
+        "none": "Behold dashbordet"
+      }
+    },
+    "night": {
+      "options": {
+        "none": "Samme som om dagen",
+        "clock": "Dempet nattklokke",
+        "off": "Slå av skjermen (Googles egen klokke)"
+      }
+    },
+    "night_when": {
+      "options": {
+        "sun": "Etter solnedgang",
+        "time": "Mellom to klokkeslett"
+      }
+    },
+    "source_type": {
+      "options": {
+        "icloud": "Delt iCloud-album",
+        "google_photos": "Delt Google Foto-album",
+        "folder": "En mappe i Home Assistant (lokalt)",
+        "immich": "Immich (egen server)",
+        "synology": "Synology Photos (NAS)",
+        "media_source": "Valgfri mediekilde i Home Assistant (Jellyfin, Plex, DLNA …)",
+        "webdav": "Nextcloud / WebDAV"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Viser",
+        "state": {
+          "dashboard": "Dashbord",
+          "frame": "Bilderamme",
+          "clock": "Klokke",
+          "off": "Av"
+        }
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Automatikk"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Tilkoblet"
+      }
+    },
+    "button": {
+      "cast_home": {
+        "name": "Vis hjemmevisning"
+      },
+      "refresh": {
+        "name": "Hent bilder nå"
+      },
+      "test_ring": {
+        "name": "Test ringing"
+      }
+    },
+    "sensor": {
+      "photos": {
+        "name": "Bilder"
+      }
+    }
+  },
+  "services": {
+    "show_view": {
+      "name": "Vis en visning en stund",
+      "description": "Viser en annen dashbordvisning på skjermene og deretter hjemmevisningen igjen.",
+      "fields": {
+        "screen": {
+          "name": "Skjermer",
+          "description": "Skjermer"
+        },
+        "dashboard": {
+          "name": "Dashbord",
+          "description": "Dashbord"
+        },
+        "view": {
+          "name": "Visning (sti)",
+          "description": "Visning (sti)"
+        },
+        "seconds": {
+          "name": "Sekunder",
+          "description": "Sekunder"
+        }
+      }
+    },
+    "home": {
+      "name": "Vis hjemmevisningen",
+      "description": "Caster hjemmevisningen nå (stille) og viser dashbordet.",
+      "fields": {
+        "screen": {
+          "name": "Skjermer",
+          "description": "Skjermer"
+        }
+      }
+    },
+    "refresh_photos": {
+      "name": "Hent bilder",
+      "description": "Ser etter nye bilder i alle kilder nå."
+    }
+  }
+}

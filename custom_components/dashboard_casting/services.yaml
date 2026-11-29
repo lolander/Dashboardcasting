@@ -1,0 +1,36 @@
+show_view:
+  fields:
+    screen:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+          integration: cast
+          multiple: true
+    dashboard:
+      required: true
+      example: lovelace
+      selector:
+        text:
+    view:
+      required: true
+      example: camera
+      selector:
+        text:
+    seconds:
+      default: 120
+      selector:
+        number:
+          min: 5
+          max: 86400
+          unit_of_measurement: s
+home:
+  fields:
+    screen:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+          integration: cast
+          multiple: true
+refresh_photos: {}

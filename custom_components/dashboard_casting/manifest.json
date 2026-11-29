@@ -1,0 +1,14 @@
+{
+  "domain": "dashboard_casting",
+  "name": "Dashboard Casting",
+  "after_dependencies": ["browser_mod", "camera", "lovelace", "media_source", "notify", "synology_dsm", "weather"],
+  "codeowners": ["@lolander"],
+  "config_flow": true,
+  "dependencies": ["cast", "frontend", "http", "websocket_api"],
+  "documentation": "https://github.com/lolander/Dashboardcasting",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/lolander/Dashboardcasting/issues",
+  "requirements": [],
+  "version": "1.0.3"
+}

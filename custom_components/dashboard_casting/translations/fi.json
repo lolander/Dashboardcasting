@@ -1,0 +1,436 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lisää Dashboard Castingiin",
+        "menu_options": {
+          "add_screen": "Näyttö (Nest Hub, Chromecast …)",
+          "add_source": "Kuvalähde",
+          "add_doorbell": "Ovikello"
+        }
+      },
+      "screen": {
+        "title": "Näyttö",
+        "description": "Valitse näyttö ja sen näyttämä kojelauta. Kuvakehys, yökello ja ovikamera piirretään sen päälle.",
+        "data": {
+          "media_player": "Näyttö",
+          "name": "Nimi",
+          "dashboard": "Kojelauta",
+          "notify": "Ilmoita tähän puhelimeen, jos näyttöä ei saada korjattua (valinnainen)",
+          "browser_mod_id": "browser_mod-selaimen tunnus tummaa teemaa varten (valinnainen, esim. CAST)"
+        }
+      },
+      "view": {
+        "title": "Kotinäkymä",
+        "data": {
+          "view": "Näkymä, johon näyttö aina palaa",
+          "add_card": "Lisää Dashboard Casting -kortti näkymään puolestani"
+        }
+      },
+      "idle": {
+        "title": "Kun kukaan ei käytä näyttöä",
+        "description": "Kuvakehyksen napautus näyttää kojelaudan; valitun ajan jälkeen kehys palaa. Läsnäoloanturit ja kojelautaa pitävät entiteetit (esim. avoin resepti) viivästävät sitä.",
+        "data": {
+          "idle": "Näytä",
+          "idle_after": "Kun on kulunut",
+          "sources": "Kuvalähteet",
+          "seconds": "Sekuntia kuvaa kohden",
+          "shuffle": "Sekoita",
+          "weather": "Sää kulmassa (valinnainen)",
+          "presence": "Läsnäoloanturit (pysy, kun joku on paikalla)",
+          "hold": "Pidä kojelauta, kun jokin näistä on päällä",
+          "keep_on": "Lähetä kotinäkymä uudelleen, kun näyttö on ollut pois minuutin"
+        }
+      },
+      "night": {
+        "title": "Yö",
+        "description": "Yöllä (auringonlaskun jälkeen tai kahden kellonajan välillä), kun valitut valot ovat olleet pois hetken, näyttö voi näyttää himmeää kelloa tai sammua.",
+        "data": {
+          "night": "Yöllä",
+          "night_when": "Yö on",
+          "night_from": "Alkaen (kello)",
+          "night_to": "Asti (kello)",
+          "night_lights": "Vain kun nämä valot ovat pois",
+          "night_delay": "…ja ovat olleet pois",
+          "night_text": "Teksti yökellon alla (entiteetti, valinnainen)",
+          "clock_color": "Yökellon väri"
+        }
+      },
+      "source": {
+        "title": "Kuvalähde",
+        "description": "Kuvat kopioidaan Home Assistantiin, joten kehys toimii ilman internetiäkin. Yhdellä näytöllä voi yhdistää useita lähteitä.",
+        "data": {
+          "source_type": "Missä kuvat ovat?"
+        }
+      },
+      "src_icloud": {
+        "title": "Jaettu iCloud-albumi",
+        "data": {
+          "url": "Jaetun albumin linkki (julkinen verkkosivu päällä)",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Jaettu Google Kuvat -albumi",
+        "data": {
+          "url": "Jaetun albumin linkki (Jaa → Luo linkki)",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "src_folder": {
+        "title": "Kansio Home Assistantissa (paikallinen)",
+        "data": {
+          "path": "Kansio (esim. /media/kuvakehys)",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Jakolinkki tai WebDAV-kansion osoite",
+          "username": "Käyttäjätunnus (valinnainen)",
+          "password": "Salasana (valinnainen)",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "src_media_source": {
+        "title": "Mikä tahansa Home Assistantin medialähde (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Mediakansio (media-source://…)",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Albumi",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (oma palvelin)",
+        "data": {
+          "url": "Immich-osoite (esim. http://192.168.1.10:2283)",
+          "api_key": "API-avain (Immich → Tilin asetukset → API-avaimet)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (oma palvelin)",
+        "data": {
+          "album": "Albumi",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "doorbell": {
+        "title": "Ovikello",
+        "description": "Kun ovikello soi, valitut näytöt näyttävät kameran kaiken päällä (napauta sulkeaksesi). Tapahtumaentiteetti (esim. event.etuovi) tai päälle menevä binäärianturi.",
+        "data": {
+          "name": "Nimi",
+          "trigger": "Soi, kun tämä muuttuu",
+          "event_type": "Vain tämä tapahtumatyyppi (valinnainen, esim. ring)",
+          "camera": "Kamera",
+          "screens": "Näytä näillä näytöillä",
+          "duration": "Ajan",
+          "chime": "Soita kellon ääni näytöillä",
+          "volume": "Äänenvoimakkuus päivällä",
+          "volume_night": "Äänenvoimakkuus yöllä",
+          "quiet_from": "Yöäänenvoimakkuus alkaen",
+          "quiet_to": "Yöäänenvoimakkuus asti"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Näyttöä ei ole.",
+      "no_photos": "Lähde toimii, mutta siinä ei ole vielä kuvia.",
+      "cannot_read": "Kuvia ei voitu lukea: {error}",
+      "invalid_auth": "Väärä API-avain.",
+      "cannot_connect": "Palvelimeen ei saatu yhteyttä."
+    },
+    "abort": {
+      "already_configured": "Näyttö on jo määritetty.",
+      "no_screens": "Lisää ensin näyttö.",
+      "no_synology": "Synology Photosia ei löytynyt – määritä ensin Synology DSM -integraatio."
+    }
+  },
+  "options": {
+    "step": {
+      "screen": {
+        "title": "Näyttö",
+        "description": "Valitse näyttö ja sen näyttämä kojelauta. Kuvakehys, yökello ja ovikamera piirretään sen päälle.",
+        "data": {
+          "media_player": "Näyttö",
+          "name": "Nimi",
+          "dashboard": "Kojelauta",
+          "notify": "Ilmoita tähän puhelimeen, jos näyttöä ei saada korjattua (valinnainen)",
+          "browser_mod_id": "browser_mod-selaimen tunnus tummaa teemaa varten (valinnainen, esim. CAST)"
+        }
+      },
+      "view": {
+        "title": "Kotinäkymä",
+        "data": {
+          "view": "Näkymä, johon näyttö aina palaa",
+          "add_card": "Lisää Dashboard Casting -kortti näkymään puolestani"
+        }
+      },
+      "idle": {
+        "title": "Kun kukaan ei käytä näyttöä",
+        "description": "Kuvakehyksen napautus näyttää kojelaudan; valitun ajan jälkeen kehys palaa. Läsnäoloanturit ja kojelautaa pitävät entiteetit (esim. avoin resepti) viivästävät sitä.",
+        "data": {
+          "idle": "Näytä",
+          "idle_after": "Kun on kulunut",
+          "sources": "Kuvalähteet",
+          "seconds": "Sekuntia kuvaa kohden",
+          "shuffle": "Sekoita",
+          "weather": "Sää kulmassa (valinnainen)",
+          "presence": "Läsnäoloanturit (pysy, kun joku on paikalla)",
+          "hold": "Pidä kojelauta, kun jokin näistä on päällä",
+          "keep_on": "Lähetä kotinäkymä uudelleen, kun näyttö on ollut pois minuutin"
+        }
+      },
+      "night": {
+        "title": "Yö",
+        "description": "Yöllä (auringonlaskun jälkeen tai kahden kellonajan välillä), kun valitut valot ovat olleet pois hetken, näyttö voi näyttää himmeää kelloa tai sammua.",
+        "data": {
+          "night": "Yöllä",
+          "night_when": "Yö on",
+          "night_from": "Alkaen (kello)",
+          "night_to": "Asti (kello)",
+          "night_lights": "Vain kun nämä valot ovat pois",
+          "night_delay": "…ja ovat olleet pois",
+          "night_text": "Teksti yökellon alla (entiteetti, valinnainen)",
+          "clock_color": "Yökellon väri"
+        }
+      },
+      "source": {
+        "title": "Kuvalähde",
+        "description": "Kuvat kopioidaan Home Assistantiin, joten kehys toimii ilman internetiäkin. Yhdellä näytöllä voi yhdistää useita lähteitä.",
+        "data": {
+          "source_type": "Missä kuvat ovat?"
+        }
+      },
+      "src_icloud": {
+        "title": "Jaettu iCloud-albumi",
+        "data": {
+          "url": "Jaetun albumin linkki (julkinen verkkosivu päällä)",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "src_google_photos": {
+        "title": "Jaettu Google Kuvat -albumi",
+        "data": {
+          "url": "Jaetun albumin linkki (Jaa → Luo linkki)",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "src_folder": {
+        "title": "Kansio Home Assistantissa (paikallinen)",
+        "data": {
+          "path": "Kansio (esim. /media/kuvakehys)",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "src_webdav": {
+        "title": "Nextcloud / WebDAV",
+        "data": {
+          "url": "Jakolinkki tai WebDAV-kansion osoite",
+          "username": "Käyttäjätunnus (valinnainen)",
+          "password": "Salasana (valinnainen)",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "src_media_source": {
+        "title": "Mikä tahansa Home Assistantin medialähde (Jellyfin, Plex, DLNA …)",
+        "data": {
+          "media_content_id": "Mediakansio (media-source://…)",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "src_synology": {
+        "title": "Synology Photos (NAS)",
+        "data": {
+          "media_content_id": "Albumi",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "src_immich": {
+        "title": "Immich (oma palvelin)",
+        "data": {
+          "url": "Immich-osoite (esim. http://192.168.1.10:2283)",
+          "api_key": "API-avain (Immich → Tilin asetukset → API-avaimet)"
+        }
+      },
+      "src_immich_album": {
+        "title": "Immich (oma palvelin)",
+        "data": {
+          "album": "Albumi",
+          "name": "Nimi",
+          "refresh": "Tarkista uudet kuvat",
+          "max_photos": "Enintään (uusimmat ensin)"
+        }
+      },
+      "doorbell": {
+        "title": "Ovikello",
+        "description": "Kun ovikello soi, valitut näytöt näyttävät kameran kaiken päällä (napauta sulkeaksesi). Tapahtumaentiteetti (esim. event.etuovi) tai päälle menevä binäärianturi.",
+        "data": {
+          "name": "Nimi",
+          "trigger": "Soi, kun tämä muuttuu",
+          "event_type": "Vain tämä tapahtumatyyppi (valinnainen, esim. ring)",
+          "camera": "Kamera",
+          "screens": "Näytä näillä näytöillä",
+          "duration": "Ajan",
+          "chime": "Soita kellon ääni näytöillä",
+          "volume": "Äänenvoimakkuus päivällä",
+          "volume_night": "Äänenvoimakkuus yöllä",
+          "quiet_from": "Yöäänenvoimakkuus alkaen",
+          "quiet_to": "Yöäänenvoimakkuus asti"
+        }
+      }
+    },
+    "error": {
+      "not_found": "Näyttöä ei ole.",
+      "no_photos": "Lähde toimii, mutta siinä ei ole vielä kuvia.",
+      "cannot_read": "Kuvia ei voitu lukea: {error}",
+      "invalid_auth": "Väärä API-avain.",
+      "cannot_connect": "Palvelimeen ei saatu yhteyttä."
+    },
+    "abort": {
+      "no_synology": "Synology Photosia ei löytynyt – määritä ensin Synology DSM -integraatio."
+    }
+  },
+  "selector": {
+    "idle": {
+      "options": {
+        "frame": "Kuvakehys",
+        "clock": "Kello",
+        "none": "Pidä kojelauta"
+      }
+    },
+    "night": {
+      "options": {
+        "none": "Sama kuin päivällä",
+        "clock": "Himmeä yökello",
+        "off": "Sammuta näyttö (Googlen oma kello)"
+      }
+    },
+    "night_when": {
+      "options": {
+        "sun": "Auringonlaskun jälkeen",
+        "time": "Kahden kellonajan välillä"
+      }
+    },
+    "source_type": {
+      "options": {
+        "icloud": "Jaettu iCloud-albumi",
+        "google_photos": "Jaettu Google Kuvat -albumi",
+        "folder": "Kansio Home Assistantissa (paikallinen)",
+        "immich": "Immich (oma palvelin)",
+        "synology": "Synology Photos (NAS)",
+        "media_source": "Mikä tahansa Home Assistantin medialähde (Jellyfin, Plex, DLNA …)",
+        "webdav": "Nextcloud / WebDAV"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "mode": {
+        "name": "Näyttää",
+        "state": {
+          "dashboard": "Kojelauta",
+          "frame": "Kuvakehys",
+          "clock": "Kello",
+          "off": "Pois"
+        }
+      }
+    },
+    "switch": {
+      "automatic": {
+        "name": "Automaattinen"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Yhdistetty"
+      }
+    },
+    "button": {
+      "cast_home": {
+        "name": "Näytä kotinäkymä"
+      },
+      "refresh": {
+        "name": "Hae kuvat nyt"
+      },
+      "test_ring": {
+        "name": "Testaa soitto"
+      }
+    },
+    "sensor": {
+      "photos": {
+        "name": "Kuvat"
+      }
+    }
+  },
+  "services": {
+    "show_view": {
+      "name": "Näytä näkymä hetken",
+      "description": "Näyttää toisen kojelautanäkymän näytöillä ja sitten taas kotinäkymän.",
+      "fields": {
+        "screen": {
+          "name": "Näytöt",
+          "description": "Näytöt"
+        },
+        "dashboard": {
+          "name": "Kojelauta",
+          "description": "Kojelauta"
+        },
+        "view": {
+          "name": "Näkymä (polku)",
+          "description": "Näkymä (polku)"
+        },
+        "seconds": {
+          "name": "Sekuntia",
+          "description": "Sekuntia"
+        }
+      }
+    },
+    "home": {
+      "name": "Näytä kotinäkymä",
+      "description": "Lähettää kotinäkymän nyt (hiljaa) ja näyttää kojelaudan.",
+      "fields": {
+        "screen": {
+          "name": "Näytöt",
+          "description": "Näytöt"
+        }
+      }
+    },
+    "refresh_photos": {
+      "name": "Hae kuvat",
+      "description": "Tarkistaa kaikki lähteet uusien kuvien varalta nyt."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+jobs:
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+          ignore: brands
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+  translations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every language has the same texts as English
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          def keys(d, p=""):
+              return {k2 for k, v in d.items() for k2 in (keys(v, p + k + ".") if isinstance(v, dict) else {p + k})}
+          d = pathlib.Path("custom_components/dashboard_casting/translations")
+          en = keys(json.loads((d / "en.json").read_text()))
+          for f in sorted(d.glob("*.json")):
+              k = keys(json.loads(f.read_text()))
+              assert k == en, (f.name, sorted(en ^ k)[:10])
+          print("ok")
+          PY
