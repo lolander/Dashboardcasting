@@ -46,6 +46,16 @@
           "keep_on": "Startansicht erneut casten, wenn der Bildschirm eine Minute aus war"
         }
       },
+      "volume": {
+        "title": "Lautstärke",
+        "description": "Die eigene Lautstärke des Bildschirms. Sie wird wiederhergestellt, wenn auf den Bildschirm gecastet wird, wenn die Nacht beginnt und endet und kurz bevor eine Türklingel läutet. Leer lassen, um die Lautstärke nicht zu ändern. Sie gilt auch für Google Assistant, Timer und Wecker auf dem Bildschirm.",
+        "data": {
+          "screen_volume": "Lautstärke tagsüber",
+          "screen_volume_night": "Lautstärke nachts (leer: wie tagsüber)",
+          "volume_night_from": "Nachtlautstärke ab",
+          "volume_night_to": "Nachtlautstärke bis"
+        }
+      },
       "night": {
         "title": "Nacht",
         "description": "Nachts (nach Sonnenuntergang oder zwischen zwei Uhrzeiten) und wenn die gewählten Lichter eine Weile aus sind, kann der Bildschirm eine gedimmte Uhr zeigen oder ausgehen.",
@@ -186,6 +196,15 @@
   },
   "options": {
     "step": {
+      "init": {
+        "title": "Der Bildschirm",
+        "menu_options": {
+          "screen": "Bildschirm und Startansicht",
+          "idle": "Wenn niemand den Bildschirm nutzt",
+          "night": "Nacht",
+          "volume": "Lautstärke"
+        }
+      },
       "screen": {
         "title": "Der Bildschirm",
         "description": "Wähle den Bildschirm und das Dashboard, das er zeigt. Bilderrahmen, Nachtuhr und Türkamera werden darüber gelegt.",
@@ -221,6 +240,16 @@
           "presence": "Präsenzsensoren (bleiben, solange jemand da ist)",
           "hold": "Dashboard halten, solange eines davon an ist",
           "keep_on": "Startansicht erneut casten, wenn der Bildschirm eine Minute aus war"
+        }
+      },
+      "volume": {
+        "title": "Lautstärke",
+        "description": "Die eigene Lautstärke des Bildschirms. Sie wird wiederhergestellt, wenn auf den Bildschirm gecastet wird, wenn die Nacht beginnt und endet und kurz bevor eine Türklingel läutet. Leer lassen, um die Lautstärke nicht zu ändern. Sie gilt auch für Google Assistant, Timer und Wecker auf dem Bildschirm.",
+        "data": {
+          "screen_volume": "Lautstärke tagsüber",
+          "screen_volume_night": "Lautstärke nachts (leer: wie tagsüber)",
+          "volume_night_from": "Nachtlautstärke ab",
+          "volume_night_to": "Nachtlautstärke bis"
         }
       },
       "night": {

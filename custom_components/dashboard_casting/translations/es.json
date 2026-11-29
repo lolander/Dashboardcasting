@@ -46,6 +46,16 @@
           "keep_on": "Volver a enviar la vista de inicio cuando la pantalla lleva un minuto apagada"
         }
       },
+      "volume": {
+        "title": "Volumen",
+        "description": "El volumen propio de la pantalla. Se restablece al hacer cast a la pantalla, cuando empieza y termina la noche y justo antes de que suene un timbre. Déjalo vacío para no tocar el volumen. También es el volumen del Asistente de Google, los temporizadores y las alarmas de la pantalla.",
+        "data": {
+          "screen_volume": "Volumen de día",
+          "screen_volume_night": "Volumen de noche (vacío: igual que de día)",
+          "volume_night_from": "Volumen nocturno desde",
+          "volume_night_to": "Volumen nocturno hasta"
+        }
+      },
       "night": {
         "title": "Noche",
         "description": "De noche (tras la puesta de sol o entre dos horas) y cuando las luces elegidas llevan un rato apagadas, la pantalla puede mostrar un reloj tenue o apagarse.",
@@ -186,6 +196,15 @@
   },
   "options": {
     "step": {
+      "init": {
+        "title": "La pantalla",
+        "menu_options": {
+          "screen": "La pantalla y su vista de inicio",
+          "idle": "Cuando nadie usa la pantalla",
+          "night": "Noche",
+          "volume": "Volumen"
+        }
+      },
       "screen": {
         "title": "La pantalla",
         "description": "Elige la pantalla y el panel que muestra. El marco de fotos, el reloj nocturno y la cámara se dibujan encima.",
@@ -221,6 +240,16 @@
           "presence": "Sensores de presencia (quedarse mientras haya alguien)",
           "hold": "Mantener el panel mientras alguna esté encendida",
           "keep_on": "Volver a enviar la vista de inicio cuando la pantalla lleva un minuto apagada"
+        }
+      },
+      "volume": {
+        "title": "Volumen",
+        "description": "El volumen propio de la pantalla. Se restablece al hacer cast a la pantalla, cuando empieza y termina la noche y justo antes de que suene un timbre. Déjalo vacío para no tocar el volumen. También es el volumen del Asistente de Google, los temporizadores y las alarmas de la pantalla.",
+        "data": {
+          "screen_volume": "Volumen de día",
+          "screen_volume_night": "Volumen de noche (vacío: igual que de día)",
+          "volume_night_from": "Volumen nocturno desde",
+          "volume_night_to": "Volumen nocturno hasta"
         }
       },
       "night": {

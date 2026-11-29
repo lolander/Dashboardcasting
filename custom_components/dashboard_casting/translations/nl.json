@@ -46,6 +46,16 @@
           "keep_on": "Startweergave opnieuw casten als het scherm een minuut uit is"
         }
       },
+      "volume": {
+        "title": "Volume",
+        "description": "Het eigen volume van het scherm. Het wordt teruggezet als er naar het scherm wordt gecast, als de nacht begint en eindigt, en vlak voordat een deurbel gaat. Laat leeg om het volume niet aan te raken. Het is ook het volume van de Google Assistent, timers en wekkers op het scherm.",
+        "data": {
+          "screen_volume": "Volume overdag",
+          "screen_volume_night": "Volume 's nachts (leeg: zoals overdag)",
+          "volume_night_from": "Nachtvolume vanaf",
+          "volume_night_to": "Nachtvolume tot"
+        }
+      },
       "night": {
         "title": "Nacht",
         "description": "'s Nachts (na zonsondergang of tussen twee tijden) en als de gekozen lampen even uit zijn, kan het scherm een gedimde klok tonen of uitgaan.",
@@ -186,6 +196,15 @@
   },
   "options": {
     "step": {
+      "init": {
+        "title": "Het scherm",
+        "menu_options": {
+          "screen": "Het scherm en de startweergave",
+          "idle": "Als niemand het scherm gebruikt",
+          "night": "Nacht",
+          "volume": "Volume"
+        }
+      },
       "screen": {
         "title": "Het scherm",
         "description": "Kies het scherm en het dashboard dat het toont. Fotolijst, nachtklok en deurcamera komen eroverheen.",
@@ -221,6 +240,16 @@
           "presence": "Aanwezigheidssensoren (blijven zolang er iemand is)",
           "hold": "Dashboard houden zolang een hiervan aan is",
           "keep_on": "Startweergave opnieuw casten als het scherm een minuut uit is"
+        }
+      },
+      "volume": {
+        "title": "Volume",
+        "description": "Het eigen volume van het scherm. Het wordt teruggezet als er naar het scherm wordt gecast, als de nacht begint en eindigt, en vlak voordat een deurbel gaat. Laat leeg om het volume niet aan te raken. Het is ook het volume van de Google Assistent, timers en wekkers op het scherm.",
+        "data": {
+          "screen_volume": "Volume overdag",
+          "screen_volume_night": "Volume 's nachts (leeg: zoals overdag)",
+          "volume_night_from": "Nachtvolume vanaf",
+          "volume_night_to": "Nachtvolume tot"
         }
       },
       "night": {

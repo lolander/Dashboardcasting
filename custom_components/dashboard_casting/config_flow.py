@@ -13,7 +13,7 @@ from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import (
-    CONF_ADD_CARD, CONF_ALBUM, CONF_API_KEY, CONF_BROWSER_MOD, CONF_CAMERA, CONF_CHIME, CONF_CLOCK_COLOR,
+    CONF_ADD_CARD, CONF_SCREEN_VOLUME, CONF_SCREEN_VOLUME_NIGHT, CONF_VOLUME_FROM, CONF_VOLUME_TO, CONF_ALBUM, CONF_API_KEY, CONF_BROWSER_MOD, CONF_CAMERA, CONF_CHIME, CONF_CLOCK_COLOR,
     CONF_DASHBOARD, CONF_DURATION, CONF_EVENT_TYPE, CONF_HOLD, CONF_IDLE, CONF_IDLE_AFTER, CONF_KEEP_ON,
     CONF_MAX_PHOTOS, CONF_MEDIA_ID, CONF_NAME, CONF_NIGHT, CONF_NIGHT_DELAY, CONF_NIGHT_FROM, CONF_NIGHT_LIGHTS,
     CONF_NIGHT_TEXT, CONF_NIGHT_TO, CONF_NIGHT_WHEN, CONF_KEN_BURNS, CONF_NOTIFY, CONF_NOTIFY_AFTER, CONF_PASSWORD, CONF_PATH, CONF_PLAYER,
@@ -96,6 +96,7 @@ async def _views(hass: HomeAssistant, dashboard: str) -> list[S.SelectOptionDict
 class _Steps:
     hass: HomeAssistant
     _c: dict
+    _section = False  # Configure on a screen: each part of the menu saves on its own
 
     async def _finish(self, title: str) -> ConfigFlowResult:  # pragma: no cover
         raise NotImplementedError
@@ -130,7 +131,7 @@ class _Steps:
     async def async_step_view(self, user_input: dict | None = None) -> ConfigFlowResult:
         if user_input is not None:
             self._c.update(user_input)
-            return await self.async_step_idle()
+            return await (await self._finish(self._c.get(CONF_NAME) or self._c[CONF_PLAYER]) if self._section else self.async_step_idle())
         c = self._c
         views = await _views(self.hass, c[CONF_DASHBOARD])
         default = c.get(CONF_VIEW) if c.get(CONF_VIEW) in [v["value"] for v in views] else views[0]["value"]
@@ -147,7 +148,7 @@ class _Steps:
             user_input[CONF_IDLE_AFTER] = int(user_input[CONF_IDLE_AFTER])
             user_input[CONF_SECONDS] = int(user_input[CONF_SECONDS])
             self._c.update(user_input)
-            return await self.async_step_night()
+            return await (await self._finish(self._c.get(CONF_NAME) or self._c[CONF_PLAYER]) if self._section else self.async_step_night())
         c = {**SCREEN_DEFAULTS, **self._c}
         schema = vol.Schema({
             vol.Required(CONF_IDLE, default=c[CONF_IDLE]): _sel(IDLE_OPTIONS, "idle", mode=S.SelectSelectorMode.LIST),
@@ -170,7 +171,7 @@ class _Steps:
                 self._c.pop(CONF_NIGHT_TEXT, None)
             user_input[CONF_NIGHT_DELAY] = int(user_input[CONF_NIGHT_DELAY])
             self._c.update(user_input)
-            return await self._finish(self._c.get(CONF_NAME) or self._c[CONF_PLAYER])
+            return await (await self._finish(self._c.get(CONF_NAME) or self._c[CONF_PLAYER]) if self._section else self.async_step_volume())
         c = {**SCREEN_DEFAULTS, **self._c}
         schema = vol.Schema({
             vol.Required(CONF_NIGHT, default=c[CONF_NIGHT]): _sel(NIGHT_OPTIONS, "night", mode=S.SelectSelectorMode.LIST),
@@ -183,6 +184,25 @@ class _Steps:
             vol.Required(CONF_CLOCK_COLOR, default=c[CONF_CLOCK_COLOR]): S.TextSelector(),
         })
         return self.async_show_form(step_id="night", data_schema=schema)
+
+    async def async_step_volume(self, user_input: dict | None = None) -> ConfigFlowResult:
+        if user_input is not None:
+            for k in (CONF_SCREEN_VOLUME, CONF_SCREEN_VOLUME_NIGHT):
+                if user_input.get(k) in (None, ""):
+                    self._c.pop(k, None)
+                    user_input.pop(k, None)
+                else:
+                    user_input[k] = int(user_input[k])
+            self._c.update(user_input)
+            return await self._finish(self._c.get(CONF_NAME) or self._c[CONF_PLAYER])
+        c = {**SCREEN_DEFAULTS, **self._c}
+        schema = vol.Schema({
+            _opt(CONF_SCREEN_VOLUME, c): _num(0, 100, 1, "%"),
+            _opt(CONF_SCREEN_VOLUME_NIGHT, c): _num(0, 100, 1, "%"),
+            vol.Required(CONF_VOLUME_FROM, default=c[CONF_VOLUME_FROM]): S.TimeSelector(),
+            vol.Required(CONF_VOLUME_TO, default=c[CONF_VOLUME_TO]): S.TimeSelector(),
+        })
+        return self.async_show_form(step_id="volume", data_schema=schema)
 
     # ---------------- photo sources
     async def async_step_source(self, user_input: dict | None = None) -> ConfigFlowResult:
@@ -381,7 +401,8 @@ class DashboardCastingOptions(_Steps, OptionsFlow):
         self._c = {**self.config_entry.options}
         kind = self.config_entry.data.get(KIND)
         if kind == KIND_SCREEN:
-            return await self.async_step_screen()
+            self._section = True
+            return self.async_show_menu(step_id="init", menu_options=["screen", "idle", "night", "volume"])
         if kind == KIND_SOURCE:
             return await getattr(self, f"async_step_src_{self._c.get(CONF_SOURCE_TYPE, 'icloud')}")()
         return await self.async_step_doorbell()

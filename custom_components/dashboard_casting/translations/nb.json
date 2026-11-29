@@ -46,6 +46,16 @@
           "keep_on": "Cast hjemmevisningen igjen når skjermen har vært av i et minutt"
         }
       },
+      "volume": {
+        "title": "Volum",
+        "description": "Skjermens egen lydstyrke. Den settes tilbake når det castes til skjermen, når natten begynner og slutter, og rett før en dørklokke ringer. La feltet stå tomt for å ikke røre lydstyrken. Det er også lydstyrken for Google Assistant, tidtakere og alarmer på skjermen.",
+        "data": {
+          "screen_volume": "Lydstyrke om dagen",
+          "screen_volume_night": "Lydstyrke om natten (tomt: samme som om dagen)",
+          "volume_night_from": "Nattlydstyrke fra",
+          "volume_night_to": "Nattlydstyrke til"
+        }
+      },
       "night": {
         "title": "Natt",
         "description": "Om natten (etter solnedgang, eller mellom to klokkeslett) og når valgte lys har vært av en stund, kan skjermen vise en dempet klokke eller slås av.",
@@ -186,6 +196,15 @@
   },
   "options": {
     "step": {
+      "init": {
+        "title": "Skjermen",
+        "menu_options": {
+          "screen": "Skjermen og hjemmevisningen",
+          "idle": "Når ingen bruker skjermen",
+          "night": "Natt",
+          "volume": "Volum"
+        }
+      },
       "screen": {
         "title": "Skjermen",
         "description": "Velg skjermen og dashbordet den viser. Bilderammen, nattklokken og dørkameraet tegnes over dashbordet.",
@@ -221,6 +240,16 @@
           "presence": "Tilstedeværelsessensorer (bli stående mens noen er der)",
           "hold": "Hold dashbordet mens noen av disse er på",
           "keep_on": "Cast hjemmevisningen igjen når skjermen har vært av i et minutt"
+        }
+      },
+      "volume": {
+        "title": "Volum",
+        "description": "Skjermens egen lydstyrke. Den settes tilbake når det castes til skjermen, når natten begynner og slutter, og rett før en dørklokke ringer. La feltet stå tomt for å ikke røre lydstyrken. Det er også lydstyrken for Google Assistant, tidtakere og alarmer på skjermen.",
+        "data": {
+          "screen_volume": "Lydstyrke om dagen",
+          "screen_volume_night": "Lydstyrke om natten (tomt: samme som om dagen)",
+          "volume_night_from": "Nattlydstyrke fra",
+          "volume_night_to": "Nattlydstyrke til"
         }
       },
       "night": {

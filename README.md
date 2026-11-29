@@ -24,6 +24,8 @@ Deutsch, Français, Español, Italiano, Nederlands, Polski and Português. Other
 - **Night.** After sunset, or between two times, and only when the chosen lights have been off for a while, the
   screen shows a dim clock or turns off. Under the clock you can show the state of any entity, for example the next
   alarm.
+- **Volume (optional).** Each screen can have its own volume by day and at night. It is put back when the screen
+  is cast to, when night starts and ends, and just before a doorbell rings, so the chime is always as loud as you chose.
 - **Doorbells.** When a doorbell (any entity: `event`, `binary_sensor` and so on) rings, the chosen screens show its
   camera for the chosen time and play a chime. The chime has one volume by day and another during quiet hours.
 - **Dark theme** on the screen through [browser_mod](https://github.com/thomasloven/hass-browser_mod) (optional).
@@ -49,7 +51,7 @@ sources.
    **Integration**.
 2. Install **Dashboard Casting** and restart Home Assistant.
 3. Go to **Settings → Devices & services → Add integration → Dashboard Casting** and choose what to add:
-   - **A screen:** the cast screen, the dashboard and view, the photo frame and night settings. Then add the card to that view:
+   - **A screen:** the cast screen, the dashboard and view, the photo frame, night and volume settings. Then add the card to that view:
      ```yaml
      type: custom:dashboard-casting-card
      screen: media_player.kitchen_display

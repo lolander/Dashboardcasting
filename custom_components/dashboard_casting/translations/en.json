@@ -46,6 +46,16 @@
           "keep_on": "Cast the home view again when the screen has been off for a minute"
         }
       },
+      "volume": {
+        "title": "Volume",
+        "description": "The screen's own volume. It is put back when the screen is cast to, when night starts and ends, and just before a doorbell rings. Leave it empty to not touch the volume. It is also the volume of Google Assistant, timers and alarms on the screen.",
+        "data": {
+          "screen_volume": "Volume by day",
+          "screen_volume_night": "Volume at night (empty: same as by day)",
+          "volume_night_from": "Night volume from",
+          "volume_night_to": "Night volume until"
+        }
+      },
       "night": {
         "title": "Night",
         "description": "At night (after sunset, or between two times) and when the chosen lights have been off for a while, the screen can show a dim clock or be turned off.",
@@ -186,6 +196,15 @@
   },
   "options": {
     "step": {
+      "init": {
+        "title": "The screen",
+        "menu_options": {
+          "screen": "The screen and its home view",
+          "idle": "When nobody uses the screen",
+          "night": "Night",
+          "volume": "Volume"
+        }
+      },
       "screen": {
         "title": "The screen",
         "description": "Choose the cast screen and the dashboard it shows. The photo frame, night clock and doorbell camera are drawn on top of that dashboard.",
@@ -221,6 +240,16 @@
           "presence": "Presence sensors (stay while someone is there)",
           "hold": "Keep the dashboard while any of these is on",
           "keep_on": "Cast the home view again when the screen has been off for a minute"
+        }
+      },
+      "volume": {
+        "title": "Volume",
+        "description": "The screen's own volume. It is put back when the screen is cast to, when night starts and ends, and just before a doorbell rings. Leave it empty to not touch the volume. It is also the volume of Google Assistant, timers and alarms on the screen.",
+        "data": {
+          "screen_volume": "Volume by day",
+          "screen_volume_night": "Volume at night (empty: same as by day)",
+          "volume_night_from": "Night volume from",
+          "volume_night_to": "Night volume until"
         }
       },
       "night": {

@@ -46,6 +46,16 @@
           "keep_on": "Ritrasmetti la vista iniziale quando lo schermo è spento da un minuto"
         }
       },
+      "volume": {
+        "title": "Volume",
+        "description": "Il volume dello schermo. Viene ripristinato quando si trasmette allo schermo, quando la notte inizia e finisce e appena prima che suoni un campanello. Lascia vuoto per non toccare il volume. È anche il volume dell'Assistente Google, dei timer e delle sveglie sullo schermo.",
+        "data": {
+          "screen_volume": "Volume di giorno",
+          "screen_volume_night": "Volume di notte (vuoto: come di giorno)",
+          "volume_night_from": "Volume notturno dalle",
+          "volume_night_to": "Volume notturno fino alle"
+        }
+      },
       "night": {
         "title": "Notte",
         "description": "Di notte (dopo il tramonto o tra due orari) e quando le luci scelte sono spente da un po', lo schermo può mostrare un orologio attenuato o spegnersi.",
@@ -186,6 +196,15 @@
   },
   "options": {
     "step": {
+      "init": {
+        "title": "Lo schermo",
+        "menu_options": {
+          "screen": "Lo schermo e la vista iniziale",
+          "idle": "Quando nessuno usa lo schermo",
+          "night": "Notte",
+          "volume": "Volume"
+        }
+      },
       "screen": {
         "title": "Lo schermo",
         "description": "Scegli lo schermo e la dashboard che mostra. Cornice, orologio notturno e videocamera vengono disegnati sopra.",
@@ -221,6 +240,16 @@
           "presence": "Sensori di presenza (resta finché c'è qualcuno)",
           "hold": "Tieni la dashboard finché una di queste è accesa",
           "keep_on": "Ritrasmetti la vista iniziale quando lo schermo è spento da un minuto"
+        }
+      },
+      "volume": {
+        "title": "Volume",
+        "description": "Il volume dello schermo. Viene ripristinato quando si trasmette allo schermo, quando la notte inizia e finisce e appena prima che suoni un campanello. Lascia vuoto per non toccare il volume. È anche il volume dell'Assistente Google, dei timer e delle sveglie sullo schermo.",
+        "data": {
+          "screen_volume": "Volume di giorno",
+          "screen_volume_night": "Volume di notte (vuoto: come di giorno)",
+          "volume_night_from": "Volume notturno dalle",
+          "volume_night_to": "Volume notturno fino alle"
         }
       },
       "night": {

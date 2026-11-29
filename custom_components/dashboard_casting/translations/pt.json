@@ -46,6 +46,16 @@
           "keep_on": "Voltar a transmitir a vista inicial quando o ecrã estiver desligado há um minuto"
         }
       },
+      "volume": {
+        "title": "Volume",
+        "description": "O volume do próprio ecrã. É reposto quando se faz cast para o ecrã, quando a noite começa e acaba e mesmo antes de uma campainha tocar. Deixe vazio para não mexer no volume. É também o volume do Assistente Google, temporizadores e alarmes no ecrã.",
+        "data": {
+          "screen_volume": "Volume de dia",
+          "screen_volume_night": "Volume à noite (vazio: igual ao dia)",
+          "volume_night_from": "Volume noturno a partir de",
+          "volume_night_to": "Volume noturno até"
+        }
+      },
       "night": {
         "title": "Noite",
         "description": "À noite (depois do pôr do sol ou entre duas horas) e quando as luzes escolhidas estão apagadas há algum tempo, o ecrã pode mostrar um relógio suave ou desligar-se.",
@@ -186,6 +196,15 @@
   },
   "options": {
     "step": {
+      "init": {
+        "title": "O ecrã",
+        "menu_options": {
+          "screen": "O ecrã e a vista inicial",
+          "idle": "Quando ninguém usa o ecrã",
+          "night": "Noite",
+          "volume": "Volume"
+        }
+      },
       "screen": {
         "title": "O ecrã",
         "description": "Escolha o ecrã e o painel que mostra. A moldura, o relógio noturno e a câmara aparecem por cima.",
@@ -221,6 +240,16 @@
           "presence": "Sensores de presença (ficar enquanto houver alguém)",
           "hold": "Manter o painel enquanto alguma destas estiver ligada",
           "keep_on": "Voltar a transmitir a vista inicial quando o ecrã estiver desligado há um minuto"
+        }
+      },
+      "volume": {
+        "title": "Volume",
+        "description": "O volume do próprio ecrã. É reposto quando se faz cast para o ecrã, quando a noite começa e acaba e mesmo antes de uma campainha tocar. Deixe vazio para não mexer no volume. É também o volume do Assistente Google, temporizadores e alarmes no ecrã.",
+        "data": {
+          "screen_volume": "Volume de dia",
+          "screen_volume_night": "Volume à noite (vazio: igual ao dia)",
+          "volume_night_from": "Volume noturno a partir de",
+          "volume_night_to": "Volume noturno até"
         }
       },
       "night": {

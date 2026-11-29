@@ -46,6 +46,16 @@
           "keep_on": "Ponownie przesyłaj widok główny, gdy ekran był wyłączony minutę"
         }
       },
+      "volume": {
+        "title": "Głośność",
+        "description": "Własna głośność ekranu. Jest przywracana przy castowaniu na ekran, gdy noc się zaczyna i kończy oraz tuż przed dzwonkiem do drzwi. Zostaw puste, aby nie zmieniać głośności. To także głośność Asystenta Google, minutników i alarmów na ekranie.",
+        "data": {
+          "screen_volume": "Głośność w dzień",
+          "screen_volume_night": "Głośność w nocy (puste: jak w dzień)",
+          "volume_night_from": "Głośność nocna od",
+          "volume_night_to": "Głośność nocna do"
+        }
+      },
       "night": {
         "title": "Noc",
         "description": "W nocy (po zachodzie słońca lub między dwiema godzinami), gdy wybrane światła są chwilę wyłączone, ekran może pokazać przyciemniony zegar albo się wyłączyć.",
@@ -186,6 +196,15 @@
   },
   "options": {
     "step": {
+      "init": {
+        "title": "Ekran",
+        "menu_options": {
+          "screen": "Ekran i widok główny",
+          "idle": "Gdy nikt nie używa ekranu",
+          "night": "Noc",
+          "volume": "Głośność"
+        }
+      },
       "screen": {
         "title": "Ekran",
         "description": "Wybierz ekran i wyświetlany pulpit. Ramka, zegar nocny i kamera są rysowane na nim.",
@@ -221,6 +240,16 @@
           "presence": "Czujniki obecności (zostań, gdy ktoś jest)",
           "hold": "Zatrzymaj pulpit, gdy któraś z nich jest włączona",
           "keep_on": "Ponownie przesyłaj widok główny, gdy ekran był wyłączony minutę"
+        }
+      },
+      "volume": {
+        "title": "Głośność",
+        "description": "Własna głośność ekranu. Jest przywracana przy castowaniu na ekran, gdy noc się zaczyna i kończy oraz tuż przed dzwonkiem do drzwi. Zostaw puste, aby nie zmieniać głośności. To także głośność Asystenta Google, minutników i alarmów na ekranie.",
+        "data": {
+          "screen_volume": "Głośność w dzień",
+          "screen_volume_night": "Głośność w nocy (puste: jak w dzień)",
+          "volume_night_from": "Głośność nocna od",
+          "volume_night_to": "Głośność nocna do"
         }
       },
       "night": {

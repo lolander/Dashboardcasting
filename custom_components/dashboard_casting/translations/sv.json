@@ -46,6 +46,16 @@
           "keep_on": "Casta hemvyn igen när skärmen varit av en minut"
         }
       },
+      "volume": {
+        "title": "Volym",
+        "description": "Skärmens egen volym. Den sätts tillbaka när skärmen castas till, när natten börjar och slutar, och precis innan en dörrklocka ringer. Lämna tomt för att inte röra volymen. Det är också volymen för Google Assistant, timers och larm på skärmen.",
+        "data": {
+          "screen_volume": "Volym dagtid",
+          "screen_volume_night": "Volym på natten (tomt: samma som dagtid)",
+          "volume_night_from": "Nattvolym från",
+          "volume_night_to": "Nattvolym till"
+        }
+      },
       "night": {
         "title": "Natt",
         "description": "På natten (efter solnedgång, eller mellan två klockslag) och när valda lampor varit släckta en stund kan skärmen visa en dämpad klocka eller stängas av.",
@@ -186,6 +196,15 @@
   },
   "options": {
     "step": {
+      "init": {
+        "title": "Skärmen",
+        "menu_options": {
+          "screen": "Skärmen och hemvyn",
+          "idle": "När ingen använder skärmen",
+          "night": "Natt",
+          "volume": "Volym"
+        }
+      },
       "screen": {
         "title": "Skärmen",
         "description": "Välj skärmen och vilken dashboard den visar. Bildramen, nattklockan och dörrkameran ritas ovanpå den dashboarden.",
@@ -221,6 +240,16 @@
           "presence": "Närvarosensorer (stå kvar medan någon är där)",
           "hold": "Håll kvar dashboarden medan någon av dessa är på",
           "keep_on": "Casta hemvyn igen när skärmen varit av en minut"
+        }
+      },
+      "volume": {
+        "title": "Volym",
+        "description": "Skärmens egen volym. Den sätts tillbaka när skärmen castas till, när natten börjar och slutar, och precis innan en dörrklocka ringer. Lämna tomt för att inte röra volymen. Det är också volymen för Google Assistant, timers och larm på skärmen.",
+        "data": {
+          "screen_volume": "Volym dagtid",
+          "screen_volume_night": "Volym på natten (tomt: samma som dagtid)",
+          "volume_night_from": "Nattvolym från",
+          "volume_night_to": "Nattvolym till"
         }
       },
       "night": {

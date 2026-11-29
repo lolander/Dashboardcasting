@@ -46,6 +46,16 @@
           "keep_on": "Lähetä kotinäkymä uudelleen, kun näyttö on ollut pois minuutin"
         }
       },
+      "volume": {
+        "title": "Äänenvoimakkuus",
+        "description": "Näytön oma äänenvoimakkuus. Se palautetaan, kun näytölle castataan, kun yö alkaa ja päättyy sekä juuri ennen ovikellon soittoa. Jätä tyhjäksi, jos äänenvoimakkuuteen ei kosketa. Se on myös Google Assistantin, ajastimien ja hälytysten äänenvoimakkuus näytöllä.",
+        "data": {
+          "screen_volume": "Äänenvoimakkuus päivällä",
+          "screen_volume_night": "Äänenvoimakkuus yöllä (tyhjä: sama kuin päivällä)",
+          "volume_night_from": "Yöäänenvoimakkuus alkaen",
+          "volume_night_to": "Yöäänenvoimakkuus asti"
+        }
+      },
       "night": {
         "title": "Yö",
         "description": "Yöllä (auringonlaskun jälkeen tai kahden kellonajan välillä), kun valitut valot ovat olleet pois hetken, näyttö voi näyttää himmeää kelloa tai sammua.",
@@ -186,6 +196,15 @@
   },
   "options": {
     "step": {
+      "init": {
+        "title": "Näyttö",
+        "menu_options": {
+          "screen": "Näyttö ja kotinäkymä",
+          "idle": "Kun kukaan ei käytä näyttöä",
+          "night": "Yö",
+          "volume": "Äänenvoimakkuus"
+        }
+      },
       "screen": {
         "title": "Näyttö",
         "description": "Valitse näyttö ja sen näyttämä kojelauta. Kuvakehys, yökello ja ovikamera piirretään sen päälle.",
@@ -221,6 +240,16 @@
           "presence": "Läsnäoloanturit (pysy, kun joku on paikalla)",
           "hold": "Pidä kojelauta, kun jokin näistä on päällä",
           "keep_on": "Lähetä kotinäkymä uudelleen, kun näyttö on ollut pois minuutin"
+        }
+      },
+      "volume": {
+        "title": "Äänenvoimakkuus",
+        "description": "Näytön oma äänenvoimakkuus. Se palautetaan, kun näytölle castataan, kun yö alkaa ja päättyy sekä juuri ennen ovikellon soittoa. Jätä tyhjäksi, jos äänenvoimakkuuteen ei kosketa. Se on myös Google Assistantin, ajastimien ja hälytysten äänenvoimakkuus näytöllä.",
+        "data": {
+          "screen_volume": "Äänenvoimakkuus päivällä",
+          "screen_volume_night": "Äänenvoimakkuus yöllä (tyhjä: sama kuin päivällä)",
+          "volume_night_from": "Yöäänenvoimakkuus alkaen",
+          "volume_night_to": "Yöäänenvoimakkuus asti"
         }
       },
       "night": {

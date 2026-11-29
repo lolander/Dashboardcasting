@@ -46,6 +46,16 @@
           "keep_on": "Recaster la vue d'accueil quand l'écran est éteint depuis une minute"
         }
       },
+      "volume": {
+        "title": "Volume",
+        "description": "Le volume propre de l'écran. Il est rétabli quand on caste sur l'écran, au début et à la fin de la nuit, et juste avant qu'une sonnette sonne. Laissez vide pour ne pas toucher au volume. C'est aussi le volume de l'Assistant Google, des minuteurs et des alarmes sur l'écran.",
+        "data": {
+          "screen_volume": "Volume le jour",
+          "screen_volume_night": "Volume la nuit (vide : comme le jour)",
+          "volume_night_from": "Volume de nuit à partir de",
+          "volume_night_to": "Volume de nuit jusqu'à"
+        }
+      },
       "night": {
         "title": "Nuit",
         "description": "La nuit (après le coucher du soleil ou entre deux heures) et quand les lumières choisies sont éteintes depuis un moment, l'écran peut afficher une horloge tamisée ou s'éteindre.",
@@ -186,6 +196,15 @@
   },
   "options": {
     "step": {
+      "init": {
+        "title": "L'écran",
+        "menu_options": {
+          "screen": "L'écran et sa vue d'accueil",
+          "idle": "Quand personne n'utilise l'écran",
+          "night": "Nuit",
+          "volume": "Volume"
+        }
+      },
       "screen": {
         "title": "L'écran",
         "description": "Choisissez l'écran et le tableau de bord affiché. Le cadre photo, l'horloge de nuit et la caméra s'affichent par-dessus.",
@@ -221,6 +240,16 @@
           "presence": "Capteurs de présence (rester tant que quelqu'un est là)",
           "hold": "Garder le tableau tant que l'une de ces entités est active",
           "keep_on": "Recaster la vue d'accueil quand l'écran est éteint depuis une minute"
+        }
+      },
+      "volume": {
+        "title": "Volume",
+        "description": "Le volume propre de l'écran. Il est rétabli quand on caste sur l'écran, au début et à la fin de la nuit, et juste avant qu'une sonnette sonne. Laissez vide pour ne pas toucher au volume. C'est aussi le volume de l'Assistant Google, des minuteurs et des alarmes sur l'écran.",
+        "data": {
+          "screen_volume": "Volume le jour",
+          "screen_volume_night": "Volume la nuit (vide : comme le jour)",
+          "volume_night_from": "Volume de nuit à partir de",
+          "volume_night_to": "Volume de nuit jusqu'à"
         }
       },
       "night": {

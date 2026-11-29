@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "dashboard_casting"
-VERSION = "1.2.3"
+VERSION = "1.3.0"
 STATIC_URL = "/dashboard_casting_static"
 CARD_URL = f"{STATIC_URL}/dashboard-casting-card.js"
 CARD_TYPE = "dashboard-casting-card"
@@ -43,6 +43,10 @@ CONF_WEATHER = "weather"
 CONF_BROWSER_MOD = "browser_mod_id"
 CONF_NOTIFY = "notify"
 CONF_ADD_CARD = "add_card"
+CONF_SCREEN_VOLUME = "screen_volume"  # the screen's own volume by day, % (empty: left alone)
+CONF_SCREEN_VOLUME_NIGHT = "screen_volume_night"  # …and at night, % (empty: the day volume)
+CONF_VOLUME_FROM = "volume_night_from"
+CONF_VOLUME_TO = "volume_night_to"
 
 IDLE_OPTIONS = ("frame", "clock", "none")
 NIGHT_OPTIONS = ("none", "clock", "off")
@@ -67,6 +71,8 @@ SCREEN_DEFAULTS = {
     CONF_SECONDS: 20,
     CONF_SHUFFLE: True,
     CONF_KEN_BURNS: False,
+    CONF_VOLUME_FROM: "21:00:00",
+    CONF_VOLUME_TO: "07:00:00",
 }
 
 # Photo sources

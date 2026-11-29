@@ -19,7 +19,7 @@ from homeassistant.util import dt as dt_util
 
 from .const import (
     CAST_APP, CONF_BROWSER_MOD, CONF_CLOCK_COLOR, CONF_DASHBOARD, CONF_HOLD, CONF_IDLE, CONF_IDLE_AFTER, CONF_KEEP_ON,
-    CONF_NAME, CONF_NIGHT, CONF_NIGHT_DELAY, CONF_NIGHT_FROM, CONF_NIGHT_LIGHTS, CONF_NIGHT_TEXT, CONF_NIGHT_TO,
+    CONF_NAME, CONF_SCREEN_VOLUME, CONF_SCREEN_VOLUME_NIGHT, CONF_VOLUME_FROM, CONF_VOLUME_TO, CONF_NIGHT, CONF_NIGHT_DELAY, CONF_NIGHT_FROM, CONF_NIGHT_LIGHTS, CONF_NIGHT_TEXT, CONF_NIGHT_TO,
     CONF_NIGHT_WHEN, CONF_NOTIFY, CONF_PLAYER, CONF_PRESENCE, CONF_KEN_BURNS, CONF_SECONDS, CONF_SHUFFLE, CONF_SOURCES, CONF_VIEW,
     CONF_WEATHER, DOMAIN, SCREEN_DEFAULTS, SIGNAL_SCREEN, VERSION,
 )
@@ -64,6 +64,7 @@ class Screen:
         self._last_cast: dt.datetime | None = None
         self._pause_until: dt.datetime | None = None  # after 3 failed repairs: wait before trying again
         self._failed_rounds = 0  # rounds of 3 failed repairs in a row (reset when the page reports in)
+        self._vol_period: str | None = None  # "day" or "night" once the volume for it has been set
 
     # ---- life cycle
     async def async_start(self) -> None:
@@ -204,6 +205,44 @@ class Screen:
 
     async def _tick(self, _now=None) -> None:
         await self.evaluate()
+        # Day and night volume: set when the period changes (and once after start).
+        period = self._volume_period()
+        if period != self._vol_period and not self._busy:
+            st = self.hass.states.get(self.player)
+            if st is not None and st.state not in ("unavailable", "unknown"):
+                self._vol_period = period
+                await self.apply_volume()
+
+    # ---- the screen's own volume
+    def _volume_period(self) -> str:
+        now = dt_util.now().time()
+        a, b = _parse_time(self.conf.get(CONF_VOLUME_FROM)), _parse_time(self.conf.get(CONF_VOLUME_TO))
+        night = (a <= now < b) if a <= b else (now >= a or now < b)
+        return "night" if night else "day"
+
+    def wanted_volume(self) -> float | None:
+        """The chosen volume right now (0–1), or None when the screen's volume is left alone."""
+        day = self.conf.get(CONF_SCREEN_VOLUME)
+        night = self.conf.get(CONF_SCREEN_VOLUME_NIGHT)
+        pct = night if self._volume_period() == "night" and night not in (None, "") else day
+        if pct in (None, ""):
+            return None
+        return max(0.0, min(1.0, float(pct) / 100))
+
+    async def apply_volume(self) -> None:
+        """Put the screen back on its chosen volume (if one is chosen and it differs)."""
+        want = self.wanted_volume()
+        st = self.hass.states.get(self.player)
+        if want is None or st is None or st.state in ("unavailable", "unknown"):
+            return
+        now = st.attributes.get("volume_level")
+        if now is not None and abs(float(now) - want) < 0.01:
+            return
+        try:
+            async with asyncio.timeout(5):  # never hold up a doorbell for a screen that doesn't answer
+                await self._call("media_player", "volume_set", {"entity_id": self.player, "volume_level": round(want, 2)})
+        except TimeoutError:
+            _LOGGER.debug("Volume on %s timed out", self.player)
 
     async def evaluate(self) -> None:
         if not self.enabled or self._busy:
@@ -289,6 +328,7 @@ class Screen:
                 await self._call("cast", "show_lovelace_view", {"entity_id": self.player,
                                  "dashboard_path": dashboard or "lovelace", "view_path": str(view)})
                 await asyncio.sleep(5)
+                await self.apply_volume()
             bm = self.conf.get(CONF_BROWSER_MOD)
             if bm and self.hass.services.has_service("browser_mod", "set_theme"):
                 await self._call("browser_mod", "set_theme", {"browser_id": [bm], "theme": "auto", "dark": "dark"})
@@ -325,6 +365,7 @@ class Screen:
         st = self.hass.states.get(self.player)
         if self.temp_until:
             self.temp_until = None
+        await self.apply_volume()  # so the chime is as loud as chosen, whatever the screen was set to
         self.doorbell = {"camera": camera, "chime": volume > 0, "volume": round(volume, 2), "id": secrets.token_hex(4),
                          "until": dt_util.utcnow() + dt.timedelta(seconds=seconds)}
         if st is None or st.state in OFF_STATES or st.attributes.get("app_name") != CAST_APP:
