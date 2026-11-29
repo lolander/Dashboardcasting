@@ -21,7 +21,7 @@ from .const import (
     CAST_APP, CONF_BROWSER_MOD, CONF_CLOCK_COLOR, CONF_DASHBOARD, CONF_HOLD, CONF_IDLE, CONF_IDLE_AFTER, CONF_KEEP_ON,
     CONF_NAME, CONF_NIGHT, CONF_NIGHT_DELAY, CONF_NIGHT_FROM, CONF_NIGHT_LIGHTS, CONF_NIGHT_TEXT, CONF_NIGHT_TO,
     CONF_NIGHT_WHEN, CONF_NOTIFY, CONF_PLAYER, CONF_PRESENCE, CONF_KEN_BURNS, CONF_SECONDS, CONF_SHUFFLE, CONF_SOURCES, CONF_VIEW,
-    CONF_WEATHER, DOMAIN, SCREEN_DEFAULTS, SIGNAL_SCREEN,
+    CONF_WEATHER, DOMAIN, SCREEN_DEFAULTS, SIGNAL_SCREEN, VERSION,
 )
 
 from .texts import text
@@ -55,6 +55,7 @@ class Screen:
         self.doorbell: dict | None = None
         self._busy = False
         self._repairing = False
+        self._reloads = 0  # page reloads for an outdated card, at most 2 per start
         self._unsubs: list[CALLBACK_TYPE] = []
         self._listeners: set[Callable[[dict], None]] = set()
         self._tasks: set[asyncio.Task] = set()
@@ -114,9 +115,14 @@ class Screen:
         async_dispatcher_send(self.hass, SIGNAL_SCREEN.format(self.id))
 
     @callback
-    def on_pulse(self) -> None:
+    def on_pulse(self, version: str | None = None) -> None:
         first = self.pulse is None
         self.pulse = dt_util.utcnow()
+        if version != VERSION and self._reloads < 2 and not self._repairing and not self._busy:
+            # The page still runs a card from before an update (cast pages survive restarts): load it again.
+            self._reloads += 1
+            self._repairing = True
+            self._task(self._reload_page(version))
         if first or not self.data["store"].get("pulse", {}).get(self.id):
             self.data["store"].setdefault("pulse", {})[self.id] = True
             self.data["save"]()
@@ -367,6 +373,17 @@ class Screen:
                 dom, svc = target.split(".", 1)
                 await self._call(dom, svc, {"title": "📺 Dashboard Casting",
                                             "message": text(self.hass, "screen_failed", name=self.name)})
+        finally:
+            self._repairing = False
+
+    async def _reload_page(self, version: str | None) -> None:
+        try:
+            _LOGGER.info("%s runs card %s, Dashboard Casting is %s: loading the page again", self.name,
+                         version or "< 1.2.0", VERSION)
+            async with self._muted():
+                await self._call("media_player", "turn_off", {"entity_id": self.player})
+                await asyncio.sleep(4)
+                await self.cast_home()
         finally:
             self._repairing = False
 

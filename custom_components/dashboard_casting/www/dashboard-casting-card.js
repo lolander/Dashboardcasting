@@ -3,6 +3,7 @@
 // tells Home Assistant when someone touches the screen and reports in every 5 s (the watchdog repairs dead pages).
 // In browsers and phones it shows nothing (set `preview: true` to see it there too).
 
+const CARD_VERSION = new URL(import.meta.url).searchParams.get("v") || "";
 const CAST_ORIGIN = "https://cast.home-assistant.io";
 const WAITING = {
   en: "Waiting for photos…", sv: "Väntar på bilder…", nb: "Venter på bilder…", da: "Venter på billeder…",
@@ -52,7 +53,7 @@ class DashboardCastingCard extends HTMLElement {
       return;
     }
     if (!this._pulse) {
-      const beat = () => this._hass.connection.sendMessagePromise({ type: "dashboard_casting/pulse", screen: this._cfg.screen }).catch(() => {});
+      const beat = () => this._hass.connection.sendMessagePromise({ type: "dashboard_casting/pulse", screen: this._cfg.screen, version: CARD_VERSION }).catch(() => {});
       beat();
       this._pulse = setInterval(beat, 5000);
     }

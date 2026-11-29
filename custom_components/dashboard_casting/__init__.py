@@ -192,12 +192,13 @@ def ws_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConnection
     connection.send_result(msg["id"])
 
 
-@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/pulse", vol.Required("screen"): str})
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/pulse", vol.Required("screen"): str,
+                                  vol.Optional("version"): str})
 @callback
 def ws_pulse(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict) -> None:
     screen = _screen_by_player(hass, msg["screen"])
     if screen:
-        screen.on_pulse()
+        screen.on_pulse(msg.get("version"))
     connection.send_result(msg["id"])
 
 
