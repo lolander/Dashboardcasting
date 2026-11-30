@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "dashboard_casting"
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 STATIC_URL = "/dashboard_casting_static"
 CARD_URL = f"{STATIC_URL}/dashboard-casting-card.js"
 CARD_TYPE = "dashboard-casting-card"

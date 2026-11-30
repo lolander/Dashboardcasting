@@ -131,7 +131,9 @@ class _Steps:
     async def async_step_view(self, user_input: dict | None = None) -> ConfigFlowResult:
         if user_input is not None:
             self._c.update(user_input)
-            return await (await self._finish(self._c.get(CONF_NAME) or self._c[CONF_PLAYER]) if self._section else self.async_step_idle())
+            if self._section:
+                return await self._finish(self._c.get(CONF_NAME) or self._c[CONF_PLAYER])
+            return await self.async_step_idle()
         c = self._c
         views = await _views(self.hass, c[CONF_DASHBOARD])
         default = c.get(CONF_VIEW) if c.get(CONF_VIEW) in [v["value"] for v in views] else views[0]["value"]
@@ -148,7 +150,9 @@ class _Steps:
             user_input[CONF_IDLE_AFTER] = int(user_input[CONF_IDLE_AFTER])
             user_input[CONF_SECONDS] = int(user_input[CONF_SECONDS])
             self._c.update(user_input)
-            return await (await self._finish(self._c.get(CONF_NAME) or self._c[CONF_PLAYER]) if self._section else self.async_step_night())
+            if self._section:
+                return await self._finish(self._c.get(CONF_NAME) or self._c[CONF_PLAYER])
+            return await self.async_step_night()
         c = {**SCREEN_DEFAULTS, **self._c}
         schema = vol.Schema({
             vol.Required(CONF_IDLE, default=c[CONF_IDLE]): _sel(IDLE_OPTIONS, "idle", mode=S.SelectSelectorMode.LIST),
@@ -171,7 +175,9 @@ class _Steps:
                 self._c.pop(CONF_NIGHT_TEXT, None)
             user_input[CONF_NIGHT_DELAY] = int(user_input[CONF_NIGHT_DELAY])
             self._c.update(user_input)
-            return await (await self._finish(self._c.get(CONF_NAME) or self._c[CONF_PLAYER]) if self._section else self.async_step_volume())
+            if self._section:
+                return await self._finish(self._c.get(CONF_NAME) or self._c[CONF_PLAYER])
+            return await self.async_step_volume()
         c = {**SCREEN_DEFAULTS, **self._c}
         schema = vol.Schema({
             vol.Required(CONF_NIGHT, default=c[CONF_NIGHT]): _sel(NIGHT_OPTIONS, "night", mode=S.SelectSelectorMode.LIST),
