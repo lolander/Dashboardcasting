@@ -27,10 +27,11 @@ from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.storage import Store
 
 from .const import (
-    CARD_TYPE, CARD_URL, CONF_ADD_CARD, CONF_DASHBOARD, CONF_PLAYER, CONF_REFRESH, CONF_SOURCES, CONF_VIEW, DOMAIN,
+    CARD_TYPE, CARD_URL, CONF_ADD_CARD, CONF_DASHBOARD, CONF_REFRESH, CONF_SOURCES, CONF_VIEW, DOMAIN,
     KIND, KIND_DOORBELL, KIND_SCREEN, KIND_SOURCE, SIGNAL_PHOTOS, SOURCE_DEFAULTS, STATIC_URL, VERSION,
 )
 from .doorbell import Doorbell
+from .lovelace import dashboard, lovelace
 from .screen import Screen
 from .sources import PhotoSource
 
@@ -238,12 +239,8 @@ def _register_services(hass: HomeAssistant) -> None:
 
 
 # ---- the card as a dashboard resource, and in each screen's home view
-def _lovelace(hass: HomeAssistant):
-    return hass.data.get("lovelace")
-
-
 async def _ensure_resource(hass: HomeAssistant) -> None:
-    ll = _lovelace(hass)
+    ll = lovelace(hass)
     resources = getattr(ll, "resources", None) if ll is not None else None
     if resources is None and isinstance(ll, dict):
         resources = ll.get("resources")
@@ -267,14 +264,8 @@ async def _add_card(hass: HomeAssistant, screen: Screen) -> None:
 
     Cards already in the view are never changed or moved; panel views (one card only) are left for the user.
     """
-    ll = _lovelace(hass)
-    dashboards = getattr(ll, "dashboards", None) if ll is not None else None
-    if dashboards is None and isinstance(ll, dict):
-        dashboards = ll.get("dashboards")
-    if not dashboards:
-        return
     path = screen.conf.get(CONF_DASHBOARD) or "lovelace"
-    dash = dashboards.get(None if path == "lovelace" else path)
+    dash = dashboard(hass, path)
     if dash is None:
         return
     try:

@@ -23,6 +23,7 @@ from .const import (
     KIND_DOORBELL, KIND_SCREEN, KIND_SOURCE, NIGHT_OPTIONS, NIGHT_WHEN_OPTIONS, SCREEN_DEFAULTS, SOURCE_DEFAULTS,
     SOURCE_TYPES,
 )
+from .lovelace import DEFAULT, dashboard, dashboards
 
 S = selector
 
@@ -64,24 +65,16 @@ def _notify_options(hass: HomeAssistant) -> list[S.SelectOptionDict]:
 
 
 def _dashboards(hass: HomeAssistant) -> list[S.SelectOptionDict]:
-    ll = hass.data.get("lovelace")
-    dashes = getattr(ll, "dashboards", None) if ll is not None else None
-    if dashes is None and isinstance(ll, dict):
-        dashes = ll.get("dashboards")
-    out = [S.SelectOptionDict(value="lovelace", label="Overview (lovelace)")]
-    for path, dash in (dashes or {}).items():
-        if path:
+    out = [S.SelectOptionDict(value=DEFAULT, label=f"Overview ({DEFAULT})")]
+    for path, dash in dashboards(hass).items():
+        if path and path != DEFAULT:
             title = (getattr(dash, "config", None) or {}).get("title") or path
             out.append(S.SelectOptionDict(value=path, label=f"{title} ({path})"))
     return out
 
 
-async def _views(hass: HomeAssistant, dashboard: str) -> list[S.SelectOptionDict]:
-    ll = hass.data.get("lovelace")
-    dashes = getattr(ll, "dashboards", None) if ll is not None else None
-    if dashes is None and isinstance(ll, dict):
-        dashes = ll.get("dashboards")
-    dash = (dashes or {}).get(None if dashboard == "lovelace" else dashboard)
+async def _views(hass: HomeAssistant, dashboard_path: str) -> list[S.SelectOptionDict]:
+    dash = dashboard(hass, dashboard_path)
     try:
         cfg = await dash.async_load(False) if dash else {}
     except Exception:  # noqa: BLE001
@@ -90,7 +83,7 @@ async def _views(hass: HomeAssistant, dashboard: str) -> list[S.SelectOptionDict
     for i, v in enumerate(cfg.get("views") or []):
         value = str(v.get("path") or i)
         out.append(S.SelectOptionDict(value=value, label=f"{v.get('title') or value} ({value})"))
-    return out or [S.SelectOptionDict(value="0", label="0")]
+    return out
 
 
 class _Steps:
@@ -136,7 +129,11 @@ class _Steps:
             return await self.async_step_idle()
         c = self._c
         views = await _views(self.hass, c[CONF_DASHBOARD])
-        default = c.get(CONF_VIEW) if c.get(CONF_VIEW) in [v["value"] for v in views] else views[0]["value"]
+        if c.get(CONF_VIEW) and c[CONF_VIEW] not in [v["value"] for v in views]:
+            # Keep the chosen view even when the dashboard's views can't be read (never silently switch to another).
+            views = [S.SelectOptionDict(value=c[CONF_VIEW], label=c[CONF_VIEW]), *views]
+        views = views or [S.SelectOptionDict(value="0", label="0")]
+        default = c.get(CONF_VIEW) or views[0]["value"]
         schema = vol.Schema({
             vol.Required(CONF_VIEW, default=default): S.SelectSelector(S.SelectSelectorConfig(options=views, custom_value=True)),
             vol.Required(CONF_ADD_CARD, default=False): S.BooleanSelector(),  # one-time action, cleared after it ran
