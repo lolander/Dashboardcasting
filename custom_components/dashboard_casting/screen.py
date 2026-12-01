@@ -123,11 +123,19 @@ class Screen:
         self.pulse = dt_util.utcnow()
         self._failed_rounds = 0
         self._pause_until = None
-        if version != VERSION and self._reloads < 2 and not self._repairing and not self._busy:
+        just_cast = bool(self._last_cast and dt_util.utcnow() - self._last_cast < dt.timedelta(seconds=30))
+        if version != VERSION and self._reloads < 2 and not self._repairing and not self._busy and not just_cast:
             # The page still runs a card from before an update (cast pages survive restarts): load it again.
             self._reloads += 1
             self._repairing = True
             self._task(self._reload_page(version))
+        elif (first and self._last_cast is None and not self._repairing and not self._busy
+              and not self.doorbell and not self.temp_until):
+            # The page was cast before Home Assistant (or this integration) started. Such a page can keep
+            # showing the photos but miss taps, so load it again once.
+            self._reloads += 1
+            self._repairing = True
+            self._task(self._reload_page(version, stale=True))
         if first or not self.data["store"].get("pulse", {}).get(self.id):
             self.data["store"].setdefault("pulse", {})[self.id] = True
             self.data["save"]()
@@ -424,10 +432,13 @@ class Screen:
         finally:
             self._repairing = False
 
-    async def _reload_page(self, version: str | None) -> None:
+    async def _reload_page(self, version: str | None, stale: bool = False) -> None:
         try:
-            _LOGGER.info("%s runs card %s, Dashboard Casting is %s: loading the page again", self.name,
-                         version or "< 1.2.0", VERSION)
+            if stale:
+                _LOGGER.info("%s still shows a page from before the start: loading it again", self.name)
+            else:
+                _LOGGER.info("%s runs card %s, Dashboard Casting is %s: loading the page again", self.name,
+                             version or "< 1.2.0", VERSION)
             async with self._muted():
                 await self._call("media_player", "turn_off", {"entity_id": self.player})
                 await asyncio.sleep(4)
