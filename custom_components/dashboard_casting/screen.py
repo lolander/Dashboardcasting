@@ -272,6 +272,11 @@ class Screen:
             return
         target = self.idle_mode()
         app = st.attributes.get("app_name")
+        # The Nest's cast port can hang (the media player turns unavailable) while the page on the screen still runs
+        # and sends its pulse. The photo frame and night clock are shown by the card on that page, so keep switching.
+        page_only = st.state in ("unavailable", "unknown") and self.alive
+        if target == "off" and page_only:
+            target = {"frame": "frame", "clock": "clock"}.get(self.conf.get(CONF_IDLE), "clock")  # can't turn it off now
         if target == "off":
             if st.state not in OFF_STATES and app == CAST_APP and self.mode != "dashboard":
                 self.mode = "off"
@@ -288,7 +293,7 @@ class Screen:
                 self.mode = target
                 await self.cast_home()
             return
-        if app != CAST_APP:
+        if app != CAST_APP and not page_only:
             return  # music, a timer, Google's own screens: leave it alone
         new = self.mode
         if self.mode == "off":
@@ -301,7 +306,8 @@ class Screen:
         if new != self.mode:
             self.mode = new
             self.push()
-        await self._watchdog(st)
+        if not page_only:
+            await self._watchdog(st)
 
     # ---- casting
     async def _call(self, domain: str, service: str, data: dict) -> None:

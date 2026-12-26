@@ -45,10 +45,15 @@ class Doorbell:
         new, old = event.data.get("new_state"), event.data.get("old_state")
         if new is None or new.state in ("unavailable", "unknown"):
             return
-        if old is not None and old.state == "unavailable":
-            return  # came back online, nobody rang
+        if old is None or old.state == "unavailable":
+            return  # restored at start or came back online: nobody rang
         eid = self.conf[CONF_TRIGGER]
         if eid.startswith("event."):
+            if new.state == old.state:
+                return  # only the attributes changed
+            when = dt_util.parse_datetime(new.state)
+            if when is None or abs((dt_util.utcnow() - when).total_seconds()) > 30:
+                return  # an old press replayed (restart, reconnect), not a ring now
             want = str(self.conf.get(CONF_EVENT_TYPE) or "").strip()
             if want and new.attributes.get("event_type") != want:
                 return
